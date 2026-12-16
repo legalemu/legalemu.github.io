@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portable Networking Lab | legalemu</title>
+<meta name="description" content="A portable Juniper and Proxmox rack split into four VLANs, built with my team.">
+<meta name="theme-color" content="#0e0e0e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&family=Geist+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><nav aria-label="Site">
+<a class="logo" href="index.html">legalemu.me</a>
+<a href="emusecure.html">emusecure</a>
+<a href="cyberpatriot.html">cyberpatriot</a>
+<a href="resume.pdf">resume</a>
+<a class="gh" href="https://github.com/legalemu" aria-label="GitHub"><svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+<a class="gh" href="https://www.linkedin.com/in/liam-murphy-06539142b" aria-label="LinkedIn"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+</nav></header>
+<main class="w">
+<h1>Portable Networking Lab</h1>
+<p class="lead">A networking lab that packs into a wheeled rack. A Juniper SRX240 and EX3400 carve the whole thing into four VLANs, so student machines, lab targets and management each live on their own network. Built with my team to run practices anywhere.</p>
+<a class="repo" href="https://github.com/legalemu/Portable-Networking-Lab"><svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>Portable-Networking-Lab on GitHub</span></a>
+
+<section>
+<h2>The shape of it</h2>
+<pre class="ascii">                home router (internet)
+                        |
+                     ge-0/0/0
+                +-----------------+
+                |     SRX240      |  192.168.10.1   gateway, all VLANs
+                +-----------------+
+                     ge-0/0/1  (port 23, every VLAN)
+                        |
+                +-----------------+
+                |     EX3400      |  192.168.10.3   switch
+                +-----------------+
+                 |    |    |    |
+        ports 0-11  12-16  17-19   20-21
+        laptops /   lab    mgmt,   Proxmox 1 & 2
+        PCs         boxes  pi, AP  (all VLANs)</pre>
+</section>
+
+<section>
+<h2>The four networks</h2>
+<p>The SRX is the gateway on every VLAN and always takes <code>.1</code>.</p>
+<div class="tw"><table class="data">
+<thead><tr><th scope="col">VLAN</th><th scope="col">Name</th><th scope="col">Subnet</th><th scope="col">Used for</th><th scope="col">Internet</th></tr></thead>
+<tbody>
+<tr><td>10</td><td>MGMT</td><td>192.168.10.0/24</td><td>switch, Pi, Proxmox, management laptop</td><td>yes</td></tr>
+<tr><td>20</td><td>STUDENT</td><td>192.168.20.0/24</td><td>laptops, PCs, wifi</td><td>yes</td></tr>
+<tr><td>30</td><td>LAB</td><td>192.168.30.0/24</td><td>lab machines</td><td>no</td></tr>
+<tr><td>40</td><td>GUEST</td><td>192.168.40.0/24</td><td>spare, not used yet</td><td>yes</td></tr>
+</tbody>
+</table></div>
+<p>Who can reach what is the part that matters:</p>
+<dl class="looks">
+<div><dt>MGMT</dt><dd>Reaches every other network and the internet.</dd></div>
+<div><dt>STUDENT</dt><dd>Reaches the internet and LAB.</dd></div>
+<div><dt>LAB</dt><dd>No internet, and can’t start a connection to anything else.</dd></div>
+<div><dt>GUEST</dt><dd>Internet and nothing more.</dd></div>
+</dl>
+</section>
+
+<section>
+<h2>Devices</h2>
+<div class="tw"><table class="data">
+<thead><tr><th scope="col">Device</th><th scope="col">Hostname</th><th scope="col">Address</th><th scope="col">Network</th></tr></thead>
+<tbody>
+<tr><td>SRX240 router</td><td>lab-srx</td><td>192.168.10.1</td><td>MGMT</td></tr>
+<tr><td>EX3400 switch</td><td>lab-ex3400</td><td>192.168.10.3</td><td>MGMT</td></tr>
+<tr><td>Raspberry Pi</td><td>pi</td><td>192.168.10.10</td><td>MGMT</td></tr>
+<tr><td>Proxmox 1</td><td>pve1</td><td>192.168.10.11</td><td>MGMT</td></tr>
+<tr><td>Proxmox 2</td><td>pve2</td><td>192.168.10.12</td><td>MGMT</td></tr>
+<tr><td>Management laptop</td><td>mgmt-console</td><td>192.168.10.30</td><td>MGMT</td></tr>
+<tr><td>Linksys AP</td><td>linksys</td><td>192.168.20.13</td><td>STUDENT</td></tr>
+</tbody>
+</table></div>
+<p>Anything with a fixed address lives below <code>.100</code>; each network hands out <code>.100</code>–<code>.250</code> over DHCP. The SRX’s internet port gets its address from the home router, and <code>ge-0/0/2</code> stays at 192.168.1.1 as a backup way in if we ever lock ourselves out.</p>
+</section>
+
+<section>
+<h2>Switch ports</h2>
+<div class="tw"><table class="data">
+<thead><tr><th scope="col">Port</th><th scope="col">Plugged into</th><th scope="col">Network</th></tr></thead>
+<tbody>
+<tr><td>0–11</td><td>laptops and PCs</td><td>STUDENT</td></tr>
+<tr><td>12–16</td><td>lab machines</td><td>LAB</td></tr>
+<tr><td>17</td><td>management laptop</td><td>MGMT</td></tr>
+<tr><td>18</td><td>Raspberry Pi</td><td>MGMT</td></tr>
+<tr><td>19</td><td>Linksys AP (bridge mode)</td><td>STUDENT</td></tr>
+<tr><td>20–21</td><td>Proxmox 1 &amp; 2</td><td>all VLANs, MGMT untagged</td></tr>
+<tr><td>23</td><td>SRX240 ge-0/0/1</td><td>all VLANs</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section>
+<h2>The rack</h2>
+<p>A 16U open frame on casters. Front view, top to bottom.</p>
+<div class="tw"><table class="data rack">
+<thead><tr><th scope="col">U</th><th scope="col">Mounted</th></tr></thead>
+<tbody>
+<tr><td>16</td><td>Access point</td></tr>
+<tr><td>15–14</td><td>Patch panels</td></tr>
+<tr><td>13</td><td>Cable manager</td></tr>
+<tr><td>12</td><td>Juniper switch (EX3400)</td></tr>
+<tr><td>11</td><td>Cable manager</td></tr>
+<tr><td>10</td><td>Juniper router (SRX240)</td></tr>
+<tr><td>9</td><td>Cisco router</td></tr>
+<tr><td>8</td><td>Cisco switch</td></tr>
+<tr><td>7</td><td>Raspberry Pi mounts</td></tr>
+<tr><td>6</td><td>Mini PC</td></tr>
+<tr><td>5–1</td><td>Mesh panels and PDU</td></tr>
+</tbody>
+</table></div>
+<p class="cap">A team build. The Cisco gear is a second router-and-switch pair for practising on a different vendor’s CLI.</p>
+</section>
+</main>
+<footer><div class="w"><p>Made by legalemu</p><p>The tools and gear mentioned belong to their makers.</p></div></footer>
+</body>
+</html>

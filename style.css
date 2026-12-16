@@ -63,6 +63,15 @@ kbd{font:1em var(--mono);color:var(--a);margin-right:1ch}
 footer{color:var(--mute);font-size:.9rem;padding-block:28px 40px}
 footer .w{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between}footer p{margin:0}
 .after{margin-top:20px}
+.repo{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:8px;padding:9px 14px;text-decoration:none;color:var(--text);font-size:.92rem;transition:border-color .2s,background .2s}
+.repo:hover{border-color:var(--a);background:#1e1e1e;color:var(--head)}
+.repo svg{width:18px;height:18px;fill:currentColor;stroke:none;flex:none}
+.ascii{overflow-x:auto;background:#0e0e0e;border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:0;font:400 .76rem/1.5 var(--mono);color:var(--text)}
+.tw{overflow-x:auto;margin-top:8px}
+.tw table{margin:0}
+.data th,.data td{white-space:nowrap}
+.data tbody tr td:last-child{white-space:normal}
+.rack td:first-child{width:5ch;color:var(--head)}
 .sc tbody th{width:28%}
 h3+.sc,p+.sc{margin-top:10px}
 .ask{display:block;min-height:0;border:1px solid var(--line);border-radius:8px;margin:0 0 1em}
