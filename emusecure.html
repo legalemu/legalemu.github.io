@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emusecure: how it works | legalemu</title>
+<meta name="description" content="PowerShell scripts that find security problems on a Windows machine and fix the ones a script can handle.">
+<meta name="theme-color" content="#0e0e0e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&family=Geist+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><nav aria-label="Site">
+<a class="logo" href="index.html">legalemu.me</a>
+<a href="emusecure.html" aria-current="page">Emusecure</a>
+<a href="index.html#labs">Labs</a>
+<a class="gh" href="https://github.com/legalemu" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+</nav></header>
+<main class="w">
+<h1>Emusecure</h1>
+<p class="lead">I wrote Emusecure to check Windows machines for security problems and fix the ones a script can handle. It’s made up of three PowerShell scripts.</p>
+<a class="row" href="#audit"><span><b>audit.ps1</b><small>Lists the security problems it finds</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+<a class="row" href="#harden"><span><b>harden.ps1</b><small>Fixes the ones it can</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+<a class="row" href="#tools"><span><b>tools.ps1</b><small>Downloads other tools for checking by hand</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+
+<section>
+<h2>What a report looks like</h2>
+<div class="report"><input type="radio" name="r" id="r1" checked><input type="radio" name="r" id="r2">
+      <div class="tabs"><label for="r1">First run</label><label for="r2">After hardening</label></div>
+      <ul class="sheet s1">
+        <li>LAB-PC - 8 findings</li>
+        <li>Accounts | Administrators members | Administrator, dana, temp1</li>
+        <li>Accounts | Built-in Guest | Enabled</li>
+        <li>Defender | Real-time protection off</li>
+        <li>Password policy | Minimum length | 0</li>
+        <li>Scheduled tasks | \Updater | C:\Users\Public\upd.exe</li>
+        <li>Services | RemoteRegistry (Remote Registry) | StartMode=Auto State=Running</li>
+        <li>SMB | SMBv1 protocol | EnableSMB1Protocol=True</li>
+        <li>User files | Password database: old.kdbx | C:\Users\dana\Documents\old.kdbx</li>
+      </ul>
+<ul class="sheet s2">
+        <li>LAB-PC - 3 findings</li>
+        <li class="fx" style="--i:1">[fixed] Accounts | Built-in Guest</li>
+        <li class="fx" style="--i:2">[fixed] Defender | Real-time protection off</li>
+        <li class="fx" style="--i:3">[fixed] Password policy | Minimum length</li>
+        <li class="fx" style="--i:4">[fixed] Services | RemoteRegistry (Remote Registry)</li>
+        <li class="fx" style="--i:5">[fixed] SMB | SMBv1 protocol</li>
+        <li>Accounts | Administrators members | Administrator, dana, temp1</li>
+        <li>Scheduled tasks | \Updater | C:\Users\Public\upd.exe</li>
+        <li>User files | Password database: old.kdbx | C:\Users\dana\Documents\old.kdbx</li>
+      </ul></div>
+<p class="cap">This is a shortened example from a made-up machine. Someone still has to look at the three findings left after hardening. Should temp1 be an admin, for instance?</p>
+</section>
+
+<section id="audit">
+<h2>audit.ps1</h2>
+<p>Each line of the report says where the problem is and what it is, usually with the setting or file behind it.</p>
+<p>The script first asks about fast mode, which skips the slow checks. A full run also reads the event logs and AppData, and offers a deep scan of the file system. The report is copied to the clipboard and saved as a text file next to the script.</p>
+<p>If the audit runs again in the same PowerShell window, it lists what’s been <code>[fixed]</code> and marks anything <code>[new]</code>. Closing the window or rebooting makes it forget the first run, but the text files stay.</p>
+<h3>Where it looks</h3>
+<dl class="looks">
+        <div><dt>Accounts</dt><dd>Local and domain accounts, privileged groups, password policy, user rights, autologon, hidden and recently made accounts</dd></div>
+        <div><dt>Ways back in</dt><dd>Autostarts, scheduled tasks, WMI, Winlogon, hijacked accessibility tools, LSA packages, port proxies, suspicious services</dd></div>
+        <div><dt>Windows defenses</dt><dd>Defender and its exclusions, firewall, UAC, BitLocker, Secure Boot, AppLocker, audit policy, Windows Update</dd></div>
+        <div><dt>Network</dt><dd>SMB, shares, RDP, WinRM, TLS, the hosts file, listening programs</dd></div>
+        <div><dt>Server roles</dt><dd>Active Directory, certificate services, DNS, DHCP, IIS, Group Policy</dd></div>
+        <div><dt>Installed apps</dt><dd>Apache, nginx, PHP, MySQL, SQL Server, Tomcat, FileZilla, OpenSSH, VNC, Chrome, Firefox, Office</dd></div>
+        <div><dt>Files</dt><dd>Hacking tools, media, password lists, saved credentials, alternate data streams, unsigned programs</dd></div>
+      </dl>
+</section>
+
+<section id="harden">
+<h2>harden.ps1</h2>
+<p>This one has to run as administrator. It starts by repairing core Windows services that have been tampered with, then asks <code>Hardening or guided? (h/g)</code>.</p>
+<table class="modes">
+        <thead><tr><td class="nil"></td><th scope="col"><kbd>h</kbd>Hardening</th><th scope="col"><kbd>g</kbd>Guided</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">What it does</th><td data-m="Hardening: ">Applies a security baseline to services, the firewall, Defender, account policy and Local Group Policy</td><td data-m="Guided: ">Goes through accounts, programs, shares, tasks and server apps</td></tr>
+          <tr><th scope="row">What it asks for</th><td data-m="Hardening: ">The main account, and which services have to keep running</td><td data-m="Guided: ">Who should have access, then a yes or no before things like deleting an account. Some fixes happen without asking</td></tr>
+          <tr><th scope="row">Restore point</th><td data-m="Hardening: ">Tries to make one on desktop Windows. None on servers</td><td data-m="Guided: ">None</td></tr>
+        </tbody>
+      </table>
+<p>Both modes finish by saving a <code>Harden</code> text file of changes, failures and notes.</p>
+<h3>Keeping the right services up</h3>
+<p>Hardening mode asks which services are critical. An answer like <code>RDP, SMB, IIS</code> is enough for it to find the services behind those names, along with whatever they depend on, and leave them running.</p>
+<h3>Who’s allowed on the machine</h3>
+<p>Guided mode checks accounts against a list of users and admins. The list can be typed in or read from a competition README pasted into the window.</p>
+</section>
+
+<section id="tools">
+<h2>tools.ps1</h2>
+<p>I didn’t make any of these. The script gets them from the sites that publish them and saves them in the Downloads folder.</p>
+<table class="tools">
+        <tbody>
+          <tr><th scope="row">Sysinternals</th><td>Autoruns, Process Explorer and the rest of Microsoft’s suite</td></tr>
+          <tr><th scope="row">NirSoft</th><td>Browser history, alternate data streams, registry search, AdvancedRun</td></tr>
+          <tr><th scope="row">Everything</th><td>Fast file name search</td></tr>
+          <tr><th scope="row">PersistenceSniper</th><td>Finds programs set to start again after a reboot</td></tr>
+          <tr><th scope="row">PingCastle, Locksmith</th><td>Active Directory and certificate services checks</td></tr>
+          <tr><th scope="row">HardeningKitty</th><td>Compares settings with published baselines</td></tr>
+          <tr><th scope="row">LGPO, Policy Analyzer</th><td>Microsoft’s tools for Group Policy</td></tr>
+          <tr><th scope="row">IIS Crypto</th><td>TLS and cipher settings</td></tr>
+          <tr><th scope="row">CyberChef</th><td>Decoding and converting data</td></tr>
+          <tr><th scope="row">Sysmon config</th><td>SwiftOnSecurity’s starter configuration</td></tr>
+        </tbody>
+      </table>
+</section>
+
+<section id="run">
+<h2>The usual order</h2>
+<ol class="steps">
+<li><code>.\audit.ps1</code><p>Shows what’s wrong. The second audit gets compared with this one.</p></li>
+<li><code>.\harden.ps1</code><p>Fixes what it can, in either mode. Someone has to go through the rest by hand, sometimes with the downloaded tools.</p></li>
+<li><code>.\audit.ps1</code><p>Shows what changed, as long as it’s the same window. Some settings only take effect after a reboot.</p></li>
+</ol>
+</section>
+
+<section class="care">
+<h2>Side effects</h2>
+<p>Hardening changes a lot of settings and has no undo, so the machine should have a snapshot or a backup first. If nobody names a service the machine needs, it can get switched off.</p>
+<p>The audit can change things too. If DNS or Active Directory is stopped, the script starts it in order to check it, then mentions that in the report.</p>
+<p>Both scripts turn PowerShell logging off while they run. They leave script block and module logging on afterwards, even if it was off before. The audit puts transcription back how it was, but hardening mode turns it off through Group Policy, except on domain controllers.</p>
+<p><code>tools.ps1</code> replaces any folder in Downloads that has the same name as one of its tools, so anything saved in that folder is lost.</p>
+</section>
+</main>
+<footer><div class="w"><p>Made by legalemu</p><p>The downloaded tools belong to their authors and have their own licenses.</p></div></footer>
+</body>
+</html>
