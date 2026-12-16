@@ -72,6 +72,15 @@ footer .w{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between
 .data th,.data td{white-space:nowrap}
 .data tbody tr td:last-child{white-space:normal}
 .rack td:first-child{width:5ch;color:var(--head)}
+main.home{padding-block:44px 24px}
+.home h1{font-size:2rem;margin-bottom:10px}
+.home .lead{font-size:1.1rem;margin:0 0 24px}
+.home h2{margin-bottom:10px}
+.feat{list-style:none;margin:0;padding:0}
+.feat li{position:relative;padding:6px 0 6px 26px;line-height:1.55}
+.feat li::before{content:"\2192";position:absolute;left:0;top:6px;color:var(--a)}
+.feat a{color:var(--a);font-weight:600;text-decoration:none}
+.feat a:hover{text-decoration:underline}
 .sc tbody th{width:28%}
 h3+.sc,p+.sc{margin-top:10px}
 .ask{display:block;min-height:0;border:1px solid var(--line);border-radius:8px;margin:0 0 1em}
