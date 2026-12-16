@@ -15,19 +15,27 @@
 <header class="top"><nav aria-label="Site">
 <a class="logo" href="index.html">legalemu.me</a>
 <a href="emusecure.html" aria-current="page">emusecure</a>
-<a href="index.html#labs">Labs</a>
-<a href="resume.pdf">Resume</a>
+<a href="index.html#cyberpatriot">cyberpatriot</a>
+<a href="index.html#labs">labs</a>
+<a href="resume.pdf">resume</a>
 <a class="gh" href="https://github.com/legalemu" aria-label="GitHub"><svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
 <a class="gh" href="https://www.linkedin.com/in/liam-murphy-06539142b" aria-label="LinkedIn"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
 </nav></header>
 <main class="w">
 <h1>emusecure</h1>
-<p class="lead">I wrote emusecure to check Windows machines for security problems and fix the ones a script can handle. It’s made up of three PowerShell scripts.</p>
-<a class="row" href="#audit"><span><b>audit.ps1</b><small>Lists the security problems it finds</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-<a class="row" href="#harden"><span><b>harden.ps1</b><small>Fixes the ones it can</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-<a class="row" href="#tools"><span><b>tools.ps1</b><small>Downloads other tools for checking by hand</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+<p class="lead">emusecure finds security problems on a Windows machine and fixes the ones a script can handle.</p>
+<p>Checking Windows by hand means opening a different tool for nearly everything: one for accounts, one for services, others for the firewall, scheduled tasks and policy. I wrote two PowerShell scripts to do that work. One audits the machine and the other hardens it. Together they’re about 19,700 lines, and they run on desktops, servers and domain controllers. A third, much smaller script downloads tools for the problems that still need a person.</p>
 
-<section>
+<section id="run">
+<h2>One run, start to finish</h2>
+<ol class="steps">
+<li><code>.\audit.ps1</code><p>Runs more than 700 checks and lists what it finds. <a href="#audit">How the audit works</a></p></li>
+<li><code>.\harden.ps1</code><p>Fixes what it can, either on its own or by asking about each change. <a href="#harden">How hardening works</a></p></li>
+<li><code>.\audit.ps1</code><p>Checks again in the same window and shows what got fixed. Some settings only take effect after a reboot.</p></li>
+</ol>
+</section>
+
+<section id="report">
 <h2>What a report looks like</h2>
 <div class="report"><input type="radio" name="r" id="r1" checked><input type="radio" name="r" id="r2">
       <div class="tabs"><label for="r1">First run</label><label for="r2">After hardening</label></div>
@@ -53,42 +61,60 @@
         <li>Scheduled tasks | \Updater | C:\Users\Public\upd.exe</li>
         <li>User files | Password database: old.kdbx | C:\Users\dana\Documents\old.kdbx</li>
       </ul></div>
-<p class="cap">This is a shortened example from a made-up machine. Someone still has to look at the three findings left after hardening. Should temp1 be an admin, for instance?</p>
+<p class="cap">A shortened example from a made-up machine.</p>
+<p>Each line gives a category, what was found and the detail behind it. The scheduled task line means a task called Updater starts a program from the Public folder, where anyone signed in can put files. Very little real software runs from there, so it’s worth a look.</p>
+<p>Three lines are left after hardening because a script can’t settle them. It has no way of knowing whether temp1 should be an admin, or whose passwords are in <code>old.kdbx</code>.</p>
 </section>
 
 <section id="audit">
 <h2>audit.ps1</h2>
-<p>Each line of the report says where the problem is and what it is, usually with the setting or file behind it.</p>
-<p>The script first asks about fast mode, which skips the slow checks. A full run also reads the event logs and AppData, and offers a deep scan of the file system. The report is copied to the clipboard and saved as a text file next to the script.</p>
-<p>If the audit runs again in the same PowerShell window, it lists what’s been <code>[fixed]</code> and marks anything <code>[new]</code>. Closing the window or rebooting makes it forget the first run, but the text files stay.</p>
-<h3>Where it looks</h3>
+<p>The audit first asks about fast mode, which skips the slow checks. A full run also reads the event logs and AppData, and offers a deep scan of the file system. The report is copied to the clipboard and saved as a text file next to the script.</p>
+<p>The first report in a PowerShell window becomes the baseline. Later runs in that window are compared with it, so anything that’s gone is marked <code>[fixed]</code> and anything that wasn’t there before is marked <code>[new]</code>. Closing the window clears the baseline, but the text files stay.</p>
+<p>If a check breaks, the audit notes it in the report and moves on to the next one. The file search has a time limit, and the report says when it ran out.</p>
+<h3>Things that are easy to miss</h3>
 <dl class="looks">
-        <div><dt>Accounts</dt><dd>Local and domain accounts, privileged groups, password policy, user rights, autologon, hidden and recently made accounts</dd></div>
-        <div><dt>Ways back in</dt><dd>Autostarts, scheduled tasks, WMI, Winlogon, hijacked accessibility tools, LSA packages, port proxies, suspicious services</dd></div>
-        <div><dt>Windows defenses</dt><dd>Defender and its exclusions, firewall, UAC, BitLocker, Secure Boot, AppLocker, audit policy, Windows Update</dd></div>
-        <div><dt>Network</dt><dd>SMB, shares, RDP, WinRM, TLS, the hosts file, listening programs</dd></div>
-        <div><dt>Server roles</dt><dd>Active Directory, certificate services, DNS, DHCP, IIS, Group Policy</dd></div>
-        <div><dt>Installed apps</dt><dd>Apache, nginx, PHP, MySQL, SQL Server, Tomcat, FileZilla, OpenSSH, VNC, Chrome, Firefox, Office</dd></div>
-        <div><dt>Files</dt><dd>Hacking tools, media, password lists, saved credentials, alternate data streams, unsigned programs</dd></div>
-      </dl>
+<div><dt>Hidden tasks</dt><dd>Deleting one registry value makes a scheduled task disappear from Task Scheduler while it keeps running. The audit reads the registry and lists any task missing that value.</dd></div>
+<div><dt>WMI events</dt><dd>Windows can run a command when something happens, without a scheduled task or a startup entry. The audit lists every one of these apart from the standard ones.</dd></div>
+<div><dt>Swapped services</dt><dd>A service can keep its normal name while loading someone else’s file. The audit checks that core services still run from System32 and under the right account.</dd></div>
+<div><dt>Sign-in screen</dt><dd>Sticky Keys and the On-Screen Keyboard can be opened before anyone signs in. The audit checks whether another program has been set to open in their place.</dd></div>
+<div><dt>Card numbers</dt><dd>A full run searches text files in user folders for payment card numbers. A match has to pass the checksum real cards use, which rules out most random numbers.</dd></div>
+</dl>
+<h3>Everything it covers</h3>
+<dl class="looks">
+<div><dt>Accounts</dt><dd>Local and domain accounts, privileged groups, password policy, user rights, autologon, hidden and recently made accounts</dd></div>
+<div><dt>Ways back in</dt><dd>Autostarts, scheduled tasks, WMI, Winlogon, LSA packages, port proxies, suspicious services</dd></div>
+<div><dt>Windows defenses</dt><dd>Defender and its exclusions, firewall, UAC, BitLocker, Secure Boot, AppLocker, audit policy, Windows Update</dd></div>
+<div><dt>Network</dt><dd>SMB, shares, RDP, WinRM, TLS, the hosts file, listening programs</dd></div>
+<div><dt>Server roles</dt><dd>Active Directory, certificate services, DNS, DHCP, IIS, Group Policy</dd></div>
+<div><dt>Installed apps</dt><dd>Apache, nginx, PHP, MySQL, SQL Server, Tomcat, FileZilla, OpenSSH, VNC, Chrome, Firefox, Office</dd></div>
+<div><dt>Files</dt><dd>Hacking tools, media, password lists, saved credentials, alternate data streams, unsigned programs</dd></div>
+</dl>
+<p class="after">With Active Directory, it also looks for ways someone could take over the domain. Examples are accounts that can copy every password hash, risky certificate templates and old Group Policy files with a password left inside.</p>
 </section>
 
 <section id="harden">
 <h2>harden.ps1</h2>
-<p>This one has to run as administrator. It starts by repairing core Windows services that have been tampered with, then asks <code>Hardening or guided? (h/g)</code>.</p>
+<p>This one has to run as administrator. It asks <code>Hardening or guided? (h/g)</code>, then repairs the core Windows services before anything else. If someone has disabled the event log or pointed the firewall service at a different file, the script puts it back.</p>
 <table class="modes">
-        <thead><tr><td class="nil"></td><th scope="col"><kbd>h</kbd>Hardening</th><th scope="col"><kbd>g</kbd>Guided</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">What it does</th><td data-m="Hardening: ">Applies a security baseline to services, the firewall, Defender, account policy and Local Group Policy</td><td data-m="Guided: ">Goes through accounts, programs, shares, tasks and server apps</td></tr>
-          <tr><th scope="row">What it asks for</th><td data-m="Hardening: ">The main account, and which services have to keep running</td><td data-m="Guided: ">Who should have access, then a yes or no before things like deleting an account. Some fixes happen without asking</td></tr>
-          <tr><th scope="row">Restore point</th><td data-m="Hardening: ">Tries to make one on desktop Windows. None on servers</td><td data-m="Guided: ">None</td></tr>
-        </tbody>
-      </table>
-<p>Both modes finish by saving a <code>Harden</code> text file of changes, failures and notes.</p>
-<h3>Keeping the right services up</h3>
-<p>Hardening mode asks which services are critical. An answer like <code>RDP, SMB, IIS</code> is enough for it to find the services behind those names, along with whatever they depend on, and leave them running.</p>
-<h3>Who’s allowed on the machine</h3>
-<p>Guided mode checks accounts against a list of users and admins. The list can be typed in or read from a competition README pasted into the window.</p>
+<thead><tr><td class="nil"></td><th scope="col"><kbd>h</kbd>Hardening</th><th scope="col"><kbd>g</kbd>Guided</th></tr></thead>
+<tbody>
+<tr><th scope="row">What it does</th><td data-m="Hardening: ">Applies a security baseline to services, the firewall, Defender, account policy and Local Group Policy</td><td data-m="Guided: ">Goes through accounts, programs, shares, tasks and server apps</td></tr>
+<tr><th scope="row">What it asks for</th><td data-m="Hardening: ">The main account, and which services have to keep running. Domain controllers get one more question, about domain-wide changes</td><td data-m="Guided: ">Who should have access, then a yes or no before things like deleting an account. Some fixes happen without asking</td></tr>
+<tr><th scope="row">Restore point</th><td data-m="Hardening: ">Tries to make one on desktop Windows. None on servers</td><td data-m="Guided: ">None</td></tr>
+</tbody>
+</table>
+<p class="after">Both modes finish by saving a <code>Harden</code> text file of changes, failures and notes.</p>
+<h3>Hardening mode</h3>
+<p>The baseline turns off SMBv1, requires signed SMB traffic and blocks incoming connections unless a firewall rule allows them. Outside of domain controllers, it also sets a 14-character password minimum and locks accounts after 10 failed sign-ins.</p>
+<p>A baseline like that can break a server, so the script asks which services are critical. Answering <code>RDP</code> is enough for it to keep the three services behind Remote Desktop running, plus whatever they depend on. If RDP isn’t on the list, Remote Desktop gets turned off, unless that’s how you’re connected.</p>
+<h3>Guided mode</h3>
+<p>Guided mode starts from a list of who should be on the machine, then asks about whatever doesn’t match. These are the questions for two of the lines left in the report above:</p>
+<ul class="sheet ask">
+<li>Remove temp1 from Administrators? (y/n) <b>y</b></li>
+<li>Disable task \Updater (C:\Users\Public\upd.exe, runs as SYSTEM)? (y/n) <b>y</b></li>
+</ul>
+<p>When it resets passwords, it skips the account in use and any account a service signs in with, because the service would stop working.</p>
+<p>It also copies the settings files for PHP, MySQL, OpenSSH and nginx before editing them. If the program won’t start with the new file, or nginx rejects it, the old one goes back.</p>
 </section>
 
 <section id="tools">
@@ -110,21 +136,18 @@
       </table>
 </section>
 
-<section id="run">
-<h2>The usual order</h2>
-<ol class="steps">
-<li><code>.\audit.ps1</code><p>Shows what’s wrong. The second audit gets compared with this one.</p></li>
-<li><code>.\harden.ps1</code><p>Fixes what it can, in either mode. Someone has to go through the rest by hand, sometimes with the downloaded tools.</p></li>
-<li><code>.\audit.ps1</code><p>Shows what changed, as long as it’s the same window. Some settings only take effect after a reboot.</p></li>
-</ol>
-</section>
-
 <section class="care">
 <h2>Side effects</h2>
-<p>Hardening changes a lot of settings and has no undo, so the machine should have a snapshot or a backup first. If nobody names a service the machine needs, it can get switched off.</p>
+<p>Hardening changes a lot of settings and there’s no single way to undo them all, so the machine should have a snapshot or a backup first. If nobody names a service the machine needs, it can get switched off.</p>
 <p>The audit can change things too. If DNS or Active Directory is stopped, the script starts it in order to check it, then mentions that in the report.</p>
 <p>Both scripts turn PowerShell logging off while they run. They leave script block and module logging on afterwards, even if it was off before. The audit puts transcription back how it was, but hardening mode turns it off through Group Policy, except on domain controllers.</p>
 <p><code>tools.ps1</code> replaces any folder in Downloads that has the same name as one of its tools, so anything saved in that folder is lost.</p>
+</section>
+
+<section>
+<h2>What it can’t tell you</h2>
+<p>A finding is something to look at, and plenty of them turn out to be fine. Every shared folder gets listed, for example, because the script can’t know which ones are meant to be there.</p>
+<p>A short report doesn’t prove a machine is clean either. The audit only finds what I’ve written a check for.</p>
 </section>
 </main>
 <footer><div class="w"><p>Made by legalemu</p><p>The downloaded tools belong to their authors and have their own licenses.</p></div></footer>
