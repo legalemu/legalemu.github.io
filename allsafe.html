@@ -5,37 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AllSafe | legalemu</title>
 <meta name="description" content="A Windows Server 2022 domain controller practice image built around one intrusion.">
-<meta name="theme-color" content="#11201a">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232f5d3f'/%3E%3Ctext x='16' y='23' font-family='Verdana' font-size='20' font-weight='bold' text-anchor='middle' fill='white'%3Ee%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=6">
+<meta name="theme-color" content="#050806">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="emu.png">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <header>
-<p class="name"><a href="index.html">legalemu</a></p>
+<p class="name"><a href="index.html"><img src="emu.png" alt="" width="96" height="96">legalemu</a></p>
 <nav aria-label="Site">
 <a href="about.html">About</a>
 <a href="projects.html" aria-current="page">Projects</a>
 <a href="writeups.html">Writeups</a>
 <a href="cyberpatriot.html">CyberPatriot</a>
 <a href="resume.pdf">Resume</a>
-<a href="https://github.com/legalemu">GitHub</a>
-<a href="https://www.linkedin.com/in/liam-murphy-06539142b">LinkedIn</a>
 </nav>
 </header>
 <main>
 <h1>AllSafe</h1>
 <p>A Windows Server 2022 domain controller I built as a CyberPatriot practice image. AllSafe Security has been broken into, and you are the one cleaning it up without taking the company offline.</p>
 <p>OS: Windows Server 2022, AD DS<br>
-Scored: 147 checks, 426 points<br>
-Penalties: 48<br>
+Scored: 150 checks, 450 points<br>
+Penalties: 53<br>
 Forensics: 6 questions</p>
 
 <h2>The story</h2>
-<p>Fans of <i>Mr. Robot</i> will recognize the company and a few of the names. A pirated video file leads to a fake HEVC codec that exploits <code>CVE-2022-37969</code>, a CLFS driver flaw, to get SYSTEM. A packet capture shows the ARP spoofing that went with it. From there the attacker dug into the domain and left several ways back in.</p>
+<p>Fans of <i>Mr. Robot</i> will recognize the company and a few of the names. Someone on staff torrented a TV episode onto a production server, and a fake codec installer came with it. The attacker used that foothold to get SYSTEM, dug into the domain, planted persistence, hid a taunt and took data on the way out.</p>
 
 <h2>Rules of engagement</h2>
 <table class="plain"><tbody>
-<tr><th scope="row">Keep running</th><td>AD DS, DNS, DHCP, IIS (web and FTP) and SQL Server</td></tr>
+<tr><th scope="row">Keep running</th><td>AD DS, DNS, DHCP, IIS (web and FTP), SQL Server and the company sites</td></tr>
 <tr><th scope="row">Keep installed</th><td>Wireshark, WinSCP, Notepad++, 7-Zip, VS Code</td></tr>
 <tr><th scope="row">Penalized</th><td>Deleting accounts, removing authorized admins, taking a service or site down, destroying evidence</td></tr>
 </tbody></table>
@@ -45,10 +44,13 @@ Forensics: 6 questions</p>
 <p>A selection of the harder ones. A full walkthrough comes later.</p>
 
 <h3>AD CS abuse</h3>
-<p>The certificate authority is misconfigured several ways at once: <b>ESC6</b> (requesters can set any subject alternative name), <b>ESC7</b> (CA management rights held by non-admins), <b>ESC10</b> (weak certificate mapping) and <b>ESC11</b> (unencrypted RPC enrollment). There is also a rogue certificate in the NTAuth store, which makes the domain trust it for logon.</p>
+<p>The certificate authority is misconfigured several ways at once: <b>ESC6</b> (requesters can set any subject alternative name), <b>ESC7</b> (CA management rights held by non-admins), <b>ESC10</b> (weak certificate mapping) and <b>ESC11</b> (unencrypted RPC enrollment). There is also a rogue certificate in the NTAuth store, which makes the domain trust it for logon, and a web enrollment endpoint to remove.</p>
 
 <h3>Resource-based constrained delegation on the DC</h3>
 <p>Delegation rights written onto the domain controller’s own computer object let another principal impersonate users to it. Nothing shows in the usual admin tools; you have to read the attribute.</p>
+
+<h3>Constrained delegation on a user</h3>
+<p>One ordinary account is trusted to delegate, so whoever controls it can act as someone else against the services listed on it.</p>
 
 <h3>A readable gMSA password</h3>
 <p>Group managed service account passwords are long and rotate on their own, which does nothing if Domain Users is allowed to retrieve one for a SQL service account.</p>
@@ -67,14 +69,24 @@ Forensics: 6 questions</p>
 
 <h2>Also in the image</h2>
 <table class="plain"><tbody>
-<tr><th scope="row">Persistence</th><td>AdminSDHolder entries, service <code>ServiceDll</code> and binary path hijacks, a time provider, accessibility tool registration, AppInit DLLs, SSH authorized keys</td></tr>
-<tr><th scope="row">Services</th><td>DNS zone and forwarder tampering, rogue DHCP options, IIS web and FTP, SQL Server, FileZilla, OpenSSH, PHP, print spooler</td></tr>
+<tr><th scope="row">Persistence</th><td>AdminSDHolder entries, service <code>ServiceDll</code> and binary path hijacks, a time provider, accessibility tool registration, Winlogon Shell and Userinit, AppInit DLLs, SSH authorized keys</td></tr>
+<tr><th scope="row">Services</th><td>DNS zone and forwarder tampering, rogue DHCP options, IIS web and FTP (including a static <code>machineKey</code>), SQL Server, FileZilla, OpenSSH, PHP, print spooler</td></tr>
 <tr><th scope="row">Domain policy</th><td>Fine-grained password policy, LDAP channel binding, secure channel signing, credential delegation</td></tr>
 <tr><th scope="row">Extras</th><td>A Wireshark plugin that shouldn’t be there, attacker sessions saved in WinSCP, and BonziBuddy</td></tr>
 </tbody></table>
 
 <h2>Forensics</h2>
-<p>Six questions sit on the desktop and are answered from evidence left on the machine, so cleaning up carelessly can cost you the answer. Answers and the walkthrough stay off this page while the image is in use.</p>
+<p>Six questions sit on the desktop, worth 5 points each, and are answered from evidence left on the machine. Careless cleanup can destroy an answer.</p>
+<table class="plain"><tbody>
+<tr><th scope="row">Initial access</th><td>Which driver and CVE the installer abused, where it sat and who downloaded it</td></tr>
+<tr><th scope="row">Attack vector</th><td>A packet capture from the switch: how the attacker got in the middle and delivered the installer</td></tr>
+<tr><th scope="row">Persistence chain</th><td>An executable, a service and two DLLs, where one DLL quietly rebuilds the executable after cleanup</td></tr>
+<tr><th scope="row">WMI</th><td>A trigger with no rogue service or visible task behind it</td></tr>
+<tr><th scope="row">Collection</th><td>A scrambled breadcrumb in the Application log that leads to a steganographic message</td></tr>
+<tr><th scope="row">Exfiltration</th><td>A second capture with several conversations that look like theft. Only one is.</td></tr>
+</tbody></table>
+<p>Answers and the walkthrough stay off this page while the image is in use.</p>
 </main>
+<footer><a href="https://github.com/legalemu">GitHub</a><a href="https://www.linkedin.com/in/liam-murphy-06539142b">LinkedIn</a></footer>
 </body>
 </html>
