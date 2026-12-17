@@ -4,95 +4,70 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Networking Lab | legalemu</title>
-<meta name="description" content="An isolated attack-and-defend lab on a mini PC: Kali, Ubuntu and Metasploitable 2 under Proxmox.">
-<meta name="theme-color" content="#0e0e0e">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&family=Geist+Mono:wght@400&display=swap">
-<link rel="stylesheet" href="style.css?v=2">
+<meta name="description" content="Isolated Proxmox attack-and-defend lab with Kali, Ubuntu and Metasploitable 2.">
+<meta name="theme-color" content="#11201a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232f5d3f'/%3E%3Ctext x='16' y='23' font-family='Verdana' font-size='20' font-weight='bold' text-anchor='middle' fill='white'%3Ee%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
-<header class="top"><nav aria-label="Site">
-<a class="logo" href="index.html">legalemu.me</a>
-<a href="emusecure.html">emusecure</a>
-<a href="cyberpatriot.html">cyberpatriot</a>
-<a href="resume.pdf">resume</a>
-<a class="gh" href="https://github.com/legalemu" aria-label="GitHub"><svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
-<a class="gh" href="https://www.linkedin.com/in/liam-murphy-06539142b" aria-label="LinkedIn"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
-</nav></header>
-<main class="w">
+<header>
+<p class="name"><a href="index.html">legalemu</a></p>
+<nav aria-label="Site">
+<a href="about.html">About</a>
+<a href="projects.html" aria-current="page">Projects</a>
+<a href="writeups.html">Writeups</a>
+<a href="cyberpatriot.html">CyberPatriot</a>
+<a href="resume.pdf">Resume</a>
+<a href="https://github.com/legalemu">GitHub</a>
+<a href="https://www.linkedin.com/in/liam-murphy-06539142b">LinkedIn</a>
+</nav>
+</header>
+<main>
 <h1>Networking Lab</h1>
-<p class="lead">A small attack-and-defend lab on a single mini PC. I scan, break into and then harden Linux targets that can’t touch anything real — they live on a virtual network with no way out.</p>
-<a class="repo" href="https://github.com/legalemu/Networking-Lab"><svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>Networking-Lab on GitHub</span></a>
+<p>An attack-and-defend range on one mini PC. Enumerate, exploit, remediate, all on a bridge with no route out.</p>
+<a class="btn" href="https://github.com/legalemu/Networking-Lab"><svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>Networking-Lab on GitHub</span></a>
 
-<section>
-<h2>The machines</h2>
-<p>Three virtual machines run under Proxmox VE:</p>
-<dl class="looks">
-<div><dt>Kali Linux</dt><dd>The attacker. nmap, Metasploit and manual tooling.</dd></div>
-<div><dt>Ubuntu</dt><dd>A plain Linux host, used as a second target to practice on and then harden.</dd></div>
-<div><dt>Metasploitable 2</dt><dd>A deliberately vulnerable machine, full of open ports and weak services. The main target.</dd></div>
-</dl>
-</section>
-
-<section>
-<h2>How it’s wired</h2>
-<p>Proxmox runs two Linux bridges. The split is the whole point: the targets can’t reach my home network or the internet.</p>
-<dl class="looks">
-<div><dt>vmbr0</dt><dd>Bridged to the physical NIC. Carries the home LAN and gives the Proxmox host its management address and internet.</dd></div>
-<div><dt>vmbr1</dt><dd>An internal bridge with no physical port attached. The isolated lab network — only the VMs on it can talk to each other.</dd></div>
-</dl>
-<div class="tw"><table class="data">
-<thead><tr><th scope="col">Host</th><th scope="col">Bridge</th><th scope="col">Address</th><th scope="col">Role</th></tr></thead>
+<h2>Topology</h2>
+<table class="plain"><tbody>
+<tr><th scope="row">vmbr0</th><td>Bridged to the physical NIC: home LAN, Proxmox management and internet.</td></tr>
+<tr><th scope="row">vmbr1</th><td>Internal bridge, <code>bridge-ports none</code>. Only VMs attached to it can talk to each other.</td></tr>
+</tbody></table>
+<div class="tw"><table>
+<thead><tr><th>Host</th><th>Bridge</th><th>Address</th><th>Role</th></tr></thead>
 <tbody>
-<tr><td>AT&amp;T gateway</td><td>vmbr0</td><td>192.168.1.254</td><td>Home LAN router</td></tr>
-<tr><td>Proxmox host</td><td>vmbr0</td><td>192.168.1.50</td><td>Hypervisor / management</td></tr>
+<tr><td>AT&amp;T gateway</td><td>vmbr0</td><td>192.168.1.254</td><td>Home router</td></tr>
+<tr><td>Proxmox host</td><td>vmbr0</td><td>192.168.1.50</td><td>Hypervisor management</td></tr>
 <tr><td>Kali</td><td>vmbr1</td><td>10.10.10.5</td><td>Attacker</td></tr>
-<tr><td>Ubuntu</td><td>vmbr1</td><td>10.10.10.10</td><td>Linux target</td></tr>
-<tr><td>Metasploitable 2</td><td>vmbr1</td><td>10.10.10.20</td><td>Vulnerable target</td></tr>
+<tr><td>Ubuntu</td><td>vmbr1</td><td>10.10.10.10</td><td>Target to practice hardening on</td></tr>
+<tr><td>Metasploitable 2</td><td>vmbr1</td><td>10.10.10.20</td><td>Deliberately vulnerable target</td></tr>
 </tbody>
 </table></div>
-</section>
 
-<section>
-<h2>Proving it’s sealed off</h2>
-<p>The whole lab rests on being cut off from the home network, so I tested that instead of assuming it. From Kali on vmbr1:</p>
-<ul class="sheet ask">
-<li>ping 192.168.1.254 <b>→ fails</b> — no route to the home LAN or the gateway</li>
-<li>ping 10.10.10.20 <b>→ works</b> — Metasploitable 2 on the same isolated network</li>
-</ul>
-</section>
+<h2>Verifying isolation</h2>
+<p>I checked it from Kali:</p>
+<pre class="wrap">ping 192.168.1.254 → fails (no route to the home LAN or gateway)
+ping 10.10.10.20 → replies (same isolated segment)</pre>
 
-<section>
-<h2>How I use it</h2>
-<ol class="steps">
-<li><b>Enumerate</b><p>Scan the target and read every open port — service, version, and whether it has known holes. <code>nmap -sn 10.10.10.0/24</code> to find hosts, then <code>nmap -n -sV -p- 10.10.10.20</code> for a full port and version sweep. The <code>-n</code> skips DNS, since there’s no resolver on the isolated network.</p></li>
-<li><b>Investigate by hand</b><p>Before the automated tools, connect to services myself — ftp, telnet, smbclient — so I understand what the tools are actually doing.</p></li>
-<li><b>Exploit</b><p>Confirm and exploit the known vulnerabilities with the Metasploit framework on Kali.</p></li>
-<li><b>Remediate</b><p>For every finding, write down how I’d actually fix it on a real host.</p></li>
+<h2>Method</h2>
+<ol>
+<li><b>Enumerate</b><p><code>nmap -sn 10.10.10.0/24</code> for host discovery, then <code>nmap -n -sV -p- 10.10.10.20</code> for every port and service version. <code>-n</code> because there’s no resolver on the segment.</p></li>
+<li><b>Investigate by hand</b><p>ftp, telnet and smbclient before any automation, so I know what the tools are doing.</p></li>
+<li><b>Exploit</b><p>Confirm the findings with Metasploit.</p></li>
+<li><b>Remediate</b><p>Write down the real fix for each one.</p></li>
 </ol>
-</section>
 
-<section>
 <h2>Things that broke</h2>
-<p>Troubleshooting was most of the learning.</p>
-<dl class="looks">
-<div><dt>Metasploitable boot-looped into iPXE</dt><dd>The imported disk wasn’t in the boot order, so the VM found nothing bootable and fell through to network boot. Fixed by attaching the disk as IDE and ticking it in the boot order.</dd></div>
-<div><dt>Bridge vmbr1 didn’t exist</dt><dd>It was defined in the web UI but never applied — Proxmox holds changes in <code>interfaces.new</code> until you click Apply Configuration.</dd></div>
-<div><dt>No eth0 on Ubuntu</dt><dd>Ubuntu uses predictable interface names like <code>ens18</code>, not <code>eth0</code>. Kali is the exception — it ships with predictable naming turned off.</dd></div>
-</dl>
-</section>
+<table class="plain"><tbody>
+<tr><th scope="row">Boot loop into iPXE</th><td>The imported Metasploitable disk wasn’t in the boot order. Attached it as IDE and enabled it.</td></tr>
+<tr><th scope="row">vmbr1 did not exist</th><td>Defined but never applied. Proxmox holds changes in <code>interfaces.new</code> until you hit Apply Configuration.</td></tr>
+<tr><th scope="row">No eth0 on Ubuntu</th><td>Predictable interface names (<code>ens18</code>). Kali ships with them off, which is why it differed.</td></tr>
+</tbody></table>
 
-<section>
 <h2>Hardware</h2>
-<dl class="looks">
-<div><dt>Mini PC</dt><dd>Lenovo ThinkCentre, 8 GB RAM, 256 GB NVMe, Intel Core i5-7500T.</dd></div>
-<div><dt>Switch</dt><dd>TP-Link TL-SG108, unmanaged — no VLAN support, which is exactly why the isolation is done in Proxmox instead.</dd></div>
-<div><dt>Gateway</dt><dd>AT&amp;T ISP router.</dd></div>
-</dl>
-<p class="cap">Built as an ongoing project and documented as I go, not after the fact.</p>
-</section>
+<table class="plain"><tbody>
+<tr><th scope="row">Host</th><td>Lenovo ThinkCentre, i5-7500T, 8 GB RAM, 256 GB NVMe</td></tr>
+<tr><th scope="row">Switch</th><td>TP-Link TL-SG108, unmanaged, so segmentation happens in Proxmox</td></tr>
+</tbody></table>
 </main>
-
 </body>
 </html>

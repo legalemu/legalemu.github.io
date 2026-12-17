@@ -3,122 +3,153 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>emusecure: how it works | legalemu</title>
-<meta name="description" content="PowerShell scripts that find security problems on a Windows machine and fix the ones a script can handle.">
-<meta name="theme-color" content="#0e0e0e">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&family=Geist+Mono:wght@400&display=swap">
-<link rel="stylesheet" href="style.css?v=2">
+<title>emusecure | legalemu</title>
+<meta name="description" content="PowerShell toolkit that audits and hardens Windows desktops, servers and domain controllers.">
+<meta name="theme-color" content="#11201a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232f5d3f'/%3E%3Ctext x='16' y='23' font-family='Verdana' font-size='20' font-weight='bold' text-anchor='middle' fill='white'%3Ee%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
-<header class="top"><nav aria-label="Site">
-<a class="logo" href="index.html">legalemu.me</a>
-<a href="emusecure.html" aria-current="page">emusecure</a>
-<a href="cyberpatriot.html">cyberpatriot</a>
-<a href="resume.pdf">resume</a>
-<a class="gh" href="https://github.com/legalemu" aria-label="GitHub"><svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
-<a class="gh" href="https://www.linkedin.com/in/liam-murphy-06539142b" aria-label="LinkedIn"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
-</nav></header>
-<main class="w">
+<header>
+<p class="name"><a href="index.html">legalemu</a></p>
+<nav aria-label="Site">
+<a href="about.html">About</a>
+<a href="projects.html" aria-current="page">Projects</a>
+<a href="writeups.html">Writeups</a>
+<a href="cyberpatriot.html">CyberPatriot</a>
+<a href="resume.pdf">Resume</a>
+<a href="https://github.com/legalemu">GitHub</a>
+<a href="https://www.linkedin.com/in/liam-murphy-06539142b">LinkedIn</a>
+</nav>
+</header>
+<main>
 <h1>emusecure</h1>
-<p class="lead">emusecure finds security problems on a Windows machine and fixes the ones a script can handle.</p>
-<p>Checking Windows by hand means opening a different tool for nearly everything: one for accounts, one for services, others for the firewall, scheduled tasks and policy. I wrote two PowerShell scripts to do that work. One audits the machine and the other hardens it. Together they’re about 19,700 lines, and they run on desktops, servers and domain controllers. A third, much smaller script downloads tools for the problems that still need a person.</p>
+<p>A PowerShell toolkit I wrote to audit and harden Windows, from a standalone desktop up to a domain controller.</p>
+<p>Hardening by hand means bouncing between <code>secpol.msc</code>, <code>gpedit.msc</code>, Services, Task Scheduler, Defender and the firewall console, and it’s easy to miss one. <code>audit.ps1</code> does that sweep with 700+ checks informed by CIS Benchmarks, DISA STIGs and Microsoft Security Baselines. <code>harden.ps1</code> remediates what’s safe to automate. The two come to about 20,000 lines.</p>
+<p>Targets: Windows desktop, member server, DC (auto-detected)<br>
+Language: PowerShell<br>
+Version: 5.10</p>
 
 <section id="run">
-<h2>One run, start to finish</h2>
-<ol class="steps">
-<li><code>.\audit.ps1</code><p>Runs more than 700 checks and lists what it finds. <a href="#audit">How the audit works</a></p></li>
-<li><code>.\harden.ps1</code><p>Fixes what it can, either on its own or by asking about each change. <a href="#harden">How hardening works</a></p></li>
-<li><code>.\audit.ps1</code><p>Checks again in the same window and shows what got fixed. Some settings only take effect after a reboot.</p></li>
+<h2>Workflow</h2>
+<ol>
+<li><code>.\audit.ps1</code><p>Takes the baseline and lists every finding.</p></li>
+<li><code>.\harden.ps1</code><p>Remediates, either unattended or one prompt at a time.</p></li>
+<li><code>.\audit.ps1</code><p>Run again to diff against the saved baseline. Some settings only apply after a reboot.</p></li>
 </ol>
 </section>
 
 <section id="report">
-<h2>What a report looks like</h2>
-<div class="report"><input type="radio" name="r" id="r1" checked><input type="radio" name="r" id="r2">
-      <div class="tabs"><label for="r1">First run</label><label for="r2">After hardening</label></div>
-      <ul class="sheet s1">
-        <li>LAB-PC - 8 findings</li>
-        <li>Accounts | Administrators members | Administrator, dana, temp1</li>
-        <li>Accounts | Built-in Guest | Enabled</li>
-        <li>Defender | Real-time protection off</li>
-        <li>Password policy | Minimum length | 0</li>
-        <li>Scheduled tasks | \Updater | C:\Users\Public\upd.exe</li>
-        <li>Services | RemoteRegistry (Remote Registry) | StartMode=Auto State=Running</li>
-        <li>SMB | SMBv1 protocol | EnableSMB1Protocol=True</li>
-        <li>User files | Password database: old.kdbx | C:\Users\dana\Documents\old.kdbx</li>
-      </ul>
-<ul class="sheet s2">
-        <li>LAB-PC - 3 findings</li>
-        <li class="fx" style="--i:1">[fixed] Accounts | Built-in Guest</li>
-        <li class="fx" style="--i:2">[fixed] Defender | Real-time protection off</li>
-        <li class="fx" style="--i:3">[fixed] Password policy | Minimum length</li>
-        <li class="fx" style="--i:4">[fixed] Services | RemoteRegistry (Remote Registry)</li>
-        <li class="fx" style="--i:5">[fixed] SMB | SMBv1 protocol</li>
-        <li>Accounts | Administrators members | Administrator, dana, temp1</li>
-        <li>Scheduled tasks | \Updater | C:\Users\Public\upd.exe</li>
-        <li>User files | Password database: old.kdbx | C:\Users\dana\Documents\old.kdbx</li>
-      </ul></div>
-<p class="cap">A shortened example from a made-up machine.</p>
-<p>Each line gives a category, what was found and the detail behind it. The scheduled task line means a task called Updater starts a program from the Public folder, where anyone signed in can put files. Very little real software runs from there, so it’s worth a look.</p>
-<p>Three lines are left after hardening because a script can’t settle them. It has no way of knowing whether temp1 should be an admin, or whose passwords are in <code>old.kdbx</code>.</p>
+<h2>Report output</h2>
+<h3>First run</h3>
+<pre>LAB-PC - 8 findings
+Accounts | Administrators members | Administrator, dana, temp1
+Accounts | Built-in Guest | Enabled
+Defender | Real-time protection off
+Password policy | Minimum length | 0
+Scheduled tasks | \Updater | C:\Users\Public\upd.exe
+Services | RemoteRegistry (Remote Registry) | StartMode=Auto State=Running
+SMB | SMBv1 protocol | EnableSMB1Protocol=True
+User files | Password database: old.kdbx | C:\Users\dana\Documents\old.kdbx</pre>
+<h3>After hardening</h3>
+<pre>LAB-PC - 3 findings
+[fixed] Accounts | Built-in Guest
+[fixed] Defender | Real-time protection off
+[fixed] Password policy | Minimum length
+[fixed] Services | RemoteRegistry (Remote Registry)
+[fixed] SMB | SMBv1 protocol
+Accounts | Administrators members | Administrator, dana, temp1
+Scheduled tasks | \Updater | C:\Users\Public\upd.exe
+User files | Password database: old.kdbx | C:\Users\dana\Documents\old.kdbx</pre>
+<p class="small">Shortened example from a made-up host.</p>
+<p>Every line is <code>Category | Item | Detail</code>, so it greps cleanly. What’s left after hardening is judgment calls: whether <code>temp1</code> belongs in Administrators, why a task launches a binary out of <code>C:\Users\Public</code>, and whose passwords are in <code>old.kdbx</code>.</p>
 </section>
 
 <section id="audit">
 <h2>audit.ps1</h2>
-<p>The audit first asks about fast mode, which skips the slow checks. A full run also reads the event logs and AppData, and offers a deep scan of the file system. The report is copied to the clipboard and saved as a text file next to the script.</p>
-<p>The first report in a PowerShell window becomes the baseline. Later runs in that window are compared with it, so anything that’s gone is marked <code>[fixed]</code> and anything that wasn’t there before is marked <code>[new]</code>. Closing the window clears the baseline, but the text files stay.</p>
-<p>If a check breaks, the audit notes it in the report and moves on to the next one. The file search has a time limit, and the report says when it ran out.</p>
-<h3>Things that are easy to miss</h3>
-<dl class="looks">
-<div><dt>Hidden tasks</dt><dd>Deleting one registry value makes a scheduled task disappear from Task Scheduler while it keeps running. The audit reads the registry and lists any task missing that value.</dd></div>
-<div><dt>WMI events</dt><dd>Windows can run a command when something happens, without a scheduled task or a startup entry. The audit lists every one of these apart from the standard ones.</dd></div>
-<div><dt>Swapped services</dt><dd>A service can keep its normal name while loading someone else’s file. The audit checks that core services still run from System32 and under the right account.</dd></div>
-<div><dt>Sign-in screen</dt><dd>Sticky Keys and the On-Screen Keyboard can be opened before anyone signs in. The audit checks whether another program has been set to open in their place.</dd></div>
-<div><dt>Card numbers</dt><dd>A full run searches text files in user folders for payment card numbers. A match has to pass the checksum real cards use, which rules out most random numbers.</dd></div>
-</dl>
-<h3>Everything it covers</h3>
-<dl class="looks">
-<div><dt>Accounts</dt><dd>Local and domain accounts, privileged groups, password policy, user rights, autologon, hidden and recently made accounts</dd></div>
-<div><dt>Ways back in</dt><dd>Autostarts, scheduled tasks, WMI, Winlogon, LSA packages, port proxies, suspicious services</dd></div>
-<div><dt>Windows defenses</dt><dd>Defender and its exclusions, firewall, UAC, BitLocker, Secure Boot, AppLocker, audit policy, Windows Update</dd></div>
-<div><dt>Network</dt><dd>SMB, shares, RDP, WinRM, TLS, the hosts file, listening programs</dd></div>
-<div><dt>Server roles</dt><dd>Active Directory, certificate services, DNS, DHCP, IIS, Group Policy</dd></div>
-<div><dt>Installed apps</dt><dd>Apache, nginx, PHP, MySQL, SQL Server, Tomcat, FileZilla, OpenSSH, VNC, Chrome, Firefox, Office</dd></div>
-<div><dt>Files</dt><dd>Hacking tools, media, password lists, saved credentials, alternate data streams, unsigned programs</dd></div>
-</dl>
-<p class="after">With Active Directory, it also looks for ways someone could take over the domain. Examples are accounts that can copy every password hash, risky certificate templates and old Group Policy files with a password left inside.</p>
+<p>It asks whether to compare against the first-run baseline or reset it, then <code>Fast mode? (y/n)</code>. Fast mode skips the deep AppData and event log scan. Output goes to the clipboard and to <code>Audit-&lt;timestamp&gt;.txt</code> beside the script. The baseline is saved to disk, so it survives reboots, and later runs tag lines <code>[fixed]</code> or <code>[new]</code>. If PingCastle or PersistenceSniper sit next to the scripts, the audit runs them and folds their findings in. A check that throws gets logged and skipped instead of killing the run.</p>
+
+<h3>Stuff that hides well</h3>
+<table class="plain"><tbody>
+<tr><th scope="row">Hidden scheduled tasks</th><td>Delete a task’s <code>SD</code> value under <code>TaskCache\Tree</code> and it vanishes from Task Scheduler while still running. The audit reads the registry directly.</td></tr>
+<tr><th scope="row">WMI subscriptions</th><td>Filter, consumer and binding in <code>root\subscription</code>: code execution with no task, service or Run key.</td></tr>
+<tr><th scope="row">Service hijacking</th><td>Core services with a swapped <code>ImagePath</code> or <code>ServiceDll</code>, or running under the wrong account.</td></tr>
+<tr><th scope="row">Debugger hijacks</th><td>IFEO <code>Debugger</code> values, SilentProcessExit monitors and replaced accessibility binaries like <code>sethc.exe</code>.</td></tr>
+<tr><th scope="row">Deep persistence</th><td>COM hijacks, AMSI and SIP provider hijacks, KnownDLLs tampering, netsh helper DLLs and r77 rootkit keys.</td></tr>
+<tr><th scope="row">Loose secrets</th><td>Plaintext logins, SSNs, and card numbers validated with a Luhn check to cut false positives.</td></tr>
+</tbody></table>
+
+<h3>Coverage</h3>
+<table class="plain"><tbody>
+<tr><th scope="row">Identity and access</th><td>Local and domain accounts, privileged groups, password, lockout and Kerberos policy, user rights assignment, autologon</td></tr>
+<tr><th scope="row">Persistence</th><td>Run keys, scheduled tasks, services, WMI, Winlogon, IFEO, LSA packages, BITS jobs, port proxies</td></tr>
+<tr><th scope="row">Security policy</th><td>Defender preferences and exclusions, Windows Firewall, UAC, BitLocker, Secure Boot, AppLocker and WDAC, advanced audit policy, Windows Update</td></tr>
+<tr><th scope="row">Network services</th><td>SMBv1 and signing, share ACLs, RDP and NLA, WinRM, SChannel, hosts file, listening ports</td></tr>
+<tr><th scope="row">Active Directory</th><td>DCSync rights, AS-REP roastable and SPN accounts, unconstrained, constrained and resource-based delegation, AdminSDHolder ACEs, GPP <code>cpassword</code>, LAPS, krbtgt age, BadSuccessor</td></tr>
+<tr><th scope="row">AD CS</th><td>ESC1–ESC3, ESC6–ESC8, ESC11, ESC15 and ESC16 conditions</td></tr>
+<tr><th scope="row">Server roles and apps</th><td>IIS, DNS, DHCP, Apache, nginx, PHP, MySQL, MSSQL, Tomcat, FileZilla, OpenSSH, VNC, MailEnable, hMailServer, Redis</td></tr>
+<tr><th scope="row">Kernel and artifacts</th><td>Drivers and minifilters, test-signing and kernel debug flags, alternate data streams, attack tooling, unsigned binaries</td></tr>
+</tbody></table>
 </section>
 
 <section id="harden">
 <h2>harden.ps1</h2>
-<p>This one has to run as administrator. It asks <code>Hardening or guided? (h/g)</code>, then repairs the core Windows services before anything else. If someone has disabled the event log or pointed the firewall service at a different file, the script puts it back.</p>
-<table class="modes">
-<thead><tr><td class="nil"></td><th scope="col"><kbd>h</kbd>Hardening</th><th scope="col"><kbd>g</kbd>Guided</th></tr></thead>
+<p>Needs admin. It asks <code>Hardening or guided? (h/g)</code>. Hardening mode then makes a restore point on desktop Windows, asks on a DC whether to apply domain-wide changes, and asks for your account and critical services.</p>
+<div class="tw"><table>
+<thead><tr><th></th><th scope="col"><code>h</code> Hardening</th><th scope="col"><code>g</code> Guided</th></tr></thead>
 <tbody>
-<tr><th scope="row">What it does</th><td data-m="Hardening: ">Applies a security baseline to services, the firewall, Defender, account policy and Local Group Policy</td><td data-m="Guided: ">Goes through accounts, programs, shares, tasks and server apps</td></tr>
-<tr><th scope="row">What it asks for</th><td data-m="Hardening: ">The main account, and which services have to keep running. Domain controllers get one more question, about domain-wide changes</td><td data-m="Guided: ">Who should have access, then a yes or no before things like deleting an account. Some fixes happen without asking</td></tr>
-<tr><th scope="row">Restore point</th><td data-m="Hardening: ">Tries to make one on desktop Windows. None on servers</td><td data-m="Guided: ">None</td></tr>
+<tr><th scope="row">Does</th><td>Applies a baseline: services, firewall, Defender, account policy, Local Group Policy</td><td>Walks accounts, programs, shares, tasks and server apps</td></tr>
+<tr><th scope="row">Asks</th><td>Your account and the critical services; on a DC, whether to apply domain-wide changes</td><td>Authorized users and admins, then y/n before destructive changes</td></tr>
+<tr><th scope="row">Restore point</th><td>Attempted on desktop Windows, none on servers</td><td>None</td></tr>
 </tbody>
-</table>
-<p class="after">Both modes finish by saving a <code>Harden</code> text file of changes, failures and notes.</p>
-<h3>Hardening mode</h3>
-<p>The baseline turns off SMBv1, requires signed SMB traffic and blocks incoming connections unless a firewall rule allows them. Outside of domain controllers, it also sets a 14-character password minimum and locks accounts after 10 failed sign-ins.</p>
-<p>A baseline like that can break a server, so the script asks which services are critical. Answering <code>RDP</code> is enough for it to keep the three services behind Remote Desktop running, plus whatever they depend on. If RDP isn’t on the list, Remote Desktop gets turned off, unless that’s how you’re connected.</p>
-<h3>Guided mode</h3>
-<p>Guided mode starts from a list of who should be on the machine, then asks about whatever doesn’t match. These are the questions for two of the lines left in the report above:</p>
-<ul class="sheet ask">
-<li>Remove temp1 from Administrators? (y/n) <b>y</b></li>
-<li>Disable task \Updater (C:\Users\Public\upd.exe, runs as SYSTEM)? (y/n) <b>y</b></li>
+</table></div>
+
+<h3>Baseline highlights</h3>
+<ul>
+<li>SMBv1 off, SMB signing required, inbound firewall blocked by default</li>
+<li>LSASS as a protected process (<code>RunAsPPL</code>), WDigest plaintext caching off, NTLMv2 only</li>
+<li>Defender Attack Surface Reduction rules and a user rights baseline</li>
+<li>14-character passwords and lockout after 10 failures (non-DCs)</li>
 </ul>
-<p>When it resets passwords, it skips the account in use and any account a service signs in with, because the service would stop working.</p>
-<p>It also copies the settings files for PHP, MySQL, OpenSSH and nginx before editing them. If the program won’t start with the new file, or nginx rejects it, the old one goes back.</p>
+
+<h3>Lines from a real run</h3>
+<p>Selected from a run against a Server 2019 practice DC, condensed to the generic items.</p>
+<pre class="wrap">harden
+Lsa\LmCompatibilityLevel = 5 (NTLMv2 only)
+SecurityProviders\WDigest\UseLogonCredential = 0
+Lsa\RunAsPPL = 1, RunAsPPLBoot = 2
+NTDS LdapEnforceChannelBinding = 2, LDAPServerIntegrity = 2
+SCHANNEL ciphers off: NULL, DES 56/56, Triple DES 168
+Explorer\NoDriveTypeAutoRun = 255
+Screen saver lock: 900s, password required
+
+audit
+Anonymous LDAP enabled (dSHeuristics char 7 = 2)
+Pre-Windows 2000 Compatible Access contains Anonymous/Everyone
+ASR rule missing: LSASS credential theft
+NTLM inbound auditing off on DC
+Firewall: dropped packets not logged
+No outbound blocks for LOLBins (certutil, mshta, rundll32)</pre>
+
+<h3>Critical services</h3>
+<p>Answer <code>RDP, SMB, IIS</code> and it maps each to its service names and dependencies and leaves them running. Leave RDP off the list and Remote Desktop gets disabled, unless you’re connected over it.</p>
+
+<h3>Guided mode</h3>
+<p>Paste a CyberPatriot README or type the authorized users, and it asks about whatever doesn’t match:</p>
+<pre class="wrap">Remove temp1 from Administrators? (y/n) y
+Disable task \Updater (C:\Users\Public\upd.exe, runs as SYSTEM)? (y/n) y</pre>
+<p>Bulk password resets skip your own account and anything a service logs on with. PHP, MySQL, OpenSSH and nginx configs are backed up first, and restored if the service won’t start or nginx rejects the file.</p>
+<p>Both modes end with a <code>Harden-&lt;timestamp&gt;.txt</code> of changes, failures and notes.</p>
+</section>
+
+<section>
+<h2>New in 5.10</h2>
+<p>PingCastle and PersistenceSniper findings now feed into the same run, with lines that duplicate the audit dropped. Guided mode covers more AD hardening: recycle bin, OU deletion protection, <code>dSHeuristics</code>, Schema Admins and Protected Users. I cut false positives on things that are Windows defaults on a DC. In testing on the Dead By Daylight image, all five persistence artifacts I planted were removed.</p>
 </section>
 
 <section id="tools">
 <h2>tools.ps1</h2>
-<p>I didn’t make any of these. The script gets them from the sites that publish them and saves them in the Downloads folder.</p>
+<p>Pulls the third-party tools I use for manual triage from their publishers into Downloads. None of them are mine.</p>
 <table class="tools">
         <tbody>
           <tr><th scope="row">Sysinternals</th><td>Autoruns, Process Explorer and the rest of Microsoft’s suite</td></tr>
@@ -135,18 +166,11 @@
       </table>
 </section>
 
-<section class="care">
-<h2>Side effects</h2>
-<p>Hardening changes a lot of settings and there’s no single way to undo them all, so the machine should have a snapshot or a backup first. If nobody names a service the machine needs, it can get switched off.</p>
-<p>The audit can change things too. If DNS or Active Directory is stopped, the script starts it in order to check it, then mentions that in the report.</p>
-<p>Both scripts turn PowerShell logging off while they run. They leave script block and module logging on afterwards, even if it was off before. The audit puts transcription back how it was, but hardening mode turns it off through Group Policy, except on domain controllers.</p>
-<p><code>tools.ps1</code> replaces any folder in Downloads that has the same name as one of its tools, so anything saved in that folder is lost.</p>
-</section>
-
 <section>
-<h2>What it can’t tell you</h2>
-<p>A finding is something to look at, and plenty of them turn out to be fine. Every shared folder gets listed, for example, because the script can’t know which ones are meant to be there.</p>
-<p>A short report doesn’t prove a machine is clean either. The audit only finds what I’ve written a check for.</p>
+<h2>Before you run it</h2>
+<p>Take a snapshot. Hardening changes a lot of state and there is no single rollback. Name your critical services, because anything not listed may get disabled.</p>
+<p>The audit isn’t purely read-only: it starts a stopped DNS or AD DS service so it can query it, and reports that it did. Harden switches PowerShell logging off so its own run isn’t recorded, then turns script block and module logging on and puts transcription back how it was.</p>
+<p><code>tools.ps1</code> overwrites a Downloads folder that shares a tool’s name.</p>
 </section>
 </main>
 </body>

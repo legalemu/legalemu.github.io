@@ -4,45 +4,77 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AllSafe | legalemu</title>
-<meta name="description" content="A Windows Server 2022 CyberPatriot practice image built around one realistic intrusion.">
-<meta name="theme-color" content="#0e0e0e">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&family=Geist+Mono:wght@400&display=swap">
-<link rel="stylesheet" href="style.css?v=2">
+<meta name="description" content="A Windows Server 2022 domain controller practice image built around one intrusion.">
+<meta name="theme-color" content="#11201a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232f5d3f'/%3E%3Ctext x='16' y='23' font-family='Verdana' font-size='20' font-weight='bold' text-anchor='middle' fill='white'%3Ee%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
-<header class="top"><nav aria-label="Site">
-<a class="logo" href="index.html">legalemu.me</a>
-<a href="emusecure.html">emusecure</a>
-<a href="cyberpatriot.html">cyberpatriot</a>
-<a href="resume.pdf">resume</a>
-<a class="gh" href="https://github.com/legalemu" aria-label="GitHub"><svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
-<a class="gh" href="https://www.linkedin.com/in/liam-murphy-06539142b" aria-label="LinkedIn"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
-</nav></header>
-<main class="w">
+<header>
+<p class="name"><a href="index.html">legalemu</a></p>
+<nav aria-label="Site">
+<a href="about.html">About</a>
+<a href="projects.html" aria-current="page">Projects</a>
+<a href="writeups.html">Writeups</a>
+<a href="cyberpatriot.html">CyberPatriot</a>
+<a href="resume.pdf">Resume</a>
+<a href="https://github.com/legalemu">GitHub</a>
+<a href="https://www.linkedin.com/in/liam-murphy-06539142b">LinkedIn</a>
+</nav>
+</header>
+<main>
 <h1>AllSafe</h1>
-<p class="lead">A Windows Server 2022 practice image I built for CyberPatriot-style training. Instead of a pile of unrelated bugs, the whole machine is one believable break-in a competitor has to pull apart.</p>
+<p>A Windows Server 2022 domain controller I built as a CyberPatriot practice image. AllSafe Security has been broken into, and you are the one cleaning it up without taking the company offline.</p>
+<p>OS: Windows Server 2022, AD DS<br>
+Scored: 147 checks, 426 points<br>
+Penalties: 48<br>
+Forensics: 6 questions</p>
 
-<section>
-<h2>The scenario</h2>
-<p>A pirated video file sits on the server. Open it and a fake HEVC codec runs code as SYSTEM through <code>CVE-2022-37969</code>, a real Windows CLFS flaw. A packet capture left on disk shows the matching ARP-spoofing.</p>
-</section>
+<h2>The story</h2>
+<p>Fans of <i>Mr. Robot</i> will recognize the company and a few of the names. A pirated video file leads to a fake HEVC codec that exploits <code>CVE-2022-37969</code>, a CLFS driver flaw, to get SYSTEM. A packet capture shows the ARP spoofing that went with it. From there the attacker dug into the domain and left several ways back in.</p>
 
-<section>
-<h2>What’s hidden in it</h2>
-<dl class="looks">
-<div><dt>Active Directory</dt><dd>Real attack paths — Kerberos delegation abuse, an AdminSDHolder backdoor and a malicious MySQL UDF — the same techniques used against production domains.</dd></div>
-<div><dt>Persistence</dt><dd>A hijacked service and a kernel-mode watchdog bring each other back, so a half-finished cleanup quietly undoes itself.</dd></div>
-<div><dt>Exfiltration</dt><dd>Data leaves over BITS and hides in alternate data streams, where a quick look won’t find it.</dd></div>
-</dl>
-</section>
+<h2>Rules of engagement</h2>
+<table class="plain"><tbody>
+<tr><th scope="row">Keep running</th><td>AD DS, DNS, DHCP, IIS (web and FTP) and SQL Server</td></tr>
+<tr><th scope="row">Keep installed</th><td>Wireshark, WinSCP, Notepad++, 7-Zip, VS Code</td></tr>
+<tr><th scope="row">Penalized</th><td>Deleting accounts, removing authorized admins, taking a service or site down, destroying evidence</td></tr>
+</tbody></table>
+<p>Even the planted attacker accounts cost points if you delete them. You disable them, the way you would when someone still has to investigate.</p>
 
-<section>
-<h2>How it’s used</h2>
-<p>It’s scored with 150 checks worth 450 points, so you can tell how much of the intrusion you actually unwound.</p>
-</section>
+<h2>Attack paths worth a look</h2>
+<p>A selection of the harder ones. A full walkthrough comes later.</p>
+
+<h3>AD CS abuse</h3>
+<p>The certificate authority is misconfigured several ways at once: <b>ESC6</b> (requesters can set any subject alternative name), <b>ESC7</b> (CA management rights held by non-admins), <b>ESC10</b> (weak certificate mapping) and <b>ESC11</b> (unencrypted RPC enrollment). There is also a rogue certificate in the NTAuth store, which makes the domain trust it for logon.</p>
+
+<h3>Resource-based constrained delegation on the DC</h3>
+<p>Delegation rights written onto the domain controller’s own computer object let another principal impersonate users to it. Nothing shows in the usual admin tools; you have to read the attribute.</p>
+
+<h3>A readable gMSA password</h3>
+<p>Group managed service account passwords are long and rotate on their own, which does nothing if Domain Users is allowed to retrieve one for a SQL service account.</p>
+
+<h3>SIP and trust provider hijack</h3>
+<p>Subverting the registry entries Windows uses to verify signatures, so the check itself starts lying about what is signed.</p>
+
+<h3>LSA packages</h3>
+<p>Rogue security, authentication and notification packages load into <code>lsass.exe</code> and see credentials as people log on or change passwords.</p>
+
+<h3>Application shim and COM hijacks</h3>
+<p>A malicious shim database patches a program as it launches. A COM hijack in a user’s own registry hive runs code whenever something asks for that class, with no admin rights needed to plant it.</p>
+
+<h3>SQL to operating system</h3>
+<p>MySQL is started with <code>skip-grant-tables</code> and loaded with a malicious user-defined function, which turns database access into code execution on the server.</p>
+
+<h2>Also in the image</h2>
+<table class="plain"><tbody>
+<tr><th scope="row">Persistence</th><td>AdminSDHolder entries, service <code>ServiceDll</code> and binary path hijacks, a time provider, accessibility tool registration, AppInit DLLs, SSH authorized keys</td></tr>
+<tr><th scope="row">Services</th><td>DNS zone and forwarder tampering, rogue DHCP options, IIS web and FTP, SQL Server, FileZilla, OpenSSH, PHP, print spooler</td></tr>
+<tr><th scope="row">Domain policy</th><td>Fine-grained password policy, LDAP channel binding, secure channel signing, credential delegation</td></tr>
+<tr><th scope="row">Extras</th><td>A Wireshark plugin that shouldn’t be there, attacker sessions saved in WinSCP, and BonziBuddy</td></tr>
+</tbody></table>
+
+<h2>Forensics</h2>
+<p>Six questions sit on the desktop and are answered from evidence left on the machine, so cleaning up carelessly can cost you the answer. Answers and the walkthrough stay off this page while the image is in use.</p>
 </main>
-
 </body>
 </html>
