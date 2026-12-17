@@ -47,13 +47,15 @@ Team: 4</p>
 
 <h2>What the red team left behind</h2>
 <table class="plain"><tbody>
-<tr><th scope="row">MeshCentral agents</th><td>An open-source remote management tool they used to stay on the machines. It’s real software, so the file doesn’t look bad by itself.</td></tr>
+<tr><th scope="row">MeshCentral agent</th><td>A real remote management app installed as a Windows service. The service looked legitimate, so nobody flagged it for removal at first.</td></tr>
 <tr><th scope="row">Fake Spotlight tasks</th><td>Scheduled tasks named to look like the Windows Spotlight feature.</td></tr>
-<tr><th scope="row">BalloonAgent</th><td>A service I didn’t recognize.</td></tr>
-<tr><th scope="row">tesla.exe</th><td>It started a second process called the “rocket tesla”, so killing one didn’t fix it.</td></tr>
-<tr><th scope="row">pumpkin.exe</th><td>Put a Minecraft pumpkin on the screen. A dragon showed up too.</td></tr>
-<tr><th scope="row">nvgxd</th><td>Autoruns showed it as an NVIDIA driver. The file was in System32 and marked hidden and system, so you couldn’t see it unless Explorer was set to show protected operating system files.</td></tr>
-<tr><th scope="row">A disguised script file</th><td>A file in <code>C:\Windows</code> that said “i bet you can’t find me”. I deleted it several times.</td></tr>
+<tr><th scope="row">BalloonAgent</th><td>A service that kept coming back even after we deleted the files and folders behind it.</td></tr>
+<tr><th scope="row">tesla.exe</th><td>Put a Tesla Roadster on the screen, driving across it and doing flips, engine sounds included.</td></tr>
+<tr><th scope="row">pumpkin.exe</th><td>A separate process that put a Minecraft-style pumpkin on the screen. Ended up living in a BrowserCore-named folder under <code>C:\Windows</code>.</td></tr>
+<tr><th scope="row">dragon.exe</th><td>Another separate process. Put a fantasy dragon floating around the screen.</td></tr>
+<tr><th scope="row">octopus.exe</th><td>Covered the screen in ink and forced a restart.</td></tr>
+<tr><th scope="row">nvxgstd.exe</th><td>Showed up in Autoruns as “NVIDIA Graphics updater.” We spotted it running in Process Explorer but couldn’t find the file until we un-hid protected operating system files in Explorer. It kept coming back after we deleted it, sometimes as two processes at once.</td></tr>
+<tr><th scope="row">A disguised script</th><td><code>wscript.exe</code>, an official Microsoft program, running a hidden script out of <code>C:\Windows</code> that displayed “i bet you can’t find me”. I deleted it several times.</td></tr>
 <tr><th scope="row">Outbound C2</th><td>Traffic going out of the network to a command-and-control server.</td></tr>
 </tbody></table>
 <p>All of this came back with every inject, so removing it once didn’t do much.</p>
@@ -62,7 +64,7 @@ Team: 4</p>
 <p>WinRM kept going down and we couldn’t keep it up. We ended up with the lowest WinRM uptime and still won.</p>
 
 <h2>Tools</h2>
-<p>Hardening Kitty, Autoruns, System Informer, PingCastle and PersistenceSniper.</p>
+<p>Hardening Kitty and System Informer to find bad processes and services, Everything to find files that didn’t show up in Task Manager, plus Autoruns, PingCastle and PersistenceSniper.</p>
 
 <h2>Hardening</h2>
 <ul>
@@ -72,8 +74,16 @@ Team: 4</p>
 <li>Mitigations for <b>Kerberoasting</b>, where service tickets get cracked offline</li>
 </ul>
 
-<h2>Still to come</h2>
-<p>A longer writeup with the timeline and the injects is coming.</p>
+<h2>Ubuntu Server</h2>
+<p>The firewall, <code>ufw</code>, was off, so we turned it on. That broke <code>vsftpd</code>, our FTP server, until we opened port 21 and set up passive-mode ports in the firewall too. Apache kept getting shut off; a service restart brought it back the first few times. The attackers also used <code>iptables</code> to block ICMP, so ping stopped working until we found and removed those rules. Later they changed file permissions on the FTP server so some files couldn’t be reached, which we fixed by setting the permissions back to baseline.</p>
+<p>The hardest one was Apache going down for good near the end. We tried fixing a ServerName warning in the logs, then tried moving the log file, and neither did anything. It turned out the attackers had deleted an <code>Include</code> line in the config that pointed to <code>ports.conf</code>, the file that tells Apache which ports to listen on. Putting that line back fixed it.</p>
+
+<h2>Ubuntu machines</h2>
+<p>PAM, the system that handles logins, had a malicious entry added to it that stole passwords and gave the attackers a way back in. There was also a service that kept starting Caldera, a command-and-control tool, even after we killed the process, so we had to find what was restarting it instead of just stopping it again and again. We set up logging to watch for access attempts, too. The attackers kept finding new ways to block ping, which we fixed with <code>iptables</code> rules, firewall changes and <code>sysctl</code> settings, while only allowing the ports our real services actually needed.</p>
+
+<h2>Windows machines</h2>
+<p>The attackers mainly went after WinRM on our machine Windows2. We tried switching its startup type from Automatic (Delayed) to Automatic and restarting it, changing its logon account from Network Service to Local System, opening ports 5985 and 5986 in the firewall, and loosening the existing WinRM firewall rule. None of it kept the service up. We even spent some of our round funds on a security professional, and it still didn’t stay up.</p>
+<p>The other big one was <code>nvxgstd.exe</code>, which Autoruns listed as “NVIDIA Graphics updater.” We first saw it running in Process Explorer but couldn’t find the file on disk. Un-ticking “Hide protected operating system files” in Explorer showed it, so we deleted it and removed its Autoruns entry. The attackers kept adding it back, and sometimes it ran as two processes at once. We never got it off the system for good, but by the end we knew exactly how it persisted and where its file and registry entries were.</p>
 </main>
 <footer><a href="https://github.com/legalemu">GitHub</a><a href="https://www.linkedin.com/in/liam-murphy-06539142b">LinkedIn</a></footer>
 </body>
