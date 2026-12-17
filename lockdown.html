@@ -30,7 +30,7 @@ Format: CCDC-style blue team<br>
 Host: University at Buffalo<br>
 Date: November 14, 2026<br>
 Team: 4</p>
-<p>The scenario: LockStar Games is about to launch Grand Tech Auto, and a hacking group called Five-Star Threat wants the launch to fail. We defended the company’s network against a live red team while keeping it scored as up and finishing business injects. I coordinated our team.</p>
+<p>LockStar Games is about to launch Grand Tech Auto, and a hacking group called Five-Star Threat wants the launch to fail. Our job was to defend the company’s network against a live red team, keep the services up and finish the business injects.</p>
 
 <h2>The environment</h2>
 <table class="plain"><tbody>
@@ -42,24 +42,24 @@ Team: 4</p>
 </tbody></table>
 
 <h2>How it was scored</h2>
-<p>Service uptime was 45% of the score, checked every 20 seconds, with LDAP worth the most per check (4), then DNS (3), SSH and WinRM (2) and the rest 1 each. Injects, written up like reports for a boss, were another 45%, and the CTF questions were 10%.</p>
-<p>Tools had to be free, open source and public for at least three months. Scripts couldn’t be pre-staged, and nothing could be reverted to a snapshot.</p>
+<p>Service uptime was 45% of the score and was checked every 20 seconds. LDAP was worth the most per check (4), then DNS (3), SSH and WinRM (2), and everything else was 1. Injects, which are business tasks written up like reports for a boss, were another 45%. The CTF was the last 10%.</p>
+<p>Tools had to be free and open source and public for at least three months. We couldn’t pre-stage scripts or revert to a snapshot.</p>
 
 <h2>What the red team left behind</h2>
 <table class="plain"><tbody>
-<tr><th scope="row">MeshCentral agents</th><td>An open-source remote management tool used as a foothold. It’s legitimate software, so the binary alone doesn’t look malicious.</td></tr>
-<tr><th scope="row">Fake Spotlight tasks</th><td>Scheduled tasks named to pass as the built-in Windows Spotlight feature.</td></tr>
-<tr><th scope="row">BalloonAgent</th><td>A service I didn’t recognize and couldn’t place, which is usually reason enough to look at it.</td></tr>
-<tr><th scope="row">tesla.exe</th><td>A process that spawned a second one, the new “rocket tesla”, so killing one wasn’t enough.</td></tr>
-<tr><th scope="row">pumpkin.exe</th><td>Put a Minecraft-style pumpkin overlay on the screen. A dragon showed up too.</td></tr>
-<tr><th scope="row">nvgxd</th><td>Autoruns listed it as an NVIDIA graphics driver. The file sat in System32 flagged hidden and system, so it stayed out of sight unless Explorer was told to show protected operating system files.</td></tr>
-<tr><th scope="row">A disguised script file</th><td>It sat in <code>C:\Windows</code> and displayed “i bet you can’t find me”. Easy to delete, but I had to do it several times.</td></tr>
-<tr><th scope="row">Outbound C2</th><td>Command-and-control traffic leaving the network.</td></tr>
+<tr><th scope="row">MeshCentral agents</th><td>An open-source remote management tool they used to stay on the machines. It’s real software, so the file doesn’t look bad by itself.</td></tr>
+<tr><th scope="row">Fake Spotlight tasks</th><td>Scheduled tasks named to look like the Windows Spotlight feature.</td></tr>
+<tr><th scope="row">BalloonAgent</th><td>A service I didn’t recognize.</td></tr>
+<tr><th scope="row">tesla.exe</th><td>It started a second process called the “rocket tesla”, so killing one didn’t fix it.</td></tr>
+<tr><th scope="row">pumpkin.exe</th><td>Put a Minecraft pumpkin on the screen. A dragon showed up too.</td></tr>
+<tr><th scope="row">nvgxd</th><td>Autoruns showed it as an NVIDIA driver. The file was in System32 and marked hidden and system, so you couldn’t see it unless Explorer was set to show protected operating system files.</td></tr>
+<tr><th scope="row">A disguised script file</th><td>A file in <code>C:\Windows</code> that said “i bet you can’t find me”. I deleted it several times.</td></tr>
+<tr><th scope="row">Outbound C2</th><td>Traffic going out of the network to a command-and-control server.</td></tr>
 </tbody></table>
-<p>Everything above came back with each new inject, all day. Removing a process once didn’t count for much, so we hunted for whatever was re-creating it.</p>
+<p>All of this came back with every inject, so removing it once didn’t do much.</p>
 
 <h2>WinRM</h2>
-<p>WinRM went down constantly and we couldn’t keep it up, so we stopped chasing it and spent the time on what we could fix. Our WinRM uptime ended up the lowest, and we won anyway.</p>
+<p>WinRM kept going down and we couldn’t keep it up. We ended up with the lowest WinRM uptime and still won.</p>
 
 <h2>Tools</h2>
 <p>Hardening Kitty, Autoruns, System Informer, PingCastle and PersistenceSniper.</p>
@@ -69,11 +69,11 @@ Team: 4</p>
 <li>Account lockout policy and Group Policy across the domain</li>
 <li>SMBv1 removed, with EternalBlue (MS17-010) mitigations</li>
 <li>Mitigations for <b>DCSync</b>, where an account with replication rights pulls password hashes from the DC</li>
-<li>Mitigations for <b>Kerberoasting</b>, where service tickets are cracked offline</li>
+<li>Mitigations for <b>Kerberoasting</b>, where service tickets get cracked offline</li>
 </ul>
 
 <h2>Still to come</h2>
-<p>A longer writeup with the timeline and injects.</p>
+<p>A longer writeup with the timeline and the injects is coming.</p>
 </main>
 <footer><a href="https://github.com/legalemu">GitHub</a><a href="https://www.linkedin.com/in/liam-murphy-06539142b">LinkedIn</a></footer>
 </body>
