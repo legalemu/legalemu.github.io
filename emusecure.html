@@ -100,17 +100,16 @@ User files | Password database: old.kdbx | C:\Users\dana\Documents\old.kdbx</pre
 <tbody>
 <tr><th scope="row">Does</th><td>Applies a baseline: services, firewall, Defender, account policy, Local Group Policy</td><td>Walks accounts, programs, shares, tasks and server apps</td></tr>
 <tr><th scope="row">Asks</th><td>Your account and the critical services; on a DC, whether to apply domain-wide changes</td><td>Authorized users and admins, then y/n before destructive changes</td></tr>
-<tr><th scope="row">Restore point</th><td>Attempted on desktop Windows, none on servers</td><td>None</td></tr>
 </tbody>
 </table></div>
 
-<h3>Baseline highlights</h3>
-<ul>
-<li>SMBv1 off, SMB signing required, inbound firewall blocked by default</li>
-<li>LSASS as a protected process (<code>RunAsPPL</code>), WDigest plaintext caching off, NTLMv2 only</li>
-<li>Defender Attack Surface Reduction rules and a user rights baseline</li>
-<li>14-character passwords and lockout after 10 failures (non-DCs)</li>
-</ul>
+<h3>What the baseline actually blocks</h3>
+<table class="plain"><tbody>
+<tr><th scope="row">SMBv1 off, signing required</th><td>SMBv1 is how EternalBlue (MS17-010) and WannaCry spread between machines with no one clicking anything. Signing stops someone on the network from tampering with SMB traffic in transit.</td></tr>
+<tr><th scope="row">LSASS protected, WDigest off, NTLMv2 only</th><td>LSASS holds credentials in memory, so making it a protected process (<code>RunAsPPL</code>) stops tools like Mimikatz from just reading them out. WDigest used to cache plaintext passwords there for no reason, and NTLMv2-only shuts off downgrade attacks to older, crackable NTLM.</td></tr>
+<tr><th scope="row">Defender ASR rules, a user rights baseline</th><td>Attack Surface Reduction rules block specific tricks, like Office spawning a child process or credential theft from LSASS, that plain antivirus signatures miss. The user rights baseline catches rights like “log on as a service” handed out way wider than they should be.</td></tr>
+<tr><th scope="row">14-character passwords, lockout after 10 failures</th><td>Long enough that cracking a stolen hash takes real time, and a high enough lockout threshold that a password spray gets slowed down without locking out someone who just mistyped.</td></tr>
+</tbody></table>
 
 <h3>Lines from a real run</h3>
 <p>Picked from a run on a Server 2019 practice DC and cut down to the generic ones.</p>
