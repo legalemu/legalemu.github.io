@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lockdown v20 writeup | legalemu</title>
+<meta name="description" content="Blue team notes from the University at Buffalo Lockdown v20 competition.">
+<meta name="theme-color" content="#11201a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232f5d3f'/%3E%3Ctext x='16' y='23' font-family='Verdana' font-size='20' font-weight='bold' text-anchor='middle' fill='white'%3Ee%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=6">
+</head>
+<body>
+<header>
+<p class="name"><a href="index.html">legalemu</a></p>
+<nav aria-label="Site">
+<a href="about.html">About</a>
+<a href="projects.html">Projects</a>
+<a href="writeups.html" aria-current="page">Writeups</a>
+<a href="cyberpatriot.html">CyberPatriot</a>
+<a href="resume.pdf">Resume</a>
+<a href="https://github.com/legalemu">GitHub</a>
+<a href="https://www.linkedin.com/in/liam-murphy-06539142b">LinkedIn</a>
+</nav>
+</header>
+<main>
+<h1>Lockdown v20</h1>
+<p>Result: 1st place<br>
+Format: CCDC-style blue team<br>
+Host: University at Buffalo<br>
+Team: 4</p>
+<p>You get an environment that may already be compromised, a red team that keeps attacking it, and business injects to finish while services stay scored as up. I coordinated our team.</p>
+
+<h2>Scope</h2>
+<table class="plain"><tbody>
+<tr><th scope="row">Windows</th><td>One Active Directory domain controller and two Windows 10 endpoints</td></tr>
+<tr><th scope="row">Also in play</th><td>Ubuntu and pfSense</td></tr>
+<tr><th scope="row">Kept up</th><td>DNS, LDAP, Kerberos and WinRM, the whole way through</td></tr>
+</tbody></table>
+
+<h2>Persistence we removed</h2>
+<table class="plain"><tbody>
+<tr><th scope="row">MeshCentral agents</th><td>An open-source remote management tool, used here as a remote access foothold. It’s legitimate software, so the binary alone doesn’t look malicious.</td></tr>
+<tr><th scope="row">Fake Spotlight tasks</th><td>Scheduled tasks named to pass as the built-in Windows Spotlight feature.</td></tr>
+<tr><th scope="row">Outbound C2</th><td>Command-and-control traffic leaving the network.</td></tr>
+</tbody></table>
+
+<h2>Hardening</h2>
+<ul>
+<li>Account lockout policy and Group Policy across the domain</li>
+<li>SMBv1 removed, with EternalBlue (MS17-010) mitigations</li>
+<li>Mitigations for <b>DCSync</b>, where an account with replication rights pulls password hashes from the DC</li>
+<li>Mitigations for <b>Kerberoasting</b>, where service tickets are cracked offline</li>
+</ul>
+
+<h2>Still to come</h2>
+<p>A longer writeup with the timeline and injects, once I’ve pulled my notes together.</p>
+</main>
+</body>
+</html>

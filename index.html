@@ -4,34 +4,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>legalemu</title>
-<meta name="description" content="Networking labs and Windows security projects by legalemu.">
-<meta name="theme-color" content="#0e0e0e">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&family=Geist+Mono:wght@400&display=swap">
-<link rel="stylesheet" href="style.css?v=2">
+<meta name="description" content="Windows security, CyberPatriot and home lab work by legalemu.">
+<meta name="theme-color" content="#11201a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232f5d3f'/%3E%3Ctext x='16' y='23' font-family='Verdana' font-size='20' font-weight='bold' text-anchor='middle' fill='white'%3Ee%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
-<header class="top"><nav aria-label="Site">
-<a class="logo" href="index.html">legalemu.me</a>
-<a href="emusecure.html">emusecure</a>
-<a href="cyberpatriot.html">cyberpatriot</a>
-<a href="resume.pdf">resume</a>
-<a class="gh" href="https://github.com/legalemu" aria-label="GitHub"><svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
-<a class="gh" href="https://www.linkedin.com/in/liam-murphy-06539142b" aria-label="LinkedIn"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
-</nav></header>
-<main class="w home">
-<h1>legalemu</h1>
-<p class="lead">I’m learning networking and cybersecurity by building labs, breaking them on purpose and writing scripts to fix what I find.</p>
-<h2>Projects</h2>
-<ul class="feat">
-<li><a href="emusecure.html">emusecure</a> — PowerShell scripts, about 19,700 lines, that audit a Windows machine and fix what a script safely can.</li>
-<li><a href="allsafe.html">AllSafe</a> — a Windows Server 2022 practice image built around one believable break-in.</li>
-<li><a href="networking-lab.html">Networking Lab</a> — an isolated Kali-vs-Linux attack-and-defend lab on a single mini PC.</li>
-<li><a href="portable-lab.html">Portable Networking Lab</a> — a Juniper and Proxmox rack split into four VLANs, built to travel.</li>
-<li><a href="cyberpatriot.html">CyberPatriot</a> — my competition teams and per-round scores, two seasons in.</li>
-</ul>
-</main>
+<header>
+<p class="name"><a href="index.html">legalemu</a></p>
+<nav aria-label="Site">
+<a href="about.html">About</a>
+<a href="projects.html">Projects</a>
+<a href="writeups.html">Writeups</a>
+<a href="cyberpatriot.html">CyberPatriot</a>
+<a href="resume.pdf">Resume</a>
+<a href="https://github.com/legalemu">GitHub</a>
+<a href="https://www.linkedin.com/in/liam-murphy-06539142b">LinkedIn</a>
+</nav>
+</header>
+<main>
+<p style="margin-top:22px">I’m a high school student working on Windows security and networking. I lead my school’s CyberPatriot club, compete in CCDC-style defense, and write PowerShell for the work I got tired of doing by hand.</p>
 
+<h2>Work</h2>
+<ul>
+<li><a href="emusecure.html">emusecure</a>: PowerShell that audits and hardens Windows, Server and domain controllers</li>
+<li><a href="allsafe.html">AllSafe</a>: a Server 2022 domain controller practice image built around one intrusion</li>
+<li><a href="lockdown.html">Lockdown v20</a>: how our four-person blue team defended AD against a live red team</li>
+<li><a href="networking-lab.html">Networking Lab</a>: an isolated Proxmox attack-and-defend range on a mini PC</li>
+<li><a href="portable-lab.html">Portable Networking Lab</a>: a Juniper rack with four VLANs, built to travel</li>
+</ul>
+
+<h2>Results</h2>
+<table class="plain"><tbody>
+<tr><th scope="row">Lockdown v20</th><td>1st place, University at Buffalo</td></tr>
+<tr><th scope="row">CyberPatriot 19</th><td>1st in North Carolina after rounds 1 and 2 (<a href="cyberpatriot.html">scores</a>)</td></tr>
+<tr><th scope="row">CyberPatriot 18</th><td>National semifinals, Gold tier</td></tr>
+<tr><th scope="row">Certifications</th><td>CompTIA A+, IT Specialist: Python</td></tr>
+</tbody></table>
+</main>
 </body>
 </html>
