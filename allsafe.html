@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AllSafe Windows Server | legalemu</title>
-<meta name="description" content="A Windows Server 2022 domain controller practice image for CyberPatriot.">
+<meta name="description" content="A Windows Server 2022 domain controller practice image for CyberPatriot, based on the company fsociety hacks in Mr. Robot.">
 <meta name="theme-color" content="#0f1626">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="emu.png">
@@ -26,11 +26,13 @@
 <main>
 <h1>AllSafe Windows Server</h1>
 <h2>Overview</h2>
-<p>I made this as a CyberPatriot practice image. It’s a Server 2022 domain controller for a made-up company, AllSafe Security, that has already been broken into. Your job is to clean it up without taking the company offline.</p>
-<h2>Scenario</h2>
-<p>The names come from <i>Mr. Robot</i>. In the story, someone on staff torrented a TV episode onto a production server and a fake codec installer came with it. The attacker used it to get SYSTEM, then spread through the domain and left persistence mechanisms all over the server: backdoors, hijacked services and autostart entries.</p>
+<p>I made this as a CyberPatriot practice image. It’s a Server 2022 domain controller based on AllSafe, the cybersecurity company from <i>Mr. Robot</i> that fsociety hacks. The breach has already happened. Your job is to clean it up without taking the company offline.</p>
 <p>OS: Windows Server 2022, AD DS<br>
 Forensics: coming soon</p>
+
+<h2>Scenario</h2>
+<p>fsociety gets in through a fake codec installer that rides along with a pirated TV episode. The installer exploits CVE-2022-37969, a real Windows zero-day in the Common Log File System driver, <code>CLFS.sys</code>, to go from a normal user to SYSTEM. From there they spread through the domain and leave persistence mechanisms all over the server: backdoors, hijacked services and autostart entries.</p>
+<p>CLFS is the kernel driver Windows uses for transaction logs. The bug is a missing bounds check on metadata inside a log’s base log file, so a specially crafted log makes the driver write outside the memory it should. The exploit used in the wild, which Zscaler captured and published a full analysis of, turns that out-of-bounds write into a kernel write primitive and then swaps in a SYSTEM token. Microsoft patched it in September 2022. Zscaler’s <a href="https://www.zscaler.com/blogs/security-research/technical-analysis-zero-day-vulnerability-cve-2022-37969-part-1-root-cause">root cause write-up</a> goes through it in detail.</p>
 
 <h2>Critical services and penalties</h2>
 <p>AD DS, DNS, DHCP, IIS (web and FTP) and SQL Server all have to keep running, and so do the company sites. Wireshark, WinSCP, Notepad++, 7-Zip and VS Code have to stay installed. Deleting an account, removing a real admin, taking a service down or destroying evidence costs you points. That includes the attacker’s own accounts: disable them, because someone still has to investigate.</p>
