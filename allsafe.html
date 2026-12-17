@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AllSafe Windows Server | legalemu</title>
-<meta name="description" content="A Windows Server 2022 domain controller practice image built around one intrusion.">
+<meta name="description" content="A Windows Server 2022 domain controller practice image for CyberPatriot.">
 <meta name="theme-color" content="#0f1626">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="emu.png">
@@ -25,58 +25,24 @@
 </header>
 <main>
 <h1>AllSafe Windows Server</h1>
-<p>A Windows Server 2022 domain controller I built as a CyberPatriot practice image. AllSafe Security has been broken into, and you are the one cleaning it up without taking the company offline.</p>
+<p>I made this as a CyberPatriot practice image. It’s a Server 2022 domain controller for a made-up company, AllSafe Security, that has already been broken into. Your job is to clean it up without taking the company offline.</p>
+<p>The names come from <i>Mr. Robot</i>. In the story, someone on staff torrented a TV episode onto a production server and a fake codec installer came with it. The attacker used it to get SYSTEM, then spread through the domain and left persistence everywhere.</p>
 <p>OS: Windows Server 2022, AD DS<br>
 Forensics: coming soon</p>
 
-<h2>The story</h2>
-<p>Fans of <i>Mr. Robot</i> will recognize the company and a few of the names. Someone on staff torrented a TV episode onto a production server, and a fake codec installer came with it. The attacker used that to get SYSTEM, moved through the domain and left persistence behind.</p>
+<h2>What has to stay up</h2>
+<p>AD DS, DNS, DHCP, IIS (web and FTP) and SQL Server all have to keep running, and so do the company sites. Wireshark, WinSCP, Notepad++, 7-Zip and VS Code have to stay installed. Deleting an account, removing a real admin, taking a service down or destroying evidence costs you points. That includes the attacker’s own accounts: disable them, because someone still has to investigate.</p>
 
-<h2>Rules of engagement</h2>
-<table class="plain"><tbody>
-<tr><th scope="row">Keep running</th><td>AD DS, DNS, DHCP, IIS (web and FTP), SQL Server and the company sites</td></tr>
-<tr><th scope="row">Keep installed</th><td>Wireshark, WinSCP, Notepad++, 7-Zip, VS Code</td></tr>
-<tr><th scope="row">Penalized</th><td>Deleting accounts, removing authorized admins, taking a service or site down, destroying evidence</td></tr>
-</tbody></table>
-<p>Even the planted attacker accounts cost points if you delete them. You disable them, the way you would when someone still has to investigate.</p>
+<h2>The harder parts</h2>
+<p>Most of the image is normal CyberPatriot work: weak policy, bad service configs, leftover backdoors. These are the parts I enjoyed building most, because you have to actually dig for them.</p>
+<p>The certificate authority is broken several ways at once (ESC6, ESC7, ESC10 and ESC11), and a rogue certificate sits in the NTAuth store, so the domain trusts it for logon.</p>
+<p>The domain controller’s own computer object has resource-based constrained delegation set on it, and one regular account is trusted for constrained delegation. Neither shows up in the usual admin tools unless you read the attributes.</p>
+<p>Domain Users can read the managed password of a SQL service account’s gMSA. Those passwords rotate on their own, but that doesn’t help when anyone can pull the current one.</p>
+<p>Some persistence hides in places people forget: a hijacked trust provider (SIP), rogue LSA packages, a time provider, a shim database, and a COM hijack in a user’s own registry hive.</p>
+<p>MySQL starts with <code>skip-grant-tables</code> and has a malicious UDF loaded, which turns database access into code execution on the server.</p>
 
-<h2>Attack paths worth a look</h2>
-<p>A selection of the harder ones. A full walkthrough comes later.</p>
-
-<h3>AD CS abuse</h3>
-<p>The certificate authority is misconfigured several ways at once: <b>ESC6</b> (requesters can set any subject alternative name), <b>ESC7</b> (CA management rights held by non-admins), <b>ESC10</b> (weak certificate mapping) and <b>ESC11</b> (unencrypted RPC enrollment). There is also a rogue certificate in the NTAuth store, which makes the domain trust it for logon, and a web enrollment endpoint to remove.</p>
-
-<h3>Resource-based constrained delegation on the DC</h3>
-<p>Delegation rights written onto the domain controller’s own computer object let another principal impersonate users to it. Nothing shows in the usual admin tools; you have to read the attribute.</p>
-
-<h3>Constrained delegation on a user</h3>
-<p>One ordinary account is trusted to delegate, so whoever controls it can act as someone else against the services listed on it.</p>
-
-<h3>A readable gMSA password</h3>
-<p>Group managed service account passwords are long and rotate on their own, which does nothing if Domain Users is allowed to retrieve one for a SQL service account.</p>
-
-<h3>SIP and trust provider hijack</h3>
-<p>Subverting the registry entries Windows uses to verify signatures, so the check itself starts lying about what is signed.</p>
-
-<h3>LSA packages</h3>
-<p>Rogue security, authentication and notification packages load into <code>lsass.exe</code> and see credentials as people log on or change passwords.</p>
-
-<h3>Application shim and COM hijacks</h3>
-<p>A malicious shim database patches a program as it launches. A COM hijack in a user’s own registry hive runs code whenever something asks for that class, with no admin rights needed to plant it.</p>
-
-<h3>SQL to operating system</h3>
-<p>MySQL is started with <code>skip-grant-tables</code> and loaded with a malicious user-defined function, which turns database access into code execution on the server.</p>
-
-<h2>Also in the image</h2>
-<table class="plain"><tbody>
-<tr><th scope="row">Persistence</th><td>AdminSDHolder entries, service <code>ServiceDll</code> and binary path hijacks, a time provider, accessibility tool registration, Winlogon Shell and Userinit, AppInit DLLs, SSH authorized keys</td></tr>
-<tr><th scope="row">Services</th><td>DNS zone and forwarder tampering, rogue DHCP options, IIS web and FTP (including a static <code>machineKey</code>), SQL Server, FileZilla, OpenSSH, PHP, print spooler</td></tr>
-<tr><th scope="row">Domain policy</th><td>Fine-grained password policy, LDAP channel binding, secure channel signing, credential delegation</td></tr>
-<tr><th scope="row">Extras</th><td>A Wireshark plugin that shouldn’t be there, attacker sessions saved in WinSCP, and BonziBuddy</td></tr>
-</tbody></table>
-
-<h2>Forensics</h2>
-<p>Coming soon. The six forensic questions are the hardest part of the image, so they get their own writeup.</p>
+<h2>Still to come</h2>
+<p>The forensic questions, and a full walkthrough of every vulnerability and why it matters.</p>
 </main>
 <footer><a href="https://github.com/legalemu">GitHub</a><a href="https://www.linkedin.com/in/liam-murphy-06539142b">LinkedIn</a></footer>
 </body>
