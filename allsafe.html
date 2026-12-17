@@ -28,6 +28,7 @@
 <h2>Overview</h2>
 <p>I made this as a CyberPatriot practice image. It’s a Windows Server 2022 domain controller based on AllSafe, the cybersecurity company in <i>Mr. Robot</i> that fsociety hacks. The break-in already happened. Your job is to clean it up without taking the company’s services down.</p>
 <p>OS: Windows Server 2022, AD DS<br>
+Scoring: 250 points: 200 vulnerabilities, 50 forensics<br>
 Forensics: coming soon</p>
 
 <h2>Scenario</h2>
@@ -37,18 +38,101 @@ Forensics: coming soon</p>
 <p>There’s a public PoC on GitHub, <a href="https://github.com/fortra/CVE-2022-37969">fortra/CVE-2022-37969</a>, but it didn’t work as-is on this image, so I rebuilt it with AI tools. The biggest snag was an error code (6612) from reopening the same crafted log file more than once; CLFS treats a reopened log differently and the exploit’s layout assumptions didn’t hold. The fix was to give every attempt a fresh, randomly named log file instead of reusing one.</p>
 
 <h2>Critical services and penalties</h2>
-<p>AD DS, DNS, DHCP, IIS (web and FTP) and SQL Server have to keep running, and so do the company sites. Wireshark, WinSCP, Notepad++, 7-Zip and VS Code have to stay installed. You lose points for deleting accounts, removing real admins, taking services down or destroying evidence. Disable the attacker’s accounts instead of deleting them.</p>
+<p>AD DS, AD CS, DNS, DHCP, IIS, IIS FTP, SQL Server, MySQL, OpenSSH, PHP, the print server and SMB all have to keep running, and so do the company’s sites (Allsafe, Allsafe File Server, Allsafe Admin and Allsafe FTP). Wireshark, Npcap, WinSCP, Notepad++, 7-Zip, VLC and VS Code have to stay installed, and so does Sysmon, which is running as the image’s EDR. The server also has 27 authorized user accounts and 5 domain admins that have to survive cleanup, along with two shares (one for insurance files, one with a few video files) that have to stay up.</p>
+<p>Points come off for deleting any of those accounts, pulling a real admin out of Domain Admins, taking a critical service or site down, or removing one of the required tools. Disable the attacker’s own accounts rather than deleting them, and do the forensics before you clean anything up: a fix that’s correct in the long run can still destroy the evidence you need for a question.</p>
 
 <h2>Notable vulnerabilities</h2>
-<p>Most of the image is normal CyberPatriot stuff like weak policies, bad service settings and leftover backdoors. These are the harder ones.</p>
-<p>The certificate authority has several problems (ESC6, ESC7, ESC10 and ESC11), and there’s a fake certificate in the NTAuth store that the domain trusts for logon.</p>
-<p>The domain controller’s computer object has resource-based constrained delegation set on it, and one normal user account has constrained delegation. You only see these if you look at the attributes.</p>
-<p>Domain Users can read the gMSA password for a SQL service account. gMSA passwords change on their own, but anyone can still read the current one.</p>
-<p>Some backdoors are in places people forget: a hijacked trust provider (SIP), fake LSA packages, a time provider, a shim database and a COM hijack in a user’s registry.</p>
-<p>MySQL starts with <code>skip-grant-tables</code> and has a malicious UDF loaded, so database access turns into code execution on the server.</p>
+<p>Most of the 200 vulnerability points are normal CyberPatriot stuff: weak policies, bad service settings, things left wide open. Here’s the full list by category, with the ones I think are the cleverest or easiest to miss called out.</p>
+
+<h3>Active Directory</h3>
+<p>The AD section is the backbone of the image, so this is where I put the most effort.</p>
+<ul>
+<li><b>AdminSDHolder.</b> A couple of accounts had extra permissions added through AdminSDHolder, which protects every privileged account in the domain. Changing it is a quiet way to keep access on <i>all</i> of them at once, since AD reapplies it on a timer. This is the one I’m proudest of.</li>
+<li><b>Kerberoastable account.</b> An account had a servicePrincipalName set on it for no reason, which means anyone can request its service ticket and try to crack the password offline.</li>
+<li><b>RBCD on the domain controller.</b> Resource-based constrained delegation was set on the DC’s own computer object, which lets whoever controls it impersonate any user against the DC. This one’s easy to miss because it doesn’t show up in any of the normal admin tools; you have to read the object’s attributes.</li>
+<li><b>Delegation on a regular account.</b> One normal user account was trusted for delegation to several services, including Kerberos itself.</li>
+<li><b>Plaintext password in an AD attribute.</b> A real password was sitting in <code>unixUserPassword</code>, an attribute meant for syncing with Linux logins.</li>
+<li><b>Certificate mapped to the built-in administrator.</b> A certificate was added to the built-in admin’s <code>altSecurityIdentities</code>, which lets anyone holding that certificate log in as the administrator without ever knowing the password.</li>
+<li><b>Readable gMSA password.</b> Domain Users could read the managed password for a SQL service account. gMSA passwords rotate on their own, but that doesn’t help if everyone can read the current one.</li>
+<li><b>ACL abuse between two users.</b> One account had write access to another account’s AD object, left over from a permission that should never have been granted.</li>
+<li>A weak fine-grained password policy, the DC accepting machine password changes, LDAP channel binding, Netlogon secure channel protection, an LSASS crash-dump setting that writes credentials to disk, default credentials shared across every server, blank passwords that should only work at the console, LM hashes, anonymous SAM enumeration, a weak baseline password policy, NTLM fallback, and one unauthorized account.</li>
+<li><b>AS-REP roastable account.</b> One account had Kerberos pre-authentication disabled, so anyone can request and crack its ticket without a password attempt ever showing up in the logs.</li>
+</ul>
+
+<h3>AD CS (certificate services)</h3>
+<ul>
+<li><b>ESC6.</b> The CA let a requester supply their own subject alternative name on a certificate request, so anyone could ask for a certificate claiming to be Domain Admin.</li>
+<li>Non-admins able to manage the CA, unencrypted RPC enrollment, and weak certificate mapping.</li>
+<li><b>Rogue cert in the NTAuth store.</b> NTAuth is the list of certificate authorities the whole domain trusts for logon. A fake CA certificate had been added to it, so anything it signed would be trusted too.</li>
+<li><b>Offline CA key in a user’s Documents.</b> The CA’s private key is supposed to live nowhere but the CA. A copy was sitting in a regular user’s folder, which is as good as having the keys to the whole PKI.</li>
+<li>AD CS web enrollment, a page most people forget even exists, was left open.</li>
+</ul>
+
+<h3>DNS and DHCP</h3>
+<ul>
+<li>Users with full control of the DNS zone, DNSSEC validation off, zone transfers open.</li>
+<li><b>Rogue DHCP options.</b> DHCP was handing out an attacker-controlled DNS server and default gateway, which would put the attacker in the middle of almost everyone’s traffic the next time they renewed a lease.</li>
+<li>A rogue DHCP reservation, the DHCP registration account changed away from the real admin, and records not cleaning up after lease expiry.</li>
+<li><b>Rogue conditional forwarder and subdomain delegation.</b> Two quiet ways to redirect part of the domain’s DNS traffic to a server the attacker controls, without touching a single normal-looking record.</li>
+</ul>
+
+<h3>IIS, FTP, SQL Server and MySQL</h3>
+<ul>
+<li>The app pool running as Administrator, anonymous auth on, missing security headers, no request filtering against double-escaped URLs, directory browsing on, detailed errors shown to remote users, WebDAV enabled.</li>
+<li><b>Static machineKey.</b> A hardcoded <code>machineKey</code> in a <code>web.config</code> file. If you know that key you can forge the site’s view state, which on IIS usually means running your own code on the server.</li>
+<li><b>Rogue IIS handler mapping.</b> A file extension was mapped to a script processor sitting in a user or temp folder, so uploading a file with that extension anywhere on the site runs as code.</li>
+<li>A rogue FTP virtual directory, and a second FTP service bound to port 7891 that shouldn’t exist. FTP also had anonymous login on, no lockout after failed attempts, no user isolation and no SSL certificate.</li>
+<li><b>SQL Server TRUSTWORTHY.</b> The AllSafe database was marked <code>TRUSTWORTHY</code>, which lets code stored inside it run with the server’s own permissions instead of the database’s. SQL also had <code>xp_cmdshell</code> on, which runs OS commands straight from a SQL query.</li>
+<li>SQL also running as LocalSystem, guest access to the database, the <code>sa</code> login enabled, CLR integration on, Ole Automation Procedures on, Ad Hoc Distributed Queries on, and the SQL Browser service left running.</li>
+<li><b>MySQL <code>skip-grant-tables</code>.</b> This setting turns off password checking for the entire MySQL server. Combined with a <b>malicious UDF</b>, a DLL that MySQL loads and runs on command, that’s a straight line from “can connect to MySQL” to “can run code on the box.”</li>
+<li>MySQL also listening on more than localhost, <code>local_infile</code> on, no <code>secure_file_priv</code>, running as LocalSystem, and no required secure transport.</li>
+</ul>
+
+<h3>OpenSSH and PHP</h3>
+<ul>
+<li>An unauthorized SSH key trusted for administrators, host-based authentication enabled, weak ciphers and key exchange algorithms, port forwarding allowed, empty passwords accepted, and no limit on login attempts.</li>
+<li><b>Readable SSH host keys.</b> If a regular user can read the server’s own host private key, they can stand up a fake copy of the server and intercept everyone’s connections to it.</li>
+<li><b>PHP <code>auto_prepend_file</code>.</b> This setting silently runs a file of the attacker’s choice before every single page on the site loads, which is about as quiet a backdoor as PHP allows.</li>
+<li>PHP also had <code>allow_url_include</code> and <code>allow_url_fopen</code> on, which let a script fetch and run remote code as if it were local, plus <code>display_errors</code> on, insecure session cookies, <code>cgi.fix_pathinfo</code> on, no <code>open_basedir</code>, an extension loaded from a user folder, and dangerous functions like <code>exec</code> and <code>shell_exec</code> left enabled.</li>
+</ul>
+
+<h3>WinSCP, Wireshark and printing</h3>
+<ul>
+<li>Everyone (not just admins) able to run a packet capture, a WinSCP saved session pointed at an unknown host, and WinSCP set to forward the SSH agent, trust any host key and store a saved password.</li>
+<li><b>Rogue Wireshark Lua plugin.</b> Wireshark runs Lua scripts in its plugin folder automatically on launch, so a malicious one runs code every time anyone opens the app, no capture required.</li>
+<li><b>Point and Print.</b> Point and Print wasn’t limited to trusted print servers, which is the classic setup for a fake print server to push a malicious driver to any client that connects to it. Driver installs also weren’t locked to administrators.</li>
+<li><b>Printer port pointing at a DLL.</b> A printer port was configured to point at a DLL in <code>System32</code> instead of a real port, so sending a print job there runs that DLL.</li>
+</ul>
+
+<h3>Persistence and backdoors</h3>
+<p>This section is basically a greatest-hits list of ways to make something restart itself without a scheduled task or an obvious service.</p>
+<ul>
+<li><b>AppInit DLL.</b> AppInit DLLs get loaded into almost every GUI process on the box as soon as it starts.</li>
+<li><b>Rogue LSA package.</b> An LSA package sits inside LSASS itself, the process that already handles every logon, so a malicious one can see credentials as they go by.</li>
+<li><b>Rogue time provider.</b> Time providers run as a normal autostart service that almost nobody ever looks at.</li>
+<li><b>Accessibility tool hijack.</b> The classic sticky-keys trick: swap out an accessibility tool binary so it runs as SYSTEM straight from the logon screen, before anyone signs in.</li>
+<li><b>Malicious shim database.</b> Application compatibility shims can patch how a program behaves the moment it launches, which includes injecting code into it.</li>
+<li><b>BonziBuddy via the Print Spooler.</b> The Print Spooler’s “on failure” action was set to relaunch BonziBuddy, so crashing the spooler on purpose kept bringing it back. This is the one I had the most fun building.</li>
+<li><b>Application Verifier hijack on mmc.exe.</b> Application Verifier can force a DLL to load into a program every time it starts. Hijacking it on <code>mmc.exe</code>, the console admins use to manage the server, means the attacker’s code runs whenever an admin opens their own tools.</li>
+<li><b>Trust provider hijack.</b> The same SIP/trust-provider trick from the Lockdown write-up: hijack the code Windows uses to verify a file’s signature, so a malicious file reports back as signed and trusted.</li>
+<li><b>File extension handler hijack.</b> Changing what program opens a file type, plus dropping in the fake program it now points to, so opening an ordinary file runs the attacker’s code instead.</li>
+<li>A COM hijack in a user’s registry hive, and the Winlogon <code>Shell</code> and <code>Userinit</code> values changed away from their defaults.</li>
+<li>Three more checks here tie directly into one of the forensic questions, so I’m leaving the exact details out for now.</li>
+</ul>
+<h3>Demo: the Mouse Desktop persistence chain</h3>
+<p>This is a recording from the image showing that chain in action: something keeps moving the mouse and opening a desktop window no matter how many times you close it or kill the process behind it, because a service and a couple of DLLs keep putting it back. The full walkthrough is still coming, but there’s no reason to sit on the video.</p>
+<video class="demo" controls preload="metadata" src="mousedesktop.mp4"></video>
+
+<h3>Windows settings and apps</h3>
+<ul>
+<li>A fsociety defacement page left at <code>C:\fsociety</code>, secure channel signing and sealing off, remote UAC token filtering off, remote SAM calls open to everyone, UAC off, LSASS not running as a protected process, the built-in Guest account enabled, WDigest caching plaintext credentials, AutoRun on, SMBv1 on, no SMB signing or encryption, null sessions allowed, the firewall not blocking inbound by default, insecure guest SMB logons, LLMNR on, Windows Script Host enabled, and TLS 1.0 still allowed.</li>
+<li>Firefox saving passwords, not showing punycode for look-alike domains, and automatic updates off; qBittorrent and Process Hacker installed; the old WinPcap driver instead of Npcap.</li>
+<li><b>Plaintext passwords in a CSV.</b> A certificate renewals export had real account passwords sitting in it in plain text.</li>
+<li>The larp share (the one with the video files) open to Everyone instead of the people who actually need it, and a fake Recycle Bin folder dropped on the desktop.</li>
+</ul>
 
 <h2>Forensics and walkthrough</h2>
-<p>Coming soon: the forensic questions and a full walkthrough of every vulnerability and why it matters.</p>
+<p>There are six forensic questions, worth 50 of the image’s 250 points. I’m not posting the questions or the answers here. These are the hard ones, the kind where you’re digging through Wireshark captures and decoding breadcrumbs left in the event log, and a full walkthrough deserves its own writeup instead of a few lines at the bottom of this page. That’s still coming.</p>
 </main>
 <footer><a href="https://github.com/legalemu">GitHub</a><a href="https://www.linkedin.com/in/liam-murphy-06539142b">LinkedIn</a></footer>
 </body>
