@@ -143,8 +143,10 @@ Disable task \Updater (C:\Users\Public\upd.exe, runs as SYSTEM)? (y/n) y</pre>
 </section>
 
 <section>
-<h2>New in 5.10</h2>
-<p>PingCastle and PersistenceSniper results now go into the same run, and lines that repeat the audit are dropped. Guided mode covers more AD hardening: recycle bin, OU deletion protection, <code>dSHeuristics</code>, Schema Admins and Protected Users. I also cut false positives on things that are just Windows defaults on a DC. When I tested on the Dead By Daylight image, all five backdoors I planted were removed.</p>
+<h2>History</h2>
+<table class="plain"><tbody>
+<tr><th scope="row">5.10</th><td>PingCastle and PersistenceSniper results feed into the same run, with lines that repeat the audit dropped. Guided mode covers more AD hardening: recycle bin, OU deletion protection, <code>dSHeuristics</code>, Schema Admins and Protected Users. Cut false positives on things that are just Windows defaults on a DC.</td></tr>
+</tbody></table>
 </section>
 
 <section id="tools">
@@ -164,13 +166,6 @@ Disable task \Updater (C:\Users\Public\upd.exe, runs as SYSTEM)? (y/n) y</pre>
           <tr><th scope="row">Sysmon config</th><td>SwiftOnSecurity’s starter configuration</td></tr>
         </tbody>
       </table>
-</section>
-
-<section>
-<h2>Before you run it</h2>
-<p>Take a snapshot first. Hardening changes a lot and there’s no single undo. Name your critical services, because anything you don’t list might get disabled.</p>
-<p>The audit isn’t completely read-only: it starts a stopped DNS or AD DS service so it can query it, and tells you it did. Harden turns PowerShell logging off so its own run isn’t logged, then turns script block and module logging on and puts transcription back how it was.</p>
-<p><code>tools.ps1</code> overwrites a Downloads folder that has the same name as a tool.</p>
 </section>
 </main>
 <footer><a href="https://github.com/legalemu">GitHub</a><a href="https://www.linkedin.com/in/liam-murphy-06539142b">LinkedIn</a></footer>
