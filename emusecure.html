@@ -5,10 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>emusecure | legalemu</title>
 <meta name="description" content="PowerShell toolkit that audits and hardens Windows desktops, servers and domain controllers.">
-<meta name="theme-color" content="#050806">
+<meta name="theme-color" content="#0f1626">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="emu.png">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
 <header>
@@ -23,7 +25,7 @@
 </header>
 <main>
 <h1>emusecure</h1>
-<p>A PowerShell toolkit I wrote to audit and harden Windows, from a standalone desktop up to a domain controller.</p>
+<p>A PowerShell toolkit I built to audit and harden Windows, from a standalone desktop up to a domain controller.</p>
 <p>Hardening by hand means bouncing between <code>secpol.msc</code>, <code>gpedit.msc</code>, Services, Task Scheduler, Defender and the firewall console, and it’s easy to miss one. <code>audit.ps1</code> does that sweep with 700+ checks informed by CIS Benchmarks, DISA STIGs and Microsoft Security Baselines. <code>harden.ps1</code> remediates what’s safe to automate. The two come to about 20,000 lines.</p>
 <p>Targets: Windows desktop, member server, DC (auto-detected)<br>
 Language: PowerShell<br>
