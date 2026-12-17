@@ -75,13 +75,6 @@ Team: 4</p>
 <li>Mitigations for <b>Kerberoasting</b>, where service tickets get cracked offline</li>
 </ul>
 
-<h2>Ubuntu Server</h2>
-<p>The firewall, <code>ufw</code>, was off, so we turned it on. That broke <code>vsftpd</code>, our FTP server, until we opened port 21 and set up passive-mode ports in the firewall too. Apache kept getting shut off; a service restart brought it back the first few times. The attackers also used <code>iptables</code> to block ICMP, so ping stopped working until we found and removed those rules. Later they changed file permissions on the FTP server so some files couldn’t be reached, which we fixed by setting the permissions back to baseline.</p>
-<p>The hardest one was Apache going down for good near the end. We tried fixing a ServerName warning in the logs, then tried moving the log file, and neither did anything. It turned out the attackers had deleted an <code>Include</code> line in the config that pointed to <code>ports.conf</code>, the file that tells Apache which ports to listen on. Putting that line back fixed it.</p>
-
-<h2>Ubuntu machines</h2>
-<p>PAM, the system that handles logins, had a malicious entry added to it that stole passwords and gave the attackers a way back in. There was also a service that kept starting Caldera, a command-and-control tool, even after we killed the process, so we had to find what was restarting it instead of just stopping it again and again. We set up logging to watch for access attempts, too. The attackers kept finding new ways to block ping, which we fixed with <code>iptables</code> rules, firewall changes and <code>sysctl</code> settings, while only allowing the ports our real services actually needed.</p>
-
 <h2>Windows machines</h2>
 <p>The attackers mainly went after WinRM on our machine Windows2. We tried switching its startup type from Automatic (Delayed) to Automatic and restarting it, changing its logon account from Network Service to Local System, opening ports 5985 and 5986 in the firewall, and loosening the existing WinRM firewall rule. None of it kept the service up. We even spent some of our round funds on a security professional, and it still didn’t stay up.</p>
 <p>The other big one was <code>nvxgstd.exe</code>, which Autoruns listed as “NVIDIA Graphics updater.” We first saw it running in Process Explorer but couldn’t find the file on disk. Un-ticking “Hide protected operating system files” in Explorer showed it, so we deleted it and removed its Autoruns entry. The attackers kept adding it back, and sometimes it ran as two processes at once. We never got it off the system for good, but by the end we knew exactly how it persisted and where its file and registry entries were.</p>
