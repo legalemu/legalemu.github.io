@@ -142,13 +142,6 @@ Disable task \Updater (C:\Users\Public\upd.exe, runs as SYSTEM)? (y/n) y</pre>
 <p>Both modes end with a <code>Harden-&lt;timestamp&gt;.txt</code> listing the changes, failures and notes.</p>
 </section>
 
-<section>
-<h2>History</h2>
-<table class="plain"><tbody>
-<tr><th scope="row">5.10</th><td>PingCastle and PersistenceSniper results feed into the same run, with lines that repeat the audit dropped. Guided mode covers more AD hardening: recycle bin, OU deletion protection, <code>dSHeuristics</code>, Schema Admins and Protected Users. Cut false positives on things that are just Windows defaults on a DC.</td></tr>
-</tbody></table>
-</section>
-
 <section id="tools">
 <h2>tools.ps1</h2>
 <p>Downloads the third-party tools I use for manual checking from their publishers into Downloads. I didn’t make any of them.</p>
