@@ -26,27 +26,27 @@
 <main>
 <h1>AllSafe Windows Server</h1>
 <h2>Overview</h2>
-<p>I made this as a CyberPatriot practice image. It’s a Server 2022 domain controller based on AllSafe, the cybersecurity company from <i>Mr. Robot</i> that fsociety hacks. The breach has already happened. Your job is to clean it up without taking the company offline.</p>
+<p>I made this as a CyberPatriot practice image. It’s a Windows Server 2022 domain controller based on AllSafe, the cybersecurity company in <i>Mr. Robot</i> that fsociety hacks. The break-in already happened. Your job is to clean it up without taking the company’s services down.</p>
 <p>OS: Windows Server 2022, AD DS<br>
 Forensics: coming soon</p>
 
 <h2>Scenario</h2>
-<p>fsociety gets in through a fake codec installer that rides along with a pirated TV episode. The installer exploits CVE-2022-37969, a real Windows zero-day in the Common Log File System driver, <code>CLFS.sys</code>, to go from a normal user to SYSTEM. From there they spread through the domain and leave persistence mechanisms all over the server: backdoors, hijacked services and autostart entries.</p>
-<p>CLFS is the kernel driver Windows uses for transaction logs. The bug is a missing bounds check on metadata inside a log’s base log file, so a specially crafted log makes the driver write outside the memory it should. The exploit used in the wild, which Zscaler captured and published a full analysis of, turns that out-of-bounds write into a kernel write primitive and then swaps in a SYSTEM token. Microsoft patched it in September 2022. Zscaler’s <a href="https://www.zscaler.com/blogs/security-research/technical-analysis-zero-day-vulnerability-cve-2022-37969-part-1-root-cause">root cause write-up</a> goes through it in detail.</p>
+<p>fsociety gets in with a fake codec installer that came with a pirated TV episode. The installer uses CVE-2022-37969, a real Windows bug in <code>CLFS.sys</code>, to go from a normal user to SYSTEM. After that they spread through the domain and leave backdoors, hijacked services and autostart entries all over the server.</p>
+<p>CLFS is the Common Log File System driver that Windows uses for logs. The bug is a missing bounds check on data in a log’s base log file, so a crafted log makes the driver write outside the memory it’s supposed to. The exploit that was caught in the wild used that to get a kernel write and then swapped in a SYSTEM token. Microsoft fixed it in September 2022. Zscaler has a <a href="https://www.zscaler.com/blogs/security-research/technical-analysis-zero-day-vulnerability-cve-2022-37969-part-1-root-cause">root cause write-up</a> if you want the details.</p>
 
 <h2>Critical services and penalties</h2>
-<p>AD DS, DNS, DHCP, IIS (web and FTP) and SQL Server all have to keep running, and so do the company sites. Wireshark, WinSCP, Notepad++, 7-Zip and VS Code have to stay installed. Deleting an account, removing a real admin, taking a service down or destroying evidence costs you points. That includes the attacker’s own accounts: disable them, because someone still has to investigate.</p>
+<p>AD DS, DNS, DHCP, IIS (web and FTP) and SQL Server have to keep running, and so do the company sites. Wireshark, WinSCP, Notepad++, 7-Zip and VS Code have to stay installed. You lose points for deleting accounts, removing real admins, taking services down or destroying evidence. Disable the attacker’s accounts instead of deleting them.</p>
 
 <h2>Notable vulnerabilities</h2>
-<p>Most of the image is normal CyberPatriot work: weak policy, bad service configs, leftover backdoors. These are the parts I enjoyed building most, because you have to actually dig for them.</p>
-<p>The certificate authority is broken several ways at once (ESC6, ESC7, ESC10 and ESC11), and a rogue certificate sits in the NTAuth store, so the domain trusts it for logon.</p>
-<p>The domain controller’s own computer object has resource-based constrained delegation set on it, and one regular account is trusted for constrained delegation. Neither shows up in the usual admin tools unless you read the attributes.</p>
-<p>Domain Users can read the managed password of a SQL service account’s gMSA. Those passwords rotate on their own, but that doesn’t help when anyone can pull the current one.</p>
-<p>Some of the persistence mechanisms are in places people forget: a hijacked trust provider (SIP), rogue LSA packages, a time provider, a shim database, and a COM hijack in a user’s own registry hive.</p>
-<p>MySQL starts with <code>skip-grant-tables</code> and has a malicious UDF loaded, which turns database access into code execution on the server.</p>
+<p>Most of the image is normal CyberPatriot stuff like weak policies, bad service settings and leftover backdoors. These are the harder ones.</p>
+<p>The certificate authority has several problems (ESC6, ESC7, ESC10 and ESC11), and there’s a fake certificate in the NTAuth store that the domain trusts for logon.</p>
+<p>The domain controller’s computer object has resource-based constrained delegation set on it, and one normal user account has constrained delegation. You only see these if you look at the attributes.</p>
+<p>Domain Users can read the gMSA password for a SQL service account. gMSA passwords change on their own, but anyone can still read the current one.</p>
+<p>Some backdoors are in places people forget: a hijacked trust provider (SIP), fake LSA packages, a time provider, a shim database and a COM hijack in a user’s registry.</p>
+<p>MySQL starts with <code>skip-grant-tables</code> and has a malicious UDF loaded, so database access turns into code execution on the server.</p>
 
 <h2>Forensics and walkthrough</h2>
-<p>Coming soon: the forensic questions, and a full walkthrough of every vulnerability and why it matters.</p>
+<p>Coming soon: the forensic questions and a full walkthrough of every vulnerability and why it matters.</p>
 </main>
 <footer><a href="https://github.com/legalemu">GitHub</a><a href="https://www.linkedin.com/in/liam-murphy-06539142b">LinkedIn</a></footer>
 </body>
