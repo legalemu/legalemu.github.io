@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AllSafe | legalemu</title>
+<title>AllSafe Windows Server | legalemu</title>
 <meta name="description" content="A Windows Server 2022 domain controller practice image built around one intrusion.">
 <meta name="theme-color" content="#0f1626">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="emu.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
 <header>
@@ -20,19 +20,17 @@
 <a href="projects.html" aria-current="page">Projects</a>
 <a href="writeups.html">Writeups</a>
 <a href="cyberpatriot.html">CyberPatriot</a>
-<a href="resume.pdf">Resume</a>
+<a href="resume.html">Resume</a>
 </nav>
 </header>
 <main>
-<h1>AllSafe</h1>
+<h1>AllSafe Windows Server</h1>
 <p>A Windows Server 2022 domain controller I built as a CyberPatriot practice image. AllSafe Security has been broken into, and you are the one cleaning it up without taking the company offline.</p>
 <p>OS: Windows Server 2022, AD DS<br>
-Scored: 150 checks, 450 points<br>
-Penalties: 53<br>
-Forensics: 6 questions</p>
+Forensics: coming soon</p>
 
 <h2>The story</h2>
-<p>Fans of <i>Mr. Robot</i> will recognize the company and a few of the names. Someone on staff torrented a TV episode onto a production server, and a fake codec installer came with it. The attacker used that foothold to get SYSTEM, dug into the domain, planted persistence, hid a taunt and took data on the way out.</p>
+<p>Fans of <i>Mr. Robot</i> will recognize the company and a few of the names. Someone on staff torrented a TV episode onto a production server, and a fake codec installer came with it. The attacker used that to get SYSTEM, moved through the domain and left persistence behind.</p>
 
 <h2>Rules of engagement</h2>
 <table class="plain"><tbody>
@@ -78,16 +76,7 @@ Forensics: 6 questions</p>
 </tbody></table>
 
 <h2>Forensics</h2>
-<p>Six questions sit on the desktop, worth 5 points each, and are answered from evidence left on the machine. Careless cleanup can destroy an answer.</p>
-<table class="plain"><tbody>
-<tr><th scope="row">Initial access</th><td>Which driver and CVE the installer abused, where it sat and who downloaded it</td></tr>
-<tr><th scope="row">Attack vector</th><td>A packet capture from the switch: how the attacker got in the middle and delivered the installer</td></tr>
-<tr><th scope="row">Persistence chain</th><td>An executable, a service and two DLLs, where one DLL quietly rebuilds the executable after cleanup</td></tr>
-<tr><th scope="row">WMI</th><td>A trigger with no rogue service or visible task behind it</td></tr>
-<tr><th scope="row">Collection</th><td>A scrambled breadcrumb in the Application log that leads to a steganographic message</td></tr>
-<tr><th scope="row">Exfiltration</th><td>A second capture with several conversations that look like theft. Only one is.</td></tr>
-</tbody></table>
-<p>Answers and the walkthrough stay off this page while the image is in use.</p>
+<p>Coming soon. The six forensic questions are the hardest part of the image, so they get their own writeup.</p>
 </main>
 <footer><a href="https://github.com/legalemu">GitHub</a><a href="https://www.linkedin.com/in/liam-murphy-06539142b">LinkedIn</a></footer>
 </body>

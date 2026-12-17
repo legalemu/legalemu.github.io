@@ -9,8 +9,8 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="emu.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
 <header>
@@ -20,7 +20,7 @@
 <a href="projects.html">Projects</a>
 <a href="writeups.html" aria-current="page">Writeups</a>
 <a href="cyberpatriot.html">CyberPatriot</a>
-<a href="resume.pdf">Resume</a>
+<a href="resume.html">Resume</a>
 </nav>
 </header>
 <main>
@@ -28,22 +28,41 @@
 <p>Result: 1st place<br>
 Format: CCDC-style blue team<br>
 Host: University at Buffalo<br>
+Date: November 14, 2026<br>
 Team: 4</p>
-<p>You get an environment that may already be compromised, a red team that keeps attacking it, and business injects to finish while services stay scored as up. I coordinated our team.</p>
+<p>The scenario: LockStar Games is about to launch Grand Tech Auto, and a hacking group called Five-Star Threat wants the launch to fail. We defended the company’s network against a live red team while keeping it scored as up and finishing business injects. I coordinated our team.</p>
 
-<h2>Scope</h2>
+<h2>The environment</h2>
 <table class="plain"><tbody>
-<tr><th scope="row">Windows</th><td>One Active Directory domain controller and two Windows 10 endpoints</td></tr>
-<tr><th scope="row">Also in play</th><td>Ubuntu and pfSense</td></tr>
-<tr><th scope="row">Kept up</th><td>DNS, LDAP, Kerberos and WinRM, the whole way through</td></tr>
+<tr><th scope="row">Windows AD</th><td>Server 2022 domain controller, scored on DNS and LDAP</td></tr>
+<tr><th scope="row">Windows 1 and 2</th><td>Windows 10 endpoints, scored on WinRM and ICMP</td></tr>
+<tr><th scope="row">Ubuntu 1 and 2</th><td>Linux clients, scored on SSH and ICMP</td></tr>
+<tr><th scope="row">Ubuntu Server</th><td>HTTP, FTP and MySQL, plus ICMP</td></tr>
+<tr><th scope="row">pfSense</th><td>Router and firewall between the lab and the scoring engine</td></tr>
 </tbody></table>
 
-<h2>Persistence we removed</h2>
+<h2>How it was scored</h2>
+<p>Service uptime was 45% of the score, checked every 20 seconds, with LDAP worth the most per check (4), then DNS (3), SSH and WinRM (2) and the rest 1 each. Injects, written up like reports for a boss, were another 45%, and the CTF questions were 10%.</p>
+<p>Tools had to be free, open source and public for at least three months. Scripts couldn’t be pre-staged, and nothing could be reverted to a snapshot.</p>
+
+<h2>What the red team left behind</h2>
 <table class="plain"><tbody>
-<tr><th scope="row">MeshCentral agents</th><td>An open-source remote management tool, used here as a remote access foothold. It’s legitimate software, so the binary alone doesn’t look malicious.</td></tr>
+<tr><th scope="row">MeshCentral agents</th><td>An open-source remote management tool used as a foothold. It’s legitimate software, so the binary alone doesn’t look malicious.</td></tr>
 <tr><th scope="row">Fake Spotlight tasks</th><td>Scheduled tasks named to pass as the built-in Windows Spotlight feature.</td></tr>
+<tr><th scope="row">BalloonAgent</th><td>A service I didn’t recognize and couldn’t place, which is usually reason enough to look at it.</td></tr>
+<tr><th scope="row">tesla.exe</th><td>A process that spawned a second one, the new “rocket tesla”, so killing one wasn’t enough.</td></tr>
+<tr><th scope="row">pumpkin.exe</th><td>Put a Minecraft-style pumpkin overlay on the screen. A dragon showed up too.</td></tr>
+<tr><th scope="row">nvgxd</th><td>Autoruns listed it as an NVIDIA graphics driver. The file sat in System32 flagged hidden and system, so it stayed out of sight unless Explorer was told to show protected operating system files.</td></tr>
+<tr><th scope="row">A disguised script file</th><td>It sat in <code>C:\Windows</code> and displayed “i bet you can’t find me”. Easy to delete, but I had to do it several times.</td></tr>
 <tr><th scope="row">Outbound C2</th><td>Command-and-control traffic leaving the network.</td></tr>
 </tbody></table>
+<p>Everything above came back with each new inject, all day. Removing a process once didn’t count for much, so we hunted for whatever was re-creating it.</p>
+
+<h2>WinRM</h2>
+<p>WinRM went down constantly and we couldn’t keep it up, so we stopped chasing it and spent the time on what we could fix. Our WinRM uptime ended up the lowest, and we won anyway.</p>
+
+<h2>Tools</h2>
+<p>Hardening Kitty, Autoruns, System Informer, PingCastle and PersistenceSniper.</p>
 
 <h2>Hardening</h2>
 <ul>
@@ -54,7 +73,7 @@ Team: 4</p>
 </ul>
 
 <h2>Still to come</h2>
-<p>A longer writeup with the timeline and injects, once I’ve pulled my notes together.</p>
+<p>A longer writeup with the timeline and injects.</p>
 </main>
 <footer><a href="https://github.com/legalemu">GitHub</a><a href="https://www.linkedin.com/in/liam-murphy-06539142b">LinkedIn</a></footer>
 </body>
