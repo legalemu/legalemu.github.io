@@ -82,6 +82,7 @@ h1{font-size:1.8rem}
 nav{gap:6px 18px}
 .plain th,.plain td{display:block;width:auto}
 .plain th{border:0;padding-bottom:0}
+.ranks tbody th span{min-width:0}
 }
 @media (max-width:699px){
 .ranks thead{display:none}
