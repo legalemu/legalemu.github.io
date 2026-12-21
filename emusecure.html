@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="emu.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=JetBrains+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="style.css?v=25">
+<link rel="stylesheet" href="style.css?v=26">
 </head>
 <body>
 <header><div class="in">
@@ -40,8 +40,16 @@
 <tr><th scope="row">Version</th><td>6.00</td></tr>
 </tbody></table>
 
+<p>CyberPatriot rules mean the code has to stay private, but I can show a demo of it running.</p>
+
 <h2>Why I made it</h2>
-<p>Hardening Windows by hand means jumping between <code>secpol.msc</code>, <code>gpedit.msc</code>, Services, Task Scheduler, Defender and the firewall, and it’s easy to miss something. emusecure checks all of that in one run.</p>
+<p>Scripting has become a must in CyberPatriot, and I wanted to learn PowerShell, Active Directory and Windows Server. On practice images I noticed most of my time went to the same mundane tasks:</p>
+<ul>
+<li>Setting local policies one at a time</li>
+<li>Auditing users: resetting passwords, turning off “password never expires” and turning Kerberos pre-authentication back on</li>
+<li>Fixing group permissions, AdminSDHolder and extra delegation, so accounts only have the access they need</li>
+</ul>
+<p>So I started scripting them.</p>
 
 <section id="run">
 <h2>How it works</h2>
@@ -50,6 +58,13 @@
 <li><b>Harden.</b> <code>harden.ps1</code> fixes things, either all at once or one prompt at a time.</li>
 <li><b>Audit again.</b> The second run compares against the baseline and marks what’s <code>[fixed]</code> or <code>[new]</code>. Some settings only apply after a reboot.</li>
 </ol>
+<h3>How long it takes</h3>
+<table class="plain"><tbody>
+<tr><th scope="row">Audit</th><td>Usually 3 to 5 minutes, depending on how many files there are</td></tr>
+<tr><th scope="row">Audit, deep file scan</th><td>Around 15 minutes. It stops itself at a time limit and moves on.</td></tr>
+<tr><th scope="row">Harden</th><td>About 30 seconds</td></tr>
+<tr><th scope="row">Guided harden</th><td>Usually about 2 minutes, or as long as you need</td></tr>
+</tbody></table>
 </section>
 
 <section id="results">
@@ -159,6 +174,17 @@ No outbound blocks for LOLBins (certutil, mshta, rundll32)</pre>
 Disable task \Updater (C:\Users\Public\upd.exe, runs as SYSTEM)? (y/n) y</pre>
 </section>
 
+<section id="bug">
+<h2>The hardest bug</h2>
+<p>The scripts worked on clean machines and broke on practice images, where settings are broken on purpose. On one, the firewall’s registry key was set to deny everyone and its service was stopped and disabled. My script couldn’t turn the firewall back on or change any of its settings, so it errored out and the rest of the run was useless. The audit hit it first, and harden had the same problem when it got to the firewall.</p>
+<p>The fix was error handling, so one failure can’t take down the whole run. Now a broken check gets logged and skipped, and the script moves on to the next one.</p>
+</section>
+
+<section id="next">
+<h2>What’s next</h2>
+<p>I don’t want to keep building every feature myself. The better option is to build in tools that already exist and are well tested, like PingCastle and PersistenceSniper, instead of writing my own versions.</p>
+</section>
+
 <section id="tools">
 <h2>Other tools it downloads</h2>
 <p><code>tools.ps1</code> downloads the tools I use for manual checking from their publishers. I didn’t make any of them.</p>
@@ -179,15 +205,12 @@ Disable task \Updater (C:\Users\Public\upd.exe, runs as SYSTEM)? (y/n) y</pre>
 </section>
 </main>
 <footer id="contact"><div class="in">
-<div>
 <h2>Contact</h2>
-<p>I’m interested in IT and cybersecurity internships.</p>
+<div class="icons">
+<a href="mailto:liammmurphy0@gmail.com" target="_blank" rel="noopener" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" d="M4.500 5h15A1.500 1.500 0 0 1 21 6.500v11a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 17.500v-11A1.500 1.500 0 0 1 4.500 5zM3.500 6.500l8.500 6.500 8.500-6.500"/></svg></a>
+<a href="https://www.linkedin.com/in/liam-murphy-06539142b" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 9h3.700v11.500H3.500zM5.350 3.400a2.150 2.150 0 1 1 0 4.300 2.150 2.150 0 0 1 0-4.300zM9.500 9h3.550v1.600c.6-1 1.900-1.900 3.700-1.900 3.500 0 4.250 2.200 4.250 5.200v6.600h-3.700v-5.900c0-1.500-.1-3-1.950-3s-2.150 1.400-2.150 2.900v6H9.500z"/></svg></a>
+<a href="https://github.com/legalemu" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
 </div>
-<ul>
-<li><span>Email</span><a href="mailto:liammmurphy0@gmail.com">liammmurphy0@gmail.com</a></li>
-<li><span>LinkedIn</span><a href="https://www.linkedin.com/in/liam-murphy-06539142b">liam-murphy-06539142b</a></li>
-<li><span>GitHub</span><a href="https://github.com/legalemu">legalemu</a></li>
-</ul>
 </div></footer>
 </body>
 </html>

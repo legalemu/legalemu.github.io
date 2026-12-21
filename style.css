@@ -118,14 +118,12 @@ main>:nth-child(n+3){animation-delay:.16s}
 
 /* contact, at the bottom of every page */
 footer{border-top:1px solid var(--line);background:rgba(8,12,22,.5);scroll-margin-top:60px}
-footer .in{display:grid;gap:28px 72px;padding-top:52px;padding-bottom:60px}
-footer h2{margin:0 0 8px}
-footer p{margin:0}
-footer ul{list-style:none;margin:0;padding:0}
-footer li{display:grid;grid-template-columns:6.5rem 1fr;gap:16px;margin:0;padding:9px 0}
-footer li span{color:var(--mute)}
-footer li a{overflow-wrap:anywhere;font-weight:500}
-@media(min-width:760px){footer .in{grid-template-columns:1fr 1.15fr}}
+footer .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding-top:36px;padding-bottom:40px}
+footer h2{margin:0}
+.icons{display:flex;gap:12px}
+.icons a{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;color:var(--soft);background:rgba(152,190,240,.1);transition:color .15s,background-color .15s,transform .15s}
+.icons a:hover{color:#0c1220;background:var(--ice);transform:translateY(-2px)}
+.icons svg{width:24px;height:24px;fill:currentColor}
 
 @media(max-width:640px){
 .in,main{padding-left:20px;padding-right:20px}
