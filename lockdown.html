@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="emu.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=JetBrains+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="style.css?v=24">
+<link rel="stylesheet" href="style.css?v=25">
 </head>
 <body>
 <header><div class="in">
@@ -32,14 +32,18 @@
 <main>
 <a class="back" href="projects.html">Back to projects</a>
 <h1>Lockdown v20</h1>
-<p>Result: 1st place<br>
-Format: CCDC-style blue team<br>
-Host: University at Buffalo<br>
-Date: November 14, 2026<br>
-Team: 4</p>
-<p>LockStar Games is about to launch Grand Tech Auto, and a hacking group called Five-Star Threat wants the launch to fail. Our job was to defend the company’s network against a live red team, keep the services up and finish the business injects.</p>
+<p class="lead">Four of us defended a company network against a live red team at the University at Buffalo’s Lockdown v20. We took 1st place.</p>
+<table class="plain"><tbody>
+<tr><th scope="row">Date</th><td>November 14, 2026</td></tr>
+<tr><th scope="row">Format</th><td>CCDC-style blue team, four people</td></tr>
+<tr><th scope="row">Result</th><td>1st place</td></tr>
+</tbody></table>
 
-<h2>The environment</h2>
+<h2>The scenario</h2>
+<p>LockStar Games is about to launch Grand Tech Auto, and a hacking group called Five-Star Threat wants the launch to fail. We had to keep the company’s services running, get the attackers out, and finish business tasks at the same time.</p>
+<p>Tools had to be free, open source and public for at least three months. We couldn’t bring our own scripts ready to go or roll back to a snapshot, so whatever broke, we had to fix.</p>
+
+<h2>The network</h2>
 <table class="plain"><tbody>
 <tr><th scope="row">Windows AD</th><td>Server 2022 domain controller, scored on DNS and LDAP</td></tr>
 <tr><th scope="row">Windows 1 and 2</th><td>Windows 10 endpoints, scored on WinRM and ICMP</td></tr>
@@ -49,42 +53,62 @@ Team: 4</p>
 </tbody></table>
 
 <h2>How it was scored</h2>
-<p>Service uptime was 45% of the score and was checked every 20 seconds. LDAP was worth the most per check (4), then DNS (3), SSH and WinRM (2), and everything else was 1. Injects, which are business tasks written up like reports for a boss, were another 45%. The CTF was the last 10%.</p>
-<p>Tools had to be free and open source and public for at least three months. We couldn’t pre-stage scripts or revert to a snapshot.</p>
-
-<h2>What the red team left behind</h2>
 <table class="plain"><tbody>
-<tr><th scope="row">MeshCentral agent</th><td>A real remote management app installed as a Windows service. The service looked legitimate, so nobody flagged it for removal at first.</td></tr>
-<tr><th scope="row">Fake Spotlight tasks</th><td>Scheduled tasks named to look like the Windows Spotlight feature.</td></tr>
-<tr><th scope="row">BalloonAgent</th><td>A service that kept coming back even after we deleted the files and folders behind it.</td></tr>
-<tr><th scope="row">tesla.exe</th><td>Put a Tesla Roadster on the screen, driving across it and doing flips, engine sounds included.</td></tr>
-<tr><th scope="row">pumpkin.exe</th><td>A separate process that put a Minecraft-style pumpkin on the screen. Ended up living in <code>C:\Windows\BrowserCore</code>.</td></tr>
-<tr><th scope="row">dragon.exe</th><td>Another separate process. Put a fantasy dragon floating around the screen.</td></tr>
-<tr><th scope="row">octopus.exe</th><td>Covered the screen in ink and forced a restart.</td></tr>
-<tr><th scope="row">kaleidoscope.exe</th><td>Put a kaleidoscope effect on the screen that kept zooming in, which made it almost impossible to kill.</td></tr>
-<tr><th scope="row">nvxgstd.exe</th><td>Showed up in Autoruns as “NVIDIA Graphics updater.” We spotted it running in Process Explorer but couldn’t find the file until we un-hid protected operating system files in Explorer. It kept coming back after we deleted it, sometimes as two processes at once.</td></tr>
-<tr><th scope="row">A disguised script</th><td><code>wscript.exe</code>, an official Microsoft program, running a hidden script out of <code>C:\Windows</code> that displayed “i bet you can’t find me”. I deleted it several times.</td></tr>
-<tr><th scope="row">Outbound C2</th><td>Traffic going out of the network to a command-and-control server.</td></tr>
+<tr><th scope="row">Service uptime, 45%</th><td>Checked every 20 seconds. LDAP was worth the most per check (4), then DNS (3), then SSH and WinRM (2). Everything else was 1.</td></tr>
+<tr><th scope="row">Injects, 45%</th><td>Business tasks, written up like reports for a boss.</td></tr>
+<tr><th scope="row">CTF, 10%</th><td>Capture-the-flag challenges.</td></tr>
 </tbody></table>
-<p>All of this came back with every inject, so removing it once didn’t do much.</p>
 
-<h2>WinRM</h2>
-<p>WinRM kept going down and we couldn’t keep it up. We ended up with the lowest WinRM uptime and still won.</p>
-
-<h2>Tools</h2>
-<p>Hardening Kitty to harden the system, System Informer to look at processes instead of Task Manager, and Everything to search for bad or recently modified files instead of relying on the Windows search index. Plus Autoruns, PingCastle and PersistenceSniper.</p>
-
-<h2>Hardening</h2>
+<h2>What we hardened</h2>
 <ul>
 <li>Account lockout policy and Group Policy across the domain</li>
 <li>SMBv1 removed, with EternalBlue (MS17-010) mitigations</li>
-<li>Mitigations for <b>DCSync</b>, where an account with replication rights pulls password hashes from the DC</li>
-<li>Mitigations for <b>Kerberoasting</b>, where service tickets get cracked offline</li>
+<li><b>DCSync</b> mitigations, so an account with replication rights can’t pull password hashes from the domain controller</li>
+<li><b>Kerberoasting</b> mitigations, so service tickets are harder to crack offline</li>
 </ul>
 
-<h2>Windows machines</h2>
-<p>The attackers mainly went after WinRM on our machine Windows2. We tried switching its startup type from Automatic (Delayed) to Automatic and restarting it, changing its logon account from Network Service to Local System, opening ports 5985 and 5986 in the firewall, and loosening the existing WinRM firewall rule. None of it kept the service up. We even spent some of our round funds on a security professional, and it still didn’t stay up.</p>
-<p>The other big one was <code>nvxgstd.exe</code>, which Autoruns listed as “NVIDIA Graphics updater.” We first saw it running in Process Explorer but couldn’t find the file on disk. Un-ticking “Hide protected operating system files” in Explorer showed it, so we deleted it and removed its Autoruns entry. The attackers kept adding it back, and sometimes it ran as two processes at once. We never got it off the system for good, but by the end we knew exactly how it persisted and where its file and registry entries were.</p>
+<h2>What the red team left behind</h2>
+<p>Removing something once didn’t do much. It all came back with every inject.</p>
+<h3>Trying to stay hidden</h3>
+<table class="plain"><tbody>
+<tr><th scope="row">MeshCentral agent</th><td>A real remote management app running as a Windows service. It looked legitimate, so nobody flagged it at first.</td></tr>
+<tr><th scope="row">nvxgstd.exe</th><td>Posed as “NVIDIA Graphics updater.” More on this one below.</td></tr>
+<tr><th scope="row">Fake Spotlight tasks</th><td>Scheduled tasks named to look like the Windows Spotlight feature.</td></tr>
+<tr><th scope="row">BalloonAgent</th><td>A service that kept coming back even after we deleted its files and folders.</td></tr>
+<tr><th scope="row">A disguised script</th><td><code>wscript.exe</code>, a real Microsoft program, running a hidden script out of <code>C:\Windows</code> that displayed “i bet you can’t find me”. I deleted it several times.</td></tr>
+<tr><th scope="row">Outbound C2</th><td>Traffic leaving the network for a command-and-control server.</td></tr>
+</tbody></table>
+<h3>Trying to be annoying</h3>
+<table class="plain"><tbody>
+<tr><th scope="row">tesla.exe</th><td>Drove a Tesla Roadster across the screen doing flips, engine sounds included.</td></tr>
+<tr><th scope="row">pumpkin.exe</th><td>Put a Minecraft-style pumpkin on the screen. It ended up living in <code>C:\Windows\BrowserCore</code>.</td></tr>
+<tr><th scope="row">dragon.exe</th><td>A fantasy dragon floating around the screen.</td></tr>
+<tr><th scope="row">octopus.exe</th><td>Covered the screen in ink and forced a restart.</td></tr>
+<tr><th scope="row">kaleidoscope.exe</th><td>A kaleidoscope effect that kept zooming in, which made it almost impossible to kill.</td></tr>
+</tbody></table>
+
+<h2>The one we couldn’t get rid of</h2>
+<p>Autoruns listed <code>nvxgstd.exe</code> as “NVIDIA Graphics updater.” We saw it running in Process Explorer but couldn’t find the file. It only showed up after we unticked “Hide protected operating system files” in Explorer.</p>
+<p>We deleted the file and its Autoruns entry, and the attackers kept adding it back, sometimes as two processes at once. We never got it off for good, but by the end we knew how it persisted and where its file and registry entries were.</p>
+
+<h2>What didn’t work</h2>
+<p>The attackers mainly went after WinRM on Windows 2, and we never got it to stay up. We tried:</p>
+<ul>
+<li>Changing its startup type from Automatic (Delayed) to Automatic and restarting it</li>
+<li>Changing its logon account from Network Service to Local System</li>
+<li>Opening ports 5985 and 5986 and loosening the existing WinRM firewall rule</li>
+<li>Spending some of our round funds on a security professional</li>
+</ul>
+<p>We finished with the lowest WinRM uptime and still won.</p>
+
+<h2>Tools we used</h2>
+<table class="plain"><tbody>
+<tr><th scope="row">HardeningKitty</th><td>Hardening the systems</td></tr>
+<tr><th scope="row">System Informer</th><td>Looking at processes, instead of Task Manager</td></tr>
+<tr><th scope="row">Everything</th><td>Finding bad or recently changed files, instead of Windows search</td></tr>
+<tr><th scope="row">Autoruns, PersistenceSniper</th><td>Finding what starts on its own</td></tr>
+<tr><th scope="row">PingCastle</th><td>Checking Active Directory</td></tr>
+</tbody></table>
 </main>
 <footer id="contact"><div class="in">
 <div>

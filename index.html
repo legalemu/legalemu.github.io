@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="emu.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=JetBrains+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="style.css?v=24">
+<link rel="stylesheet" href="style.css?v=25">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -29,8 +29,10 @@
   "knowsAbout": ["Windows Server", "Active Directory", "PowerShell"]
 }
 </script>
+<script src="site.js?v=25" defer></script>
 </head>
 <body class="home">
+<canvas id="net" aria-hidden="true"></canvas>
 <header><div class="in">
 <p class="name"><a href="index.html"><img src="emu.png" alt="" width="36" height="36">legalemu</a></p>
 <nav aria-label="Site">
@@ -42,7 +44,7 @@
 </div></header>
 <main>
 <div class="intro">
-<img class="photo" src="me.jpg" alt="Liam Murphy" width="300" height="300">
+<button class="coin" type="button" aria-label="Flip the photo"><span><img class="photo" src="me.jpg" alt="Liam Murphy" width="300" height="300"><img class="photo" src="emu.png" alt="An emu" width="300" height="300"></span></button>
 <div>
 <h1>Liam Murphy</h1>
 <p class="lead">I’m a high school student in North Carolina focused on defensive security: locking down Active Directory, digging through a compromised box to find what an attacker left behind, and building the tools I got tired of doing by hand. I run my school’s CyberPatriot club and built <a href="emusecure.html">emusecure</a>, a PowerShell toolkit that audits and hardens Windows.</p>

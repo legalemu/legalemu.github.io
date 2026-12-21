@@ -100,6 +100,22 @@ pre code{background:none;padding:0}
 pre.wrap{white-space:pre-wrap;overflow-wrap:anywhere}
 .pdf{display:block;width:100%;height:calc(100vh - 110px);min-height:660px;margin-top:32px;border:0;border-radius:14px;background:#fff}
 
+/* extras */
+body{position:relative}
+#net{position:absolute;z-index:-1;inset:0 0 auto;width:100%;height:820px;pointer-events:none;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}
+.coin{perspective:1100px;justify-self:start;width:148px;height:148px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
+.coin:focus-visible{outline:2px solid var(--ice);outline-offset:5px}
+.coin span{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.9,.3,1)}
+.coin .photo{position:absolute;inset:0;width:100%;height:100%;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.coin .photo+.photo,.coin.on span{transform:rotateY(180deg)}
+@media(hover:hover){.coin:hover span{transform:rotateY(16deg)}.coin.on:hover span{transform:rotateY(196deg)}
+.card:hover{background:radial-gradient(340px circle at var(--x,50%) var(--y,0),rgba(120,180,255,.22),transparent 70%),linear-gradient(180deg,var(--panel2),var(--panel))}}
+@media(min-width:800px){.coin{order:2;width:300px;height:300px}}
+@keyframes up{from{opacity:0;transform:translateY(22px)}}
+main>*,.intro>*{animation:up .7s cubic-bezier(.16,1,.3,1) backwards}
+main>:nth-child(2),.intro>:nth-child(2){animation-delay:.08s}
+main>:nth-child(n+3){animation-delay:.16s}
+
 /* contact, at the bottom of every page */
 footer{border-top:1px solid var(--line);background:rgba(8,12,22,.5);scroll-margin-top:60px}
 footer .in{display:grid;gap:28px 72px;padding-top:52px;padding-bottom:60px}
@@ -130,4 +146,4 @@ h2{margin-top:52px}
 .ranks th{grid-column:1/-1}
 .ranks td::before{content:attr(data-h);display:block;font-size:.8125rem;color:var(--mute)}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}.card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.card:hover{transform:none}}
