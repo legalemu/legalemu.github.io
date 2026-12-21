@@ -52,14 +52,6 @@
 <tr><th scope="row">pfSense</th><td>Router and firewall between the lab and the scoring engine</td></tr>
 </tbody></table>
 
-<h2>Who did what</h2>
-<table class="plain"><tbody>
-<tr><th scope="row">Me</th><td>Windows Active Directory, Windows 1 and Windows 2</td></tr>
-<tr><th scope="row">Teammate 1</th><td>pfSense, and helped on Windows</td></tr>
-<tr><th scope="row">Teammate 2</th><td>Ubuntu 1 and the CTF</td></tr>
-<tr><th scope="row">Teammate 3</th><td>Ubuntu Server and Ubuntu 2</td></tr>
-</tbody></table>
-
 <h2>How it was scored</h2>
 <table class="plain"><tbody>
 <tr><th scope="row">Service uptime, 45%</th><td>Checked every 20 seconds. LDAP was worth the most per check (4), then DNS (3), then SSH and WinRM (2). Everything else was 1.</td></tr>
@@ -79,11 +71,11 @@
 <p>Removing something once didn’t do much. It all came back with every inject.</p>
 <h3>Trying to stay hidden</h3>
 <table class="plain"><tbody>
-<tr><th scope="row">MeshCentral agent</th><td>A real remote management app running as a Windows service. It looked legitimate, so nobody flagged it at first.</td></tr>
+<tr><th scope="row">MeshCentral agent</th><td>A real remote monitoring and management (RMM) tool running as a Windows service. It looked legit, so nobody flagged it at first.</td></tr>
 <tr><th scope="row">nvxgstd.exe</th><td>Posed as “NVIDIA Graphics updater.” More on this one below.</td></tr>
-<tr><th scope="row">Fake Spotlight tasks</th><td>Scheduled tasks named to look like the Windows Spotlight feature.</td></tr>
-<tr><th scope="row">BalloonAgent</th><td>A service that kept coming back even after we deleted its files and folders.</td></tr>
-<tr><th scope="row">A disguised script</th><td><code>wscript.exe</code>, a real Microsoft program, running a hidden script out of <code>C:\Windows</code> that displayed “i bet you can’t find me”. I deleted it several times.</td></tr>
+<tr><th scope="row">Fake Spotlight tasks</th><td>Scheduled tasks named to look like the real Windows Spotlight feature (masquerading), so they blended in with the normal ones.</td></tr>
+<tr><th scope="row">BalloonAgent</th><td>A self-healing service that kept coming back even after we deleted its files and folders.</td></tr>
+<tr><th scope="row">Disguised script (LOLBin)</th><td><code>wscript.exe</code> is a real Microsoft program, so running a hidden script through it (a LOLBin) blended right in. This one ran out of <code>C:\Windows</code> and displayed “i bet you can’t find me”. I deleted it several times.</td></tr>
 <tr><th scope="row">Outbound C2</th><td>Traffic leaving the network for a command-and-control server.</td></tr>
 </tbody></table>
 <h3>Trying to be annoying</h3>
