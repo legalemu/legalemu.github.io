@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="emu.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=JetBrains+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="style.css?v=25">
+<link rel="stylesheet" href="style.css?v=26">
 </head>
 <body>
 <header><div class="in">
@@ -32,7 +32,7 @@
 <main>
 <a class="back" href="projects.html">Back to projects</a>
 <h1>Lockdown v20</h1>
-<p class="lead">Four of us defended a company network against a live red team at the University at Buffalo’s Lockdown v20. We took 1st place.</p>
+<p class="lead">Four of us defended a company network against a live red team at the University at Buffalo’s Lockdown v20. We took 1st place. I ran the Windows side: the Active Directory server and two Windows hosts.</p>
 <table class="plain"><tbody>
 <tr><th scope="row">Date</th><td>November 14, 2026</td></tr>
 <tr><th scope="row">Format</th><td>CCDC-style blue team, four people</td></tr>
@@ -52,10 +52,18 @@
 <tr><th scope="row">pfSense</th><td>Router and firewall between the lab and the scoring engine</td></tr>
 </tbody></table>
 
+<h2>Who did what</h2>
+<table class="plain"><tbody>
+<tr><th scope="row">Me</th><td>Windows Active Directory, Windows 1 and Windows 2</td></tr>
+<tr><th scope="row">Teammate 1</th><td>pfSense, and helped on Windows</td></tr>
+<tr><th scope="row">Teammate 2</th><td>Ubuntu 1 and the CTF</td></tr>
+<tr><th scope="row">Teammate 3</th><td>Ubuntu Server and Ubuntu 2</td></tr>
+</tbody></table>
+
 <h2>How it was scored</h2>
 <table class="plain"><tbody>
 <tr><th scope="row">Service uptime, 45%</th><td>Checked every 20 seconds. LDAP was worth the most per check (4), then DNS (3), then SSH and WinRM (2). Everything else was 1.</td></tr>
-<tr><th scope="row">Injects, 45%</th><td>Business tasks, written up like reports for a boss.</td></tr>
+<tr><th scope="row">Injects, 45%</th><td>Business tasks, written up like reports for a boss. The first was listing the OS version of every machine. The last was a final writeup.</td></tr>
 <tr><th scope="row">CTF, 10%</th><td>Capture-the-flag challenges.</td></tr>
 </tbody></table>
 
@@ -91,7 +99,10 @@
 <p>Autoruns listed <code>nvxgstd.exe</code> as “NVIDIA Graphics updater.” We saw it running in Process Explorer but couldn’t find the file. It only showed up after we unticked “Hide protected operating system files” in Explorer.</p>
 <p>We deleted the file and its Autoruns entry, and the attackers kept adding it back, sometimes as two processes at once. We never got it off for good, but by the end we knew how it persisted and where its file and registry entries were.</p>
 
-<h2>What didn’t work</h2>
+<h2>My mistake with LDAP</h2>
+<p>At the start I broke LDAP. I was removing user accounts to cut down the attack surface, but there was no user list or README, and I deleted some that were required. LDAP was worth the most per check, so it cost us a lot of points early.</p>
+
+<h2>The WinRM problem</h2>
 <p>The attackers mainly went after WinRM on Windows 2, and we never got it to stay up. We tried:</p>
 <ul>
 <li>Changing its startup type from Automatic (Delayed) to Automatic and restarting it</li>
@@ -100,6 +111,16 @@
 <li>Spending some of our round funds on a security professional</li>
 </ul>
 <p>We finished with the lowest WinRM uptime and still won.</p>
+
+<h2>What won it</h2>
+<p>Teamwork and injects. Even when things went badly, like WinRM not staying up, we kept working together and kept turning in injects.</p>
+
+<h2>What I’d do differently</h2>
+<ul>
+<li>Set up a proper EDR tool to find what the attackers left, instead of hunting so much of it by hand</li>
+<li>Get more out of the tools we’re allowed to use</li>
+<li>Find out which accounts are required before removing any</li>
+</ul>
 
 <h2>Tools we used</h2>
 <table class="plain"><tbody>
@@ -111,15 +132,12 @@
 </tbody></table>
 </main>
 <footer id="contact"><div class="in">
-<div>
 <h2>Contact</h2>
-<p>I’m interested in IT and cybersecurity internships.</p>
+<div class="icons">
+<a href="mailto:liammmurphy0@gmail.com" target="_blank" rel="noopener" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" d="M4.500 5h15A1.500 1.500 0 0 1 21 6.500v11a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 17.500v-11A1.500 1.500 0 0 1 4.500 5zM3.500 6.500l8.500 6.500 8.500-6.500"/></svg></a>
+<a href="https://www.linkedin.com/in/liam-murphy-06539142b" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 9h3.700v11.500H3.500zM5.350 3.400a2.150 2.150 0 1 1 0 4.300 2.150 2.150 0 0 1 0-4.300zM9.500 9h3.550v1.600c.6-1 1.900-1.900 3.700-1.900 3.500 0 4.250 2.200 4.250 5.200v6.600h-3.700v-5.900c0-1.500-.1-3-1.950-3s-2.150 1.400-2.150 2.900v6H9.500z"/></svg></a>
+<a href="https://github.com/legalemu" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
 </div>
-<ul>
-<li><span>Email</span><a href="mailto:liammmurphy0@gmail.com">liammmurphy0@gmail.com</a></li>
-<li><span>LinkedIn</span><a href="https://www.linkedin.com/in/liam-murphy-06539142b">liam-murphy-06539142b</a></li>
-<li><span>GitHub</span><a href="https://github.com/legalemu">legalemu</a></li>
-</ul>
 </div></footer>
 </body>
 </html>
