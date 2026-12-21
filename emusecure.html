@@ -16,26 +16,37 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="emu.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="style.css?v=22">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css?v=23">
 </head>
 <body>
-<header><div>
-<p class="name"><a href="index.html"><img src="emu.png" alt="" width="34" height="34">legalemu</a></p>
+<header><div class="in">
+<p class="name"><a href="index.html"><img src="emu.png" alt="" width="36" height="36">legalemu</a></p>
 <nav aria-label="Site">
 <a href="index.html">Home</a>
 <a href="about.html">About</a>
 <a href="projects.html" aria-current="page">Projects</a>
 <a href="resume.html">Resume</a>
+<a href="contact.html">Contact</a>
 </nav>
 </div></header>
 <main>
 <a class="back" href="projects.html">Back to projects</a>
 <h1>emusecure</h1>
-<p>PowerShell scripts I built to check Windows for problems and fix them. They work on a desktop, a member server or a domain controller.</p><p>Hardening by hand means jumping between <code>secpol.msc</code>, <code>gpedit.msc</code>, Services, Task Scheduler, Defender and the firewall, and it’s easy to miss something. <code>audit.ps1</code> checks all of that with 700+ checks based on CIS Benchmarks, DISA STIGs and Microsoft Security Baselines. <code>harden.ps1</code> fixes what’s safe to fix automatically. Together they’re about 20,000 lines.</p>
+<p class="lead">PowerShell scripts I built to check Windows for problems and fix them. They work on a desktop, a member server or a domain controller.</p><p>Hardening by hand means jumping between <code>secpol.msc</code>, <code>gpedit.msc</code>, Services, Task Scheduler, Defender and the firewall, and it’s easy to miss something. <code>audit.ps1</code> checks all of that with 700+ checks based on CIS Benchmarks, DISA STIGs and Microsoft Security Baselines. <code>harden.ps1</code> fixes what’s safe to fix automatically. Together they’re about 20,000 lines.</p>
 <p>Targets: Windows desktop, member server, DC (auto-detected)<br>
 Language: PowerShell<br>
 Version: 6.00</p>
+
+<section id="results">
+<h2>In competition</h2>
+<p>My CyberPatriot team and I use it now. Roughly what the scripts score on their own, before any manual work:</p>
+<table class="plain"><tbody>
+<tr><th scope="row">Round 1</th><td>About 80 points</td></tr>
+<tr><th scope="row">Round 2</th><td>About 70 points</td></tr>
+<tr><th scope="row">State</th><td>50 to 60 points</td></tr>
+</tbody></table>
+</section>
 
 <section id="run">
 <h2>Workflow</h2>
@@ -167,6 +178,6 @@ Disable task \Updater (C:\Users\Public\upd.exe, runs as SYSTEM)? (y/n) y</pre>
       </table>
 </section>
 </main>
-<footer><div><a href="https://github.com/legalemu">GitHub</a><a href="https://www.linkedin.com/in/liam-murphy-06539142b">LinkedIn</a></div></footer>
+<footer><div class="in"><a href="mailto:liammmurphy0@gmail.com">liammmurphy0@gmail.com</a><a href="https://github.com/legalemu">GitHub</a><a href="https://www.linkedin.com/in/liam-murphy-06539142b">LinkedIn</a></div></footer>
 </body>
 </html>

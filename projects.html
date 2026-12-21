@@ -16,17 +16,18 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="emu.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="style.css?v=22">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css?v=23">
 </head>
 <body>
-<header><div>
-<p class="name"><a href="index.html"><img src="emu.png" alt="" width="34" height="34">legalemu</a></p>
+<header><div class="in">
+<p class="name"><a href="index.html"><img src="emu.png" alt="" width="36" height="36">legalemu</a></p>
 <nav aria-label="Site">
 <a href="index.html">Home</a>
 <a href="about.html">About</a>
 <a href="projects.html" aria-current="page">Projects</a>
 <a href="resume.html">Resume</a>
+<a href="contact.html">Contact</a>
 </nav>
 </div></header>
 <main>
@@ -34,30 +35,32 @@
 <div class="cards">
 <a class="card" href="emusecure.html">
 <h2>emusecure</h2>
-<p>PowerShell scripts that audit and harden Windows desktops, servers and domain controllers.</p>
-<p class="small">PowerShell, CIS / STIG, AD DS, AD CS</p>
+<p>PowerShell scripts that audit and harden Windows desktops, servers and domain controllers. My CyberPatriot team and I use it in competition.</p>
+<ul class="tags"><li>PowerShell</li><li>CIS / STIG</li><li>AD DS</li><li>AD CS</li></ul>
 </a>
 <a class="card" href="lockdown.html">
 <h2>Lockdown v20 writeup</h2>
 <p>The red team leftovers we found and what we hardened on the way to 1st place.</p>
-<p class="small">CCDC-style, Blue team, Windows AD</p>
+<ul class="tags"><li>CCDC-style</li><li>Blue team</li><li>Windows AD</li></ul>
 </a>
 <a class="card" href="networking-lab.html">
 <h2>Networking Lab</h2>
 <p>A Proxmox lab where Kali attacks Ubuntu and Metasploitable 2 on a network with no way out.</p>
-<p class="small">Proxmox VE, Nmap, Metasploit</p>
+<ul class="tags"><li>Proxmox VE</li><li>Nmap</li><li>Metasploit</li></ul>
 </a>
 <a class="card" href="portable-lab.html">
 <h2>Portable Networking Lab</h2>
-<p>A 16U rack on wheels. Juniper gear splits the network into four VLANs. Built with my team.</p>
-<p class="small">Junos, VLANs, Proxmox</p>
+<p>A 16U rack on wheels. Juniper gear splits the network into four VLANs. I’m building it with my team.</p>
+<span class="wip">In progress</span>
+<ul class="tags"><li>Junos</li><li>VLANs</li><li>Proxmox</li></ul>
 </a>
 <a class="card" href="allsafe.html">
 <h2>Allsafe Secure Server</h2>
-<p>A CyberPatriot-style practice image. In progress.</p>
+<p>A CyberPatriot-style practice image for Windows Server.</p>
+<span class="wip">In progress</span>
 </a>
 </div>
 </main>
-<footer><div><a href="https://github.com/legalemu">GitHub</a><a href="https://www.linkedin.com/in/liam-murphy-06539142b">LinkedIn</a></div></footer>
+<footer><div class="in"><a href="mailto:liammmurphy0@gmail.com">liammmurphy0@gmail.com</a><a href="https://github.com/legalemu">GitHub</a><a href="https://www.linkedin.com/in/liam-murphy-06539142b">LinkedIn</a></div></footer>
 </body>
 </html>
