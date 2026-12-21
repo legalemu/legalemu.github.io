@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="emu.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=JetBrains+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="style.css?v=23">
+<link rel="stylesheet" href="style.css?v=24">
 </head>
 <body>
 <header><div class="in">
@@ -27,7 +27,6 @@
 <a href="about.html">About</a>
 <a href="projects.html" aria-current="page">Projects</a>
 <a href="resume.html">Resume</a>
-<a href="contact.html">Contact</a>
 </nav>
 </div></header>
 <main>
@@ -87,6 +86,16 @@ Team: 4</p>
 <p>The attackers mainly went after WinRM on our machine Windows2. We tried switching its startup type from Automatic (Delayed) to Automatic and restarting it, changing its logon account from Network Service to Local System, opening ports 5985 and 5986 in the firewall, and loosening the existing WinRM firewall rule. None of it kept the service up. We even spent some of our round funds on a security professional, and it still didn’t stay up.</p>
 <p>The other big one was <code>nvxgstd.exe</code>, which Autoruns listed as “NVIDIA Graphics updater.” We first saw it running in Process Explorer but couldn’t find the file on disk. Un-ticking “Hide protected operating system files” in Explorer showed it, so we deleted it and removed its Autoruns entry. The attackers kept adding it back, and sometimes it ran as two processes at once. We never got it off the system for good, but by the end we knew exactly how it persisted and where its file and registry entries were.</p>
 </main>
-<footer><div class="in"><a href="mailto:liammmurphy0@gmail.com">liammmurphy0@gmail.com</a><a href="https://github.com/legalemu">GitHub</a><a href="https://www.linkedin.com/in/liam-murphy-06539142b">LinkedIn</a></div></footer>
+<footer id="contact"><div class="in">
+<div>
+<h2>Contact</h2>
+<p>I’m interested in IT and cybersecurity internships.</p>
+</div>
+<ul>
+<li><span>Email</span><a href="mailto:liammmurphy0@gmail.com">liammmurphy0@gmail.com</a></li>
+<li><span>LinkedIn</span><a href="https://www.linkedin.com/in/liam-murphy-06539142b">liam-murphy-06539142b</a></li>
+<li><span>GitHub</span><a href="https://github.com/legalemu">legalemu</a></li>
+</ul>
+</div></footer>
 </body>
 </html>

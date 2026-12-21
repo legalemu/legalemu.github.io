@@ -1,7 +1,7 @@
 /* legalemu.me */
 :root{--bg:#0c1220;--panel:#131c30;--panel2:#18233b;--line:rgba(152,178,220,.16);--text:#eef3fa;--soft:#c3ccdc;--mute:#94a0b8;--ice:#b8e2ff;--steel:#5b87ad;--sans:"Geist","Segoe UI",system-ui,sans-serif;--mono:"JetBrains Mono",Menlo,Consolas,monospace}
 *{box-sizing:border-box}
-html{color-scheme:dark;background:var(--bg);-webkit-text-size-adjust:100%}
+html{color-scheme:dark;scroll-behavior:smooth;background:var(--bg);-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;color:var(--text);background:radial-gradient(1100px 560px at 50% -240px,#21365c 0%,rgba(33,54,92,0) 100%) no-repeat;font:400 1.0625rem/1.65 var(--sans);-webkit-font-smoothing:antialiased}
 .in,main{width:100%;max-width:1000px;margin:0 auto;padding-left:28px;padding-right:28px}
 
@@ -78,13 +78,7 @@ h1+.wip{margin-bottom:20px}
 /* jobs */
 .job{display:grid;gap:4px 40px;padding:4px 0}
 .job p{margin:0}.job h3{margin:0 0 6px}
-@media(min-width:760px){.job,.contact div{grid-template-columns:14rem 1fr}}
-
-/* contact */
-.contact{margin:36px 0 0;border-top:1px solid var(--line)}
-.contact div{display:grid;gap:2px 40px;padding:20px 0;border-bottom:1px solid var(--line)}
-.contact dt{color:var(--mute)}
-.contact dd{margin:0;font-size:1.125rem;font-weight:500;overflow-wrap:anywhere}
+@media(min-width:760px){.job{grid-template-columns:14rem 1fr}}
 
 /* tables and code */
 table{border-collapse:collapse;width:100%;font-size:1rem;line-height:1.55}
@@ -106,10 +100,16 @@ pre code{background:none;padding:0}
 pre.wrap{white-space:pre-wrap;overflow-wrap:anywhere}
 .pdf{display:block;width:100%;height:calc(100vh - 110px);min-height:660px;margin-top:32px;border:0;border-radius:14px;background:#fff}
 
-footer{border-top:1px solid var(--line)}
-footer .in{display:flex;flex-wrap:wrap;gap:4px 28px;padding-top:24px;padding-bottom:32px;font-size:.9688rem}
-footer a{color:var(--mute);text-decoration:none;padding:4px 0}
-footer a:hover{color:var(--text)}
+/* contact, at the bottom of every page */
+footer{border-top:1px solid var(--line);background:rgba(8,12,22,.5);scroll-margin-top:60px}
+footer .in{display:grid;gap:28px 72px;padding-top:52px;padding-bottom:60px}
+footer h2{margin:0 0 8px}
+footer p{margin:0}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{display:grid;grid-template-columns:6.5rem 1fr;gap:16px;margin:0;padding:9px 0}
+footer li span{color:var(--mute)}
+footer li a{overflow-wrap:anywhere;font-weight:500}
+@media(min-width:760px){footer .in{grid-template-columns:1fr 1.15fr}}
 
 @media(max-width:640px){
 .in,main{padding-left:20px;padding-right:20px}
@@ -130,4 +130,4 @@ h2{margin-top:52px}
 .ranks th{grid-column:1/-1}
 .ranks td::before{content:attr(data-h);display:block;font-size:.8125rem;color:var(--mute)}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}.card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}.card:hover{transform:none}}
