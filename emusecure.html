@@ -123,7 +123,7 @@ User files | Password database: old.kdbx | C:\Users\dana\Documents\old.kdbx</pre
 <tr><th scope="row">More hiding spots</th><td>COM hijacks, AMSI and SIP provider hijacks, KnownDLLs changes, netsh helper DLLs and r77 rootkit keys.</td></tr>
 <tr><th scope="row">Loose secrets</th><td>Plaintext logins, SSNs, and card numbers (checked with the Luhn algorithm so there are fewer false hits).</td></tr>
 </tbody></table>
-<p>Results go to the clipboard and a text file. Fast mode skips the deep AppData and event log scan. If PingCastle or PersistenceSniper are next to the scripts, it runs them too and adds what they find. If a check errors, it gets logged and skipped so the run keeps going.</p>
+<p>Results go to the clipboard and a text file. Fast mode skips the deep AppData and event log scan. If a check errors, it gets logged and skipped so the run keeps going.</p>
 </section>
 
 <section id="harden">
@@ -183,25 +183,6 @@ Disable task \Updater (C:\Users\Public\upd.exe, runs as SYSTEM)? (y/n) y</pre>
 <section id="next">
 <h2>What’s next</h2>
 <p>I don’t want to keep building every feature myself. The better option is to build in tools that already exist and are well tested, like PingCastle and PersistenceSniper, instead of writing my own versions.</p>
-</section>
-
-<section id="tools">
-<h2>Other tools it downloads</h2>
-<p><code>tools.ps1</code> downloads the tools I use for manual checking from their publishers. I didn’t make any of them.</p>
-<table class="plain">
-<tbody>
-<tr><th scope="row">Sysinternals</th><td>Autoruns, Process Explorer and the rest of Microsoft’s suite</td></tr>
-<tr><th scope="row">NirSoft</th><td>Browser history, alternate data streams, registry search, AdvancedRun</td></tr>
-<tr><th scope="row">Everything</th><td>Fast file name search</td></tr>
-<tr><th scope="row">PersistenceSniper</th><td>Finds programs set to start again after a reboot</td></tr>
-<tr><th scope="row">PingCastle, Locksmith</th><td>Active Directory and certificate services checks</td></tr>
-<tr><th scope="row">HardeningKitty</th><td>Compares settings with published baselines</td></tr>
-<tr><th scope="row">LGPO, Policy Analyzer</th><td>Microsoft’s tools for Group Policy</td></tr>
-<tr><th scope="row">IIS Crypto</th><td>TLS and cipher settings</td></tr>
-<tr><th scope="row">CyberChef</th><td>Decoding and converting data</td></tr>
-<tr><th scope="row">Sysmon config</th><td>SwiftOnSecurity’s starter configuration</td></tr>
-</tbody>
-</table>
 </section>
 </main>
 <footer id="contact"><div class="in">
