@@ -114,14 +114,15 @@ User files | Password database: old.kdbx | C:\Users\dana\Documents\old.kdbx</pre
 <tr><th scope="row">Server roles and apps</th><td>IIS, DNS, DHCP, Apache, nginx, PHP, MySQL, MSSQL, Tomcat, FileZilla, OpenSSH, VNC, MailEnable, hMailServer, Redis</td></tr>
 <tr><th scope="row">Kernel and artifacts</th><td>Drivers and minifilters, test-signing and kernel debug flags, alternate data streams, attack tooling, unsigned binaries</td></tr>
 </tbody></table>
-<h3>Hiding spots that are easy to miss</h3>
+<h3>Where attackers hide, and how the audit still finds them</h3>
+<p>Good persistence never shows up in Task Manager or the Services list. Each of these is a spot an attacker picks because the normal tools look right past it, so the audit checks where the data actually lives instead of the view an attacker can edit.</p>
 <table class="plain"><tbody>
-<tr><th scope="row">Hidden scheduled tasks</th><td>If you delete a task’s <code>SD</code> value under <code>TaskCache\Tree</code>, it disappears from Task Scheduler but still runs. The audit reads the registry directly.</td></tr>
-<tr><th scope="row">WMI subscriptions</th><td>A filter, consumer and binding in <code>root\subscription</code> can run code without a task, service or Run key.</td></tr>
-<tr><th scope="row">Service hijacking</th><td>Core services with a changed <code>ImagePath</code> or <code>ServiceDll</code>, or running as the wrong account.</td></tr>
-<tr><th scope="row">Debugger hijacks</th><td>IFEO <code>Debugger</code> values, SilentProcessExit monitors and replaced accessibility programs like <code>sethc.exe</code>.</td></tr>
-<tr><th scope="row">More hiding spots</th><td>COM hijacks, AMSI and SIP provider hijacks, KnownDLLs changes, netsh helper DLLs and r77 rootkit keys.</td></tr>
-<tr><th scope="row">Loose secrets</th><td>Plaintext logins, SSNs, and card numbers (checked with the Luhn algorithm so there are fewer false hits).</td></tr>
+<tr><th scope="row">Ghost scheduled tasks</th><td>Tools like <b>GhostTask</b> build a scheduled task straight in the registry, so it never fires the task-created events (4698 and 106), and with its security descriptor stripped it never shows in Task Scheduler or <code>schtasks</code>. The audit reads the <code>TaskCache</code> keys directly, so a task hidden from the normal view still gets flagged.</td></tr>
+<tr><th scope="row">WMI event subscriptions</th><td>A filter, consumer and binding in <code>root\subscription</code> can run code on a trigger with no scheduled task, service or Run key to point back to. The audit walks the subscription namespace and flags anything that isn’t a known-good default.</td></tr>
+<tr><th scope="row">Service hijacks</th><td>A core service with a swapped <code>ImagePath</code> or <code>ServiceDll</code>, or logging on as the wrong account, looks fine in the Services list. The audit reads each service’s real binary, DLL and logon account.</td></tr>
+<tr><th scope="row">Debugger and accessibility hijacks</th><td>An IFEO <code>Debugger</code> value, a SilentProcessExit monitor, or a swapped accessibility binary like <code>sethc.exe</code> each run an attacker’s program under cover of a trusted one, some of them from the lock screen before anyone signs in.</td></tr>
+<tr><th scope="row">Provider and DLL hijacks</th><td>COM hijacks, AMSI and SIP provider swaps, KnownDLLs changes, netsh helper DLLs and r77 rootkit keys. Each loads attacker code inside a trusted process, so nothing obviously bad is ever running on its own.</td></tr>
+<tr><th scope="row">Loose secrets</th><td>Plaintext logins, SSNs and card numbers left in files. Card numbers are checked with the Luhn algorithm, so it flags real ones instead of any 16-digit string.</td></tr>
 </tbody></table>
 <p>Results go to the clipboard and a text file. Fast mode skips the deep AppData and event log scan. If a check errors, it gets logged and skipped so the run keeps going.</p>
 </section>
