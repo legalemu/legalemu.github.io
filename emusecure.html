@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="emu.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=JetBrains+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="style.css?v=24">
+<link rel="stylesheet" href="style.css?v=25">
 </head>
 <body>
 <header><div class="in">
@@ -32,14 +32,29 @@
 <main>
 <a class="back" href="projects.html">Back to projects</a>
 <h1>emusecure</h1>
-<p class="lead">PowerShell scripts I built to check Windows for problems and fix them. They work on a desktop, a member server or a domain controller.</p><p>Hardening by hand means jumping between <code>secpol.msc</code>, <code>gpedit.msc</code>, Services, Task Scheduler, Defender and the firewall, and it’s easy to miss something. <code>audit.ps1</code> checks all of that with 700+ checks based on CIS Benchmarks, DISA STIGs and Microsoft Security Baselines. <code>harden.ps1</code> fixes what’s safe to fix automatically. Together they’re about 20,000 lines.</p>
-<p>Targets: Windows desktop, member server, DC (auto-detected)<br>
-Language: PowerShell<br>
-Version: 6.00</p>
+<p class="lead">A PowerShell toolkit I designed and maintain that finds security problems on Windows and fixes the ones that are safe to fix. My CyberPatriot team and I use it in competition.</p>
+<table class="plain"><tbody>
+<tr><th scope="row">Runs on</th><td>Windows desktops, member servers and domain controllers. It detects which one it’s on.</td></tr>
+<tr><th scope="row">Checks</th><td>700+, based on CIS Benchmarks, DISA STIGs and Microsoft Security Baselines</td></tr>
+<tr><th scope="row">Size</th><td>About 20,000 lines of PowerShell</td></tr>
+<tr><th scope="row">Version</th><td>6.00</td></tr>
+</tbody></table>
+
+<h2>Why I made it</h2>
+<p>Hardening Windows by hand means jumping between <code>secpol.msc</code>, <code>gpedit.msc</code>, Services, Task Scheduler, Defender and the firewall, and it’s easy to miss something. emusecure checks all of that in one run.</p>
+
+<section id="run">
+<h2>How it works</h2>
+<ol>
+<li><b>Audit.</b> <code>audit.ps1</code> takes a baseline and lists every finding.</li>
+<li><b>Harden.</b> <code>harden.ps1</code> fixes things, either all at once or one prompt at a time.</li>
+<li><b>Audit again.</b> The second run compares against the baseline and marks what’s <code>[fixed]</code> or <code>[new]</code>. Some settings only apply after a reboot.</li>
+</ol>
+</section>
 
 <section id="results">
 <h2>In competition</h2>
-<p>My CyberPatriot team and I use it now. Roughly what the scripts score on their own, before any manual work:</p>
+<p>Roughly what the scripts score on their own in CyberPatriot, before any manual work:</p>
 <table class="plain"><tbody>
 <tr><th scope="row">Round 1</th><td>About 80 points</td></tr>
 <tr><th scope="row">Round 2</th><td>About 70 points</td></tr>
@@ -47,18 +62,9 @@ Version: 6.00</p>
 </tbody></table>
 </section>
 
-<section id="run">
-<h2>Workflow</h2>
-<ol>
-<li><code>.\audit.ps1</code><p>Takes a baseline and lists every finding.</p></li>
-<li><code>.\harden.ps1</code><p>Fixes things, either all at once or one prompt at a time.</p></li>
-<li><code>.\audit.ps1</code><p>Run it again to compare against the baseline. Some settings only apply after a reboot.</p></li>
-</ol>
-</section>
-
 <section id="report">
-<h2>Report output</h2>
-<h3>First run</h3>
+<h2>Example</h2>
+<p>A shortened example from a made-up computer. Here’s the first audit:</p>
 <pre>LAB-PC - 8 findings
 Accounts | Administrators members | Administrator, dana, temp1
 Accounts | Built-in Guest | Enabled
@@ -68,7 +74,7 @@ Scheduled tasks | \Updater | C:\Users\Public\upd.exe
 Services | RemoteRegistry (Remote Registry) | StartMode=Auto State=Running
 SMB | SMBv1 protocol | EnableSMB1Protocol=True
 User files | Password database: old.kdbx | C:\Users\dana\Documents\old.kdbx</pre>
-<h3>After hardening</h3>
+<p>And after hardening:</p>
 <pre>LAB-PC - 3 findings
 [fixed] Accounts | Built-in Guest
 [fixed] Defender | Real-time protection off
@@ -78,25 +84,11 @@ User files | Password database: old.kdbx | C:\Users\dana\Documents\old.kdbx</pre
 Accounts | Administrators members | Administrator, dana, temp1
 Scheduled tasks | \Updater | C:\Users\Public\upd.exe
 User files | Password database: old.kdbx | C:\Users\dana\Documents\old.kdbx</pre>
-<p class="small">A shortened example from a made-up computer.</p>
-<p>Every line is <code>Category | Item | Detail</code>, so you can grep it. What’s left after hardening is stuff a person has to decide: whether <code>temp1</code> should be an admin, why a task runs a file out of <code>C:\Users\Public</code>, and whose passwords are in <code>old.kdbx</code>.</p>
+<p>What’s left is stuff a person has to decide: whether <code>temp1</code> should be an admin, why a task runs a file out of <code>C:\Users\Public</code>, and whose passwords are in <code>old.kdbx</code>.</p>
 </section>
 
 <section id="audit">
-<h2>audit.ps1</h2>
-<p>It asks whether to compare against the first-run baseline or start a new one, then asks <code>Fast mode? (y/n)</code>. Fast mode skips the deep AppData and event log scan. Results go to the clipboard and to <code>Audit-&lt;timestamp&gt;.txt</code> next to the script. The baseline is saved to disk, so it survives reboots, and later runs mark lines <code>[fixed]</code> or <code>[new]</code>. If PingCastle or PersistenceSniper are next to the scripts, the audit runs them and adds what they find. If a check errors, it gets logged and skipped so the run keeps going.</p>
-
-<h3>Hidden things it looks for</h3>
-<table class="plain"><tbody>
-<tr><th scope="row">Hidden scheduled tasks</th><td>If you delete a task’s <code>SD</code> value under <code>TaskCache\Tree</code>, it disappears from Task Scheduler but still runs. The audit reads the registry directly.</td></tr>
-<tr><th scope="row">WMI subscriptions</th><td>A filter, consumer and binding in <code>root\subscription</code> can run code without a task, service or Run key.</td></tr>
-<tr><th scope="row">Service hijacking</th><td>Core services with a changed <code>ImagePath</code> or <code>ServiceDll</code>, or running as the wrong account.</td></tr>
-<tr><th scope="row">Debugger hijacks</th><td>IFEO <code>Debugger</code> values, SilentProcessExit monitors and replaced accessibility programs like <code>sethc.exe</code>.</td></tr>
-<tr><th scope="row">More hiding spots</th><td>COM hijacks, AMSI and SIP provider hijacks, KnownDLLs changes, netsh helper DLLs and r77 rootkit keys.</td></tr>
-<tr><th scope="row">Loose secrets</th><td>Plaintext logins, SSNs, and card numbers (checked with the Luhn algorithm so there are fewer false hits).</td></tr>
-</tbody></table>
-
-<h3>Coverage</h3>
+<h2>What the audit checks</h2>
 <table class="plain"><tbody>
 <tr><th scope="row">Identity and access</th><td>Local and domain accounts, privileged groups, password, lockout and Kerberos policy, user rights assignment, autologon</td></tr>
 <tr><th scope="row">Persistence</th><td>Run keys, scheduled tasks, services, WMI, Winlogon, IFEO, LSA packages, BITS jobs, port proxies</td></tr>
@@ -107,29 +99,34 @@ User files | Password database: old.kdbx | C:\Users\dana\Documents\old.kdbx</pre
 <tr><th scope="row">Server roles and apps</th><td>IIS, DNS, DHCP, Apache, nginx, PHP, MySQL, MSSQL, Tomcat, FileZilla, OpenSSH, VNC, MailEnable, hMailServer, Redis</td></tr>
 <tr><th scope="row">Kernel and artifacts</th><td>Drivers and minifilters, test-signing and kernel debug flags, alternate data streams, attack tooling, unsigned binaries</td></tr>
 </tbody></table>
+<h3>Hiding spots that are easy to miss</h3>
+<table class="plain"><tbody>
+<tr><th scope="row">Hidden scheduled tasks</th><td>If you delete a task’s <code>SD</code> value under <code>TaskCache\Tree</code>, it disappears from Task Scheduler but still runs. The audit reads the registry directly.</td></tr>
+<tr><th scope="row">WMI subscriptions</th><td>A filter, consumer and binding in <code>root\subscription</code> can run code without a task, service or Run key.</td></tr>
+<tr><th scope="row">Service hijacking</th><td>Core services with a changed <code>ImagePath</code> or <code>ServiceDll</code>, or running as the wrong account.</td></tr>
+<tr><th scope="row">Debugger hijacks</th><td>IFEO <code>Debugger</code> values, SilentProcessExit monitors and replaced accessibility programs like <code>sethc.exe</code>.</td></tr>
+<tr><th scope="row">More hiding spots</th><td>COM hijacks, AMSI and SIP provider hijacks, KnownDLLs changes, netsh helper DLLs and r77 rootkit keys.</td></tr>
+<tr><th scope="row">Loose secrets</th><td>Plaintext logins, SSNs, and card numbers (checked with the Luhn algorithm so there are fewer false hits).</td></tr>
+</tbody></table>
+<p>Results go to the clipboard and a text file. Fast mode skips the deep AppData and event log scan. If PingCastle or PersistenceSniper are next to the scripts, it runs them too and adds what they find. If a check errors, it gets logged and skipped so the run keeps going.</p>
 </section>
 
 <section id="harden">
-<h2>harden.ps1</h2>
-<p>Needs admin. It asks <code>Hardening or guided? (h/g)</code>. Hardening mode makes a restore point on desktop Windows, asks on a DC if you want domain-wide changes, and asks for your account and your critical services.</p>
-<div class="tw"><table>
-<thead><tr><th></th><th scope="col"><code>h</code> Hardening</th><th scope="col"><code>g</code> Guided</th></tr></thead>
-<tbody>
-<tr><th scope="row">Does</th><td>Applies a baseline: services, firewall, Defender, account policy, Local Group Policy</td><td>Walks accounts, programs, shares, tasks and server apps</td></tr>
-<tr><th scope="row">Asks</th><td>Your account and the critical services; on a DC, whether to apply domain-wide changes</td><td>Authorized users and admins, then y/n before destructive changes</td></tr>
-</tbody>
-</table></div>
-
-<h3>What the baseline actually blocks</h3>
+<h2>What hardening does</h2>
+<p><code>harden.ps1</code> needs admin and has two modes:</p>
+<table class="plain"><tbody>
+<tr><th scope="row">Hardening</th><td>Applies a baseline to services, the firewall, Defender, account policy and Local Group Policy. It asks for your account and your critical services first, and on a domain controller it asks before making domain-wide changes.</td></tr>
+<tr><th scope="row">Guided</th><td>Walks through accounts, programs, shares, tasks and server apps. You paste in a CyberPatriot README or type the authorized users, and it asks about anything that doesn’t match.</td></tr>
+</tbody></table>
+<h3>What the baseline blocks</h3>
 <table class="plain"><tbody>
 <tr><th scope="row">SMBv1 off, signing required</th><td>SMBv1 is how EternalBlue (MS17-010) and WannaCry spread between machines with no one clicking anything. Signing stops someone on the network from tampering with SMB traffic in transit.</td></tr>
 <tr><th scope="row">LSASS protected, WDigest off, NTLMv2 only</th><td>LSASS holds credentials in memory, so making it a protected process (<code>RunAsPPL</code>) stops tools like Mimikatz from just reading them out. WDigest used to cache plaintext passwords there for no reason, and NTLMv2-only shuts off downgrade attacks to older, crackable NTLM.</td></tr>
 <tr><th scope="row">Defender ASR rules, a user rights baseline</th><td>Attack Surface Reduction rules block specific tricks, like Office spawning a child process or credential theft from LSASS, that plain antivirus signatures miss. The user rights baseline catches rights like “log on as a service” handed out way wider than they should be.</td></tr>
 <tr><th scope="row">14-character passwords, lockout after 10 failures</th><td>Long enough that cracking a stolen hash takes real time, and a high enough lockout threshold that a password spray gets slowed down without locking out someone who just mistyped.</td></tr>
 </tbody></table>
-
 <h3>Lines from a real run</h3>
-<p>Picked from a run on a Server 2019 practice DC and cut down to the generic ones.</p>
+<p>From a Server 2019 practice domain controller, cut down to the generic ones.</p>
 <pre class="wrap">harden
 Lsa\LmCompatibilityLevel = 5 (NTLMv2 only)
 SecurityProviders\WDigest\UseLogonCredential = 0
@@ -146,35 +143,39 @@ ASR rule missing: LSASS credential theft
 NTLM inbound auditing off on DC
 Firewall: dropped packets not logged
 No outbound blocks for LOLBins (certutil, mshta, rundll32)</pre>
+</section>
 
-<h3>Critical services</h3>
-<p>Type <code>RDP, SMB, IIS</code> and it finds the service names and dependencies for each and leaves them running. If you leave RDP off the list, Remote Desktop gets disabled, unless you’re connected through it.</p>
-
-<h3>Guided mode</h3>
-<p>Paste in a CyberPatriot README or type the authorized users, and it asks about anything that doesn’t match:</p>
+<section id="safety">
+<h2>Not breaking things</h2>
+<ul>
+<li><b>Critical services stay up.</b> Type <code>RDP, SMB, IIS</code> and it finds the service names and dependencies for each and leaves them running. RDP gets disabled if you leave it off the list, unless you’re connected through it.</li>
+<li><b>It asks first.</b> Guided mode asks before destructive changes.</li>
+<li><b>It backs up.</b> Desktops get a restore point. PHP, MySQL, OpenSSH and nginx configs are copied first and restored if the service won’t start or nginx rejects the file.</li>
+<li><b>It won’t lock you out.</b> Bulk password resets skip your own account and anything a service logs on as.</li>
+<li><b>It keeps a record.</b> Both modes end with a text file of changes, failures and notes.</li>
+</ul>
+<p>Guided mode looks like this:</p>
 <pre class="wrap">Remove temp1 from Administrators? (y/n) y
 Disable task \Updater (C:\Users\Public\upd.exe, runs as SYSTEM)? (y/n) y</pre>
-<p>Bulk password resets skip your own account and anything a service logs on as. PHP, MySQL, OpenSSH and nginx configs get backed up first and restored if the service won’t start or nginx rejects the file.</p>
-<p>Both modes end with a <code>Harden-&lt;timestamp&gt;.txt</code> listing the changes, failures and notes.</p>
 </section>
 
 <section id="tools">
-<h2>tools.ps1</h2>
-<p>Downloads the third-party tools I use for manual checking from their publishers into Downloads. I didn’t make any of them.</p>
+<h2>Other tools it downloads</h2>
+<p><code>tools.ps1</code> downloads the tools I use for manual checking from their publishers. I didn’t make any of them.</p>
 <table class="plain">
-        <tbody>
-          <tr><th scope="row">Sysinternals</th><td>Autoruns, Process Explorer and the rest of Microsoft’s suite</td></tr>
-          <tr><th scope="row">NirSoft</th><td>Browser history, alternate data streams, registry search, AdvancedRun</td></tr>
-          <tr><th scope="row">Everything</th><td>Fast file name search</td></tr>
-          <tr><th scope="row">PersistenceSniper</th><td>Finds programs set to start again after a reboot</td></tr>
-          <tr><th scope="row">PingCastle, Locksmith</th><td>Active Directory and certificate services checks</td></tr>
-          <tr><th scope="row">HardeningKitty</th><td>Compares settings with published baselines</td></tr>
-          <tr><th scope="row">LGPO, Policy Analyzer</th><td>Microsoft’s tools for Group Policy</td></tr>
-          <tr><th scope="row">IIS Crypto</th><td>TLS and cipher settings</td></tr>
-          <tr><th scope="row">CyberChef</th><td>Decoding and converting data</td></tr>
-          <tr><th scope="row">Sysmon config</th><td>SwiftOnSecurity’s starter configuration</td></tr>
-        </tbody>
-      </table>
+<tbody>
+<tr><th scope="row">Sysinternals</th><td>Autoruns, Process Explorer and the rest of Microsoft’s suite</td></tr>
+<tr><th scope="row">NirSoft</th><td>Browser history, alternate data streams, registry search, AdvancedRun</td></tr>
+<tr><th scope="row">Everything</th><td>Fast file name search</td></tr>
+<tr><th scope="row">PersistenceSniper</th><td>Finds programs set to start again after a reboot</td></tr>
+<tr><th scope="row">PingCastle, Locksmith</th><td>Active Directory and certificate services checks</td></tr>
+<tr><th scope="row">HardeningKitty</th><td>Compares settings with published baselines</td></tr>
+<tr><th scope="row">LGPO, Policy Analyzer</th><td>Microsoft’s tools for Group Policy</td></tr>
+<tr><th scope="row">IIS Crypto</th><td>TLS and cipher settings</td></tr>
+<tr><th scope="row">CyberChef</th><td>Decoding and converting data</td></tr>
+<tr><th scope="row">Sysmon config</th><td>SwiftOnSecurity’s starter configuration</td></tr>
+</tbody>
+</table>
 </section>
 </main>
 <footer id="contact"><div class="in">
