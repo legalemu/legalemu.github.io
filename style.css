@@ -22,6 +22,7 @@ footer{border-top:2px solid #5b87ad;display:flex;justify-content:center;gap:34px
 a{color:#b8e2ff;text-underline-offset:3px;text-decoration-color:rgba(184,226,255,.45);transition:color .15s ease,text-decoration-color .15s ease}
 a:visited{color:#b8e2ff}
 a:hover{color:#e0f2ff;text-decoration-color:currentColor}
+a:focus-visible,nav a:focus-visible,footer a:focus-visible,.btn:focus-visible{outline:2px solid #b8e2ff;outline-offset:2px}
 
 .kicker{font:700 .72rem/1 "JetBrains Mono",Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:#6f9bc2;margin:0 0 10px}
 
