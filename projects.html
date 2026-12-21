@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects | legalemu</title>
-<meta name="description" content="emusecure, AllSafe and two networking labs.">
+<meta name="description" content="emusecure, Allsafe Secure Server and two networking labs.">
 <link rel="canonical" href="https://legalemu.me/projects.html">
 <meta property="og:title" content="Projects | legalemu">
-<meta property="og:description" content="emusecure, AllSafe and two networking labs.">
+<meta property="og:description" content="emusecure, Allsafe Secure Server and two networking labs.">
 <meta property="og:url" content="https://legalemu.me/projects.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://legalemu.me/emu.png">
@@ -17,33 +17,47 @@
 <link rel="apple-touch-icon" href="emu.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="style.css?v=22">
 </head>
 <body>
-<header>
-<p class="name"><a href="index.html"><img src="emu.png" alt="" width="96" height="96">legalemu</a></p>
+<header><div>
+<p class="name"><a href="index.html"><img src="emu.png" alt="" width="34" height="34">legalemu</a></p>
 <nav aria-label="Site">
+<a href="index.html">Home</a>
 <a href="about.html">About</a>
 <a href="projects.html" aria-current="page">Projects</a>
-<a href="writeups.html">Writeups</a>
-<a href="cyberpatriot.html">CyberPatriot</a>
 <a href="resume.html">Resume</a>
 </nav>
-</header>
+</div></header>
 <main>
 <h1>Projects</h1>
-<h2><a href="emusecure.html">emusecure</a></h2>
+<div class="cards">
+<a class="card" href="emusecure.html">
+<h2>emusecure</h2>
 <p>PowerShell scripts that audit and harden Windows desktops, servers and domain controllers.</p>
 <p class="small">PowerShell, CIS / STIG, AD DS, AD CS</p>
-<h2><a href="allsafe.html">AllSafe Windows Server</a></h2>
-<p>In progress.</p>
-<h2><a href="networking-lab.html">Networking Lab</a></h2>
+</a>
+<a class="card" href="lockdown.html">
+<h2>Lockdown v20 writeup</h2>
+<p>The red team leftovers we found and what we hardened on the way to 1st place.</p>
+<p class="small">CCDC-style, Blue team, Windows AD</p>
+</a>
+<a class="card" href="networking-lab.html">
+<h2>Networking Lab</h2>
 <p>A Proxmox lab where Kali attacks Ubuntu and Metasploitable 2 on a network with no way out.</p>
 <p class="small">Proxmox VE, Nmap, Metasploit</p>
-<h2><a href="portable-lab.html">Portable Networking Lab</a></h2>
+</a>
+<a class="card" href="portable-lab.html">
+<h2>Portable Networking Lab</h2>
 <p>A 16U rack on wheels. Juniper gear splits the network into four VLANs. Built with my team.</p>
 <p class="small">Junos, VLANs, Proxmox</p>
+</a>
+<a class="card" href="allsafe.html">
+<h2>Allsafe Secure Server</h2>
+<p>A CyberPatriot-style practice image. In progress.</p>
+</a>
+</div>
 </main>
-<footer><a href="https://github.com/legalemu">GitHub</a><a href="https://www.linkedin.com/in/liam-murphy-06539142b">LinkedIn</a></footer>
+<footer><div><a href="https://github.com/legalemu">GitHub</a><a href="https://www.linkedin.com/in/liam-murphy-06539142b">LinkedIn</a></div></footer>
 </body>
 </html>

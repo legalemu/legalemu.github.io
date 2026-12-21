@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="emu.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="style.css?v=22">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -30,38 +30,26 @@
 }
 </script>
 </head>
-<body>
-<header>
-<p class="name"><a href="index.html"><img src="emu.png" alt="" width="96" height="96">legalemu</a></p>
+<body class="home">
+<header><div>
+<p class="name"><a href="index.html"><img src="emu.png" alt="" width="34" height="34">legalemu</a></p>
 <nav aria-label="Site">
+<a href="index.html" aria-current="page">Home</a>
 <a href="about.html">About</a>
 <a href="projects.html">Projects</a>
-<a href="writeups.html">Writeups</a>
-<a href="cyberpatriot.html">CyberPatriot</a>
 <a href="resume.html">Resume</a>
 </nav>
-</header>
+</div></header>
 <main>
+<div class="intro">
+<img src="emu.png" alt="" width="220" height="220">
+<div>
 <h1>Liam Murphy</h1>
 <p>I’m a high school student in North Carolina focused on defensive security: locking down Active Directory, digging through a compromised box to find what an attacker left behind, and building the tools I got tired of doing by hand. I run my school’s CyberPatriot club and built <a href="emusecure.html">emusecure</a>, a PowerShell toolkit that audits and hardens Windows.</p>
-
-<h2>Featured</h2>
-<ul class="featured">
-<li><a href="emusecure.html">emusecure</a> <span>PowerShell scripts that check Windows for problems and fix them.</span></li>
-<li><a href="allsafe.html">AllSafe Windows Server</a> <span>In progress.</span></li>
-<li><a href="lockdown.html">Lockdown v20</a> <span>Our four-person team defending Active Directory against a live red team.</span></li>
-<li><a href="networking-lab.html">Networking Lab</a> <span>A Proxmox home lab with an attacker VM and two targets.</span></li>
-<li><a href="portable-lab.html">Portable Networking Lab</a> <span>A rack on wheels with Juniper gear and four VLANs. Built with my team.</span></li>
-</ul>
-
-<h2>Results</h2>
-<table class="plain"><tbody>
-<tr><th scope="row">Lockdown v20</th><td>1st place, University at Buffalo</td></tr>
-<tr><th scope="row">CyberPatriot 19</th><td>1st of 48 in North Carolina on rounds 1 and 2 combined, then 1st of 45 at State* (<a href="cyberpatriot.html">scores</a>)<br><span class="small">* The 2026–27 State round comes from the unofficial live scoreboard.</span></td></tr>
-<tr><th scope="row">CyberPatriot 18</th><td>National semifinals, Gold tier</td></tr>
-<tr><th scope="row">Certifications</th><td>CompTIA A+, IT Specialist: Python</td></tr>
-</tbody></table>
+<div class="links"><a class="btn main" href="projects.html">See my projects</a><a class="btn" href="about.html">About me</a><a class="btn" href="resume.html">Resume</a></div>
+</div>
+</div>
 </main>
-<footer><a href="https://github.com/legalemu">GitHub</a><a href="https://www.linkedin.com/in/liam-murphy-06539142b">LinkedIn</a></footer>
+<footer><div><a href="https://github.com/legalemu">GitHub</a><a href="https://www.linkedin.com/in/liam-murphy-06539142b">LinkedIn</a></div></footer>
 </body>
 </html>
