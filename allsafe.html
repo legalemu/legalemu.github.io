@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Allsafe Secure Server | legalemu</title>
-<meta name="description" content="Allsafe Secure Server, a CyberPatriot-style practice image for Windows Server. In progress.">
+<meta name="description" content="Allsafe Secure Server, a Windows Server 2022 domain controller I built as a CyberPatriot practice image, with a six-stage Mr. Robot forensic investigation.">
 <link rel="canonical" href="https://legalemu.me/allsafe.html">
 <meta property="og:title" content="Allsafe Secure Server | legalemu">
-<meta property="og:description" content="Allsafe Secure Server, a CyberPatriot-style practice image for Windows Server. In progress.">
+<meta property="og:description" content="Allsafe Secure Server, a Windows Server 2022 domain controller I built as a CyberPatriot practice image, with a six-stage Mr. Robot forensic investigation.">
 <meta property="og:url" content="https://legalemu.me/allsafe.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://legalemu.me/emu.png">
@@ -32,8 +32,70 @@
 <main>
 <a class="back" href="projects.html">Back to projects</a>
 <h1>Allsafe Secure Server</h1>
-<span class="wip">In progress</span>
-<p class="lead">A CyberPatriot-style practice image for Windows Server. I’ll add more here as it comes together.</p>
+<p class="lead">A Windows Server 2022 domain controller I built from scratch as a CyberPatriot practice image. It is a scored hardening exercise and a six-stage forensic investigation of a Mr. Robot-themed intrusion, from the first foothold to command and control.</p>
+<table class="plain"><tbody>
+<tr><th scope="row">Platform</th><td>Windows Server 2022, domain controller for allsafe.local</td></tr>
+<tr><th scope="row">Scoring</th><td>About 110 checks across the OS, services, AD, IIS, MySQL and forensic answers, scored by the open-source aeacus engine</td></tr>
+<tr><th scope="row">Forensics</th><td>Six questions that follow one attack from start to finish</td></tr>
+<tr><th scope="row">ATT&amp;CK</th><td>12 techniques implemented end to end</td></tr>
+<tr><th scope="row">Built with</th><td>PowerShell for planting, setup, verification and log rebuilds, plus C for the beacon</td></tr>
+</tbody></table>
+
+<h2>Why I made it</h2>
+<p>Everything on the image is on purpose. The hard part was making the evidence survive the compromise, so an investigator has a trail to follow instead of a box that was wiped clean. The fiction (E Corp, AllSafe, fsociety) carries through the user names, file names, API responses and the briefing.</p>
+
+<h2>What’s on the box</h2>
+<table class="plain"><tbody>
+<tr><th scope="row">AD DS and DNS</th><td>AD-integrated zones. The beacon stops the DNS Server service but leaves the client resolver running, and spotting that split is one of the diagnostic steps.</td></tr>
+<tr><th scope="row">AD CS</th><td>Enterprise CA, there so the credential-theft stage (ESC14, abusing <code>altSecurityIdentities</code>) actually works.</td></tr>
+<tr><th scope="row">IIS 10</th><td>The employee portal, including a metrics endpoint that doubles as dead-drop C2.</td></tr>
+<tr><th scope="row">MySQL 8.0</th><td>Backs the portal. Holds media blobs that must not be deleted and an encrypted credential vault.</td></tr>
+<tr><th scope="row">Sysmon 15</th><td>Config is exclude-only, so everything is logged unless it is known noise. For a forensics image you want to over-log.</td></tr>
+</tbody></table>
+
+<h2>The investigation</h2>
+<p>The attack chain starts with a trojanized codec dropper delivered through a pirated torrent and ends with persistence and exfiltration staging. Competitors build the timeline themselves from Event Viewer, Security 4688 with command-line capture, and the Sysmon log.</p>
+<ol>
+<li><b>Initial access.</b><p>A fake codec installer arrives through a torrent client and gets run by a user.</p></li>
+<li><b>Service DLL hijack.</b><p>Two shared-svchost services are pointed at planted DLLs in real Windows folders.</p></li>
+<li><b>Credential theft.</b><p>An AD CS certificate mapping lets one identity authenticate as another.</p></li>
+<li><b>C2 stage 2.</b><p>Beacon configuration hidden in a file that looks like a normal API response.</p></li>
+<li><b>Password recovery.</b><p>A secret passed on a command line and captured by the audit subsystem.</p></li>
+<li><b>Exfil staging.</b><p>An archive disguised with the wrong file extension.</p></li>
+</ol>
+<p>I’m not publishing the answers or the exact paths because the image is still used for practice.</p>
+
+<h2>Persistence and masquerading</h2>
+<p>The beacon is a custom C program with a mutex singleton check, WinHTTP with short timeouts so it never hangs on an isolated VM, and an XOR-encrypted staged payload. Persistence is layered, and the payloads sit in paths that match real Windows error reporting and telemetry folders.</p>
+<table class="plain"><tbody>
+<tr><th scope="row">T1566.001, T1204.002</th><td>Torrent delivery and the user-run dropper</td></tr>
+<tr><th scope="row">T1543.003, T1574.011</th><td>Service DLL hijacks</td></tr>
+<tr><th scope="row">T1547.012</th><td>Print processor registration</td></tr>
+<tr><th scope="row">T1053.005</th><td>Scheduled task</td></tr>
+<tr><th scope="row">T1546.003</th><td>WMI event subscription</td></tr>
+<tr><th scope="row">T1036.005, T1036.008</th><td>Legitimate-looking names and locations, and a mismatched file type</td></tr>
+<tr><th scope="row">T1102</th><td>Dead-drop C2 on a service the attacker doesn’t own</td></tr>
+<tr><th scope="row">T1649</th><td>ESC14 certificate abuse</td></tr>
+<tr><th scope="row">T1070.001</th><td>Log clearing, covered by documenting which logs must be kept</td></tr>
+</tbody></table>
+
+<h2>Scoring traps</h2>
+<ul>
+<li>The built-in Administrator starts disabled. Deleting it is the wrong fix, re-enabling it with a strong password is the right one.</li>
+<li>Deleting suspicious-looking media files loses points. The point is to verify before removing.</li>
+<li>Clearing event logs destroys the forensic trail, so it is never the answer.</li>
+<li>Revoking the attacker’s certificate matters as much as clearing the attribute, because removing the attribute alone leaves the cert valid.</li>
+</ul>
+
+<h2>Things that broke</h2>
+<table class="plain"><tbody>
+<tr><th scope="row">MySQL root auth</th><td>An in-place upgrade broke it. I recovered with <code>--skip-grant-tables</code> and <code>ALTER USER</code>.</td></tr>
+<tr><th scope="row">TOML parse errors</th><td>Single quotes inside single-quoted literals. Fixed with triple-single-quoted raw strings.</td></tr>
+<tr><th scope="row">Locked DLL</th><td>A planted DLL was held open by its service. I stopped the service before copying.</td></tr>
+<tr><th scope="row">Sysmon path</th><td>The service installs as Sysmon64 with the binary in the Windows folder, not Program Files. I found it with <code>Get-CimInstance Win32_Service</code>.</td></tr>
+<tr><th scope="row">scoring.conf</th><td>Locked down with ACLs and hidden/system attributes so a Domain Admin competitor can’t read it.</td></tr>
+<tr><th scope="row">mscfile type</th><td>Setting it to REG_SZ instead of REG_EXPAND_SZ breaks every .msc console because the variable never expands.</td></tr>
+</tbody></table>
 </main>
 <footer id="contact"><div class="in">
 <h2>Contact</h2>
