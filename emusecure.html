@@ -33,7 +33,8 @@
 <p class="lead">A PowerShell toolkit I wrote that finds security problems on Windows and fixes the ones that are safe to fix. My CyberPatriot team and I use it in competition.</p>
 <table class="plain"><tbody>
 <tr><th scope="row">Runs on</th><td>Windows desktops, member servers and domain controllers. It detects which one it’s on.</td></tr>
-<tr><th scope="row">Checks</th><td>700+, based on CIS Benchmarks, DISA STIGs and Microsoft Security Baselines. PingCastle is built in for Active Directory.</td></tr>
+<tr><th scope="row">Checks</th><td>700+, based on CIS Benchmarks, DISA STIGs and Microsoft Security Baselines.</td></tr>
+<tr><th scope="row">Built in</th><td>PingCastle, PersistenceSniper, and GPO baselines for domain controllers and Active Directory, plus normal Group Policy</td></tr>
 <tr><th scope="row">Size</th><td>About 20,000 lines, version 6.00</td></tr>
 <tr><th scope="row">Time</th><td>3 to 5 minutes to audit, about 30 seconds to harden</td></tr>
 </tbody></table>
@@ -72,8 +73,8 @@ User files | Password database: old.kdbx | C:\Users\dana\Documents\old.kdbx</pre
 <p>The scripts worked on clean machines and broke on practice images, where settings are broken on purpose. On one, the firewall’s registry key was set to deny everyone and its service was disabled. My script couldn’t turn the firewall back on, so it errored out and the rest of the run was useless.</p>
 <p>I fixed it with error handling. Now a broken check gets logged and skipped, and the script moves on to the next one.</p>
 
-<h2>What’s next</h2>
-<p>I don’t want to keep writing my own version of everything. PingCastle is already in there, and I want to add PersistenceSniper next.</p>
+<h2>Using tools that already exist</h2>
+<p>I didn’t want to write my own version of everything, so I built in tools that are already well tested. PingCastle checks Active Directory, and PersistenceSniper looks for things set to start on their own.</p>
 
 <h2>More detail</h2>
 <details>
