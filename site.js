@@ -6,15 +6,6 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const coin = document.querySelector('.coin');
 if (coin) coin.addEventListener('click', () => coin.classList.toggle('on'));
 
-/* light that follows the mouse on project cards */
-for (const card of document.querySelectorAll('.card')) {
-  card.addEventListener('pointermove', e => {
-    const r = card.getBoundingClientRect();
-    card.style.setProperty('--x', e.clientX - r.left + 'px');
-    card.style.setProperty('--y', e.clientY - r.top + 'px');
-  });
-}
-
 /* network background on the home page */
 const canvas = document.getElementById('net');
 if (canvas) {

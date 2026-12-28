@@ -15,9 +15,7 @@
 <meta name="theme-color" content="#0f1626">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="emu.png">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=JetBrains+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="style.css?v=26">
+<link rel="stylesheet" href="style.css?v=27">
 </head>
 <body>
 <header><div class="in">
@@ -32,64 +30,25 @@
 <main>
 <a class="back" href="projects.html">Back to projects</a>
 <h1>emusecure</h1>
-<p class="lead">A PowerShell toolkit I designed and maintain that finds security problems on Windows and fixes the ones that are safe to fix. My CyberPatriot team and I use it in competition.</p>
+<p class="lead">A PowerShell toolkit I wrote that finds security problems on Windows and fixes the ones that are safe to fix. My CyberPatriot team and I use it in competition.</p>
 <table class="plain"><tbody>
 <tr><th scope="row">Runs on</th><td>Windows desktops, member servers and domain controllers. It detects which one it’s on.</td></tr>
-<tr><th scope="row">Checks</th><td>700+, based on CIS Benchmarks, DISA STIGs and Microsoft Security Baselines</td></tr>
-<tr><th scope="row">Size</th><td>About 20,000 lines of PowerShell</td></tr>
-<tr><th scope="row">Version</th><td>6.00</td></tr>
+<tr><th scope="row">Checks</th><td>700+, based on CIS Benchmarks, DISA STIGs and Microsoft Security Baselines. PingCastle is built in for Active Directory.</td></tr>
+<tr><th scope="row">Size</th><td>About 20,000 lines, version 6.00</td></tr>
+<tr><th scope="row">Time</th><td>3 to 5 minutes to audit, about 30 seconds to harden</td></tr>
 </tbody></table>
-
 <p>CyberPatriot rules mean the code has to stay private, but I can show a demo of it running.</p>
 
 <h2>Why I made it</h2>
-<p>Scripting has become a must in CyberPatriot, and I wanted to learn PowerShell, Active Directory and Windows Server. On practice images I noticed most of my time went to the same mundane tasks:</p>
-<ul>
-<li>Setting local policies one at a time</li>
-<li>Auditing users: resetting passwords, turning off “password never expires” and turning Kerberos pre-authentication back on</li>
-<li>Fixing group permissions, AdminSDHolder and extra delegation, so accounts only have the access they need</li>
-</ul>
-<p>So I started scripting them.</p>
+<p>On practice images, most of my time went to the same boring tasks: setting local policies one at a time, auditing users, and fixing group permissions. I also wanted to learn PowerShell and Active Directory, so I started scripting them.</p>
 
-<section id="run">
 <h2>How it works</h2>
 <ol>
-<li><b>Audit.</b> <code>audit.ps1</code> takes a baseline and lists every finding.</li>
-<li><b>Harden.</b> <code>harden.ps1</code> fixes things, either all at once or one prompt at a time.</li>
-<li><b>Audit again.</b> The second run compares against the baseline and marks what’s <code>[fixed]</code> or <code>[new]</code>. Some settings only apply after a reboot.</li>
+<li><code>audit.ps1</code> lists everything it finds.</li>
+<li><code>harden.ps1</code> fixes things, either all at once or one prompt at a time. It asks which services are critical first and leaves those running.</li>
+<li>Run the audit again and it marks what’s <code>[fixed]</code> or <code>[new]</code>.</li>
 </ol>
-<h3>How long it takes</h3>
-<table class="plain"><tbody>
-<tr><th scope="row">Audit</th><td>Usually 3 to 5 minutes, depending on how many files there are</td></tr>
-<tr><th scope="row">Audit, deep file scan</th><td>Around 15 minutes. It stops itself at a time limit and moves on.</td></tr>
-<tr><th scope="row">Harden</th><td>About 30 seconds</td></tr>
-<tr><th scope="row">Guided harden</th><td>Usually about 2 minutes, or as long as you need</td></tr>
-</tbody></table>
-</section>
-
-<section id="results">
-<h2>In competition</h2>
-<p>Roughly what the scripts score on their own in CyberPatriot, before any manual work:</p>
-<table class="plain"><tbody>
-<tr><th scope="row">Round 1</th><td>About 80 points</td></tr>
-<tr><th scope="row">Round 2</th><td>About 70 points</td></tr>
-<tr><th scope="row">State</th><td>50 to 60 points</td></tr>
-</tbody></table>
-</section>
-
-<section id="report">
-<h2>Example</h2>
-<p>A shortened example from a made-up computer. Here’s the first audit:</p>
-<pre>LAB-PC - 8 findings
-Accounts | Administrators members | Administrator, dana, temp1
-Accounts | Built-in Guest | Enabled
-Defender | Real-time protection off
-Password policy | Minimum length | 0
-Scheduled tasks | \Updater | C:\Users\Public\upd.exe
-Services | RemoteRegistry (Remote Registry) | StartMode=Auto State=Running
-SMB | SMBv1 protocol | EnableSMB1Protocol=True
-User files | Password database: old.kdbx | C:\Users\dana\Documents\old.kdbx</pre>
-<p>And after hardening:</p>
+<p>Here’s a second audit from a made-up computer that started with 8 findings:</p>
 <pre>LAB-PC - 3 findings
 [fixed] Accounts | Built-in Guest
 [fixed] Defender | Real-time protection off
@@ -99,11 +58,27 @@ User files | Password database: old.kdbx | C:\Users\dana\Documents\old.kdbx</pre
 Accounts | Administrators members | Administrator, dana, temp1
 Scheduled tasks | \Updater | C:\Users\Public\upd.exe
 User files | Password database: old.kdbx | C:\Users\dana\Documents\old.kdbx</pre>
-<p>What’s left is stuff a person has to decide: whether <code>temp1</code> should be an admin, why a task runs a file out of <code>C:\Users\Public</code>, and whose passwords are in <code>old.kdbx</code>.</p>
-</section>
+<p>A person has to decide the last three, like whether <code>temp1</code> should be an admin and why a task runs a file out of <code>C:\Users\Public</code>.</p>
 
-<section id="audit">
-<h2>What the audit checks</h2>
+<h2>In competition</h2>
+<p>This is roughly what the scripts score by themselves in CyberPatriot, before any manual work:</p>
+<table class="plain"><tbody>
+<tr><th scope="row">Round 1</th><td>About 80 points</td></tr>
+<tr><th scope="row">Round 2</th><td>About 70 points</td></tr>
+<tr><th scope="row">State</th><td>50 to 60 points</td></tr>
+</tbody></table>
+
+<h2>The hardest bug</h2>
+<p>The scripts worked on clean machines and broke on practice images, where settings are broken on purpose. On one, the firewall’s registry key was set to deny everyone and its service was disabled. My script couldn’t turn the firewall back on, so it errored out and the rest of the run was useless.</p>
+<p>I fixed it with error handling. Now a broken check gets logged and skipped, and the script moves on to the next one.</p>
+
+<h2>What’s next</h2>
+<p>I don’t want to keep writing my own version of everything. PingCastle is already in there, and I want to add PersistenceSniper next.</p>
+
+<h2>More detail</h2>
+<details>
+<summary>Everything the audit checks</summary>
+<div>
 <table class="plain"><tbody>
 <tr><th scope="row">Identity and access</th><td>Local and domain accounts, privileged groups, password, lockout and Kerberos policy, user rights assignment, autologon</td></tr>
 <tr><th scope="row">Persistence</th><td>Run keys, scheduled tasks, services, WMI, Winlogon, IFEO, LSA packages, BITS jobs, port proxies</td></tr>
@@ -114,34 +89,47 @@ User files | Password database: old.kdbx | C:\Users\dana\Documents\old.kdbx</pre
 <tr><th scope="row">Server roles and apps</th><td>IIS, DNS, DHCP, Apache, nginx, PHP, MySQL, MSSQL, Tomcat, FileZilla, OpenSSH, VNC, MailEnable, hMailServer, Redis</td></tr>
 <tr><th scope="row">Kernel and artifacts</th><td>Drivers and minifilters, test-signing and kernel debug flags, alternate data streams, attack tooling, unsigned binaries</td></tr>
 </tbody></table>
-<h3>Where attackers hide, and how the audit still finds them</h3>
-<p>Good persistence never shows up in Task Manager or the Services list. Each one is a spot attackers use because the normal tools look right past it, so the audit checks where the data actually lives, not the view an attacker can change.</p>
+</div>
+</details>
+<details>
+<summary>Persistence it looks for that Task Manager won’t show</summary>
+<div>
 <table class="plain"><tbody>
-<tr><th scope="row">Scheduled task tampering</th><td>Tools like <b>GhostTask</b> build a scheduled task straight in the registry, so it never fires the task-created events (4698 and 106), and with the security descriptor stripped it never shows in Task Scheduler or <code>schtasks</code>. The audit reads the <code>TaskCache</code> keys in the registry, so a task hidden from the normal view still gets flagged.</td></tr>
+<tr><th scope="row">Scheduled task tampering</th><td>Tools like <b>GhostTask</b> build a scheduled task straight in the registry, so it never fires the task-created events (4698 and 106), and with the security descriptor stripped it never shows in Task Scheduler or <code>schtasks</code>. The audit reads the <code>TaskCache</code> keys in the registry, which is how it catches tasks that Task Scheduler doesn’t show.</td></tr>
 <tr><th scope="row">Malicious WMI event subscription</th><td>A filter, consumer and binding in <code>root\subscription</code> can run code on a trigger, with no scheduled task, service or Run key pointing back to it. The audit walks the subscription namespace and flags anything that isn’t a normal default.</td></tr>
 <tr><th scope="row">Service binary and DLL hijacking</th><td>A core service with a swapped <code>ImagePath</code> or <code>ServiceDll</code>, or one logging on as the wrong account, looks fine in the Services list. The audit reads each service’s real binary, DLL and logon account.</td></tr>
 <tr><th scope="row">IFEO and accessibility hijacks</th><td>An Image File Execution Options <code>Debugger</code> value, a SilentProcessExit monitor, or a swapped accessibility binary like <code>sethc.exe</code> each run an attacker’s program under cover of a trusted one. Some fire from the lock screen, before anyone even signs in.</td></tr>
-<tr><th scope="row">COM and provider hijacking</th><td>COM hijacks, AMSI and SIP provider swaps, KnownDLLs changes, netsh helper DLLs and r77 rootkit keys. Each one loads attacker code inside a process Windows already trusts, so nothing obviously bad is running on its own.</td></tr>
-<tr><th scope="row">Plaintext credentials</th><td>Logins, SSNs and card numbers sitting in files in the clear. Card numbers run through the Luhn check, so it flags real ones instead of any 16-digit string.</td></tr>
+<tr><th scope="row">COM and provider hijacking</th><td>COM hijacks, AMSI and SIP provider swaps, KnownDLLs changes, netsh helper DLLs and r77 rootkit keys. Each one loads attacker code inside a process Windows already trusts.</td></tr>
+<tr><th scope="row">Plaintext credentials</th><td>Logins, SSNs and card numbers sitting in files in the clear. Card numbers go through the Luhn check, which weeds out most random 16-digit numbers.</td></tr>
 </tbody></table>
-<p>Results go to the clipboard and a text file. Fast mode skips the deep AppData and event log scan. If a check errors, it gets logged and skipped so the run keeps going.</p>
-</section>
-
-<section id="harden">
-<h2>What hardening does</h2>
-<p><code>harden.ps1</code> needs admin and has two modes:</p>
-<table class="plain"><tbody>
-<tr><th scope="row">Hardening</th><td>Applies a baseline to services, the firewall, Defender, account policy and Local Group Policy. It asks for your account and your critical services first, and on a domain controller it asks before making domain-wide changes.</td></tr>
-<tr><th scope="row">Guided</th><td>Walks through accounts, programs, shares, tasks and server apps. You paste in a CyberPatriot README or type the authorized users, and it asks about anything that doesn’t match.</td></tr>
-</tbody></table>
-<h3>What the baseline blocks</h3>
+</div>
+</details>
+<details>
+<summary>What the hardening baseline blocks, and why</summary>
+<div>
 <table class="plain"><tbody>
 <tr><th scope="row">SMBv1 off, signing required</th><td>SMBv1 is how EternalBlue (MS17-010) and WannaCry spread between machines with no one clicking anything. Signing stops someone on the network from tampering with SMB traffic in transit.</td></tr>
 <tr><th scope="row">LSASS protected, WDigest off, NTLMv2 only</th><td>LSASS holds credentials in memory, so making it a protected process (<code>RunAsPPL</code>) stops tools like Mimikatz from just reading them out. WDigest used to cache plaintext passwords there for no reason, and NTLMv2-only shuts off downgrade attacks to older, crackable NTLM.</td></tr>
 <tr><th scope="row">Defender ASR rules, a user rights baseline</th><td>Attack Surface Reduction rules block specific tricks, like Office spawning a child process or credential theft from LSASS, that plain antivirus signatures miss. The user rights baseline catches rights like “log on as a service” handed out way wider than they should be.</td></tr>
 <tr><th scope="row">14-character passwords, lockout after 10 failures</th><td>Long enough that cracking a stolen hash takes real time, and a high enough lockout threshold that a password spray gets slowed down without locking out someone who just mistyped.</td></tr>
 </tbody></table>
-<h3>Lines from a real run</h3>
+</div>
+</details>
+<details>
+<summary>How it avoids breaking things</summary>
+<div>
+<ul>
+<li>If you type <code>RDP, SMB, IIS</code>, it finds the service names and dependencies for each and leaves them running. RDP gets disabled if you leave it off the list, unless you’re connected through it.</li>
+<li>Guided mode asks before anything destructive.</li>
+<li>Desktops get a restore point. PHP, MySQL, OpenSSH and nginx configs are copied first and restored if the service won’t start or nginx rejects the file.</li>
+<li>Bulk password resets skip your own account and anything a service logs on as.</li>
+<li>Both modes save a text file of changes, failures and notes.</li>
+</ul>
+</div>
+</details>
+<details>
+<summary>Lines from a real run</summary>
+<div>
 <p>From a Server 2019 practice domain controller, cut down to the generic ones.</p>
 <pre class="wrap">harden
 Lsa\LmCompatibilityLevel = 5 (NTLMv2 only)
@@ -159,37 +147,16 @@ ASR rule missing: LSASS credential theft
 NTLM inbound auditing off on DC
 Firewall: dropped packets not logged
 No outbound blocks for LOLBins (certutil, mshta, rundll32)</pre>
-</section>
-
-<section id="safety">
-<h2>Not breaking things</h2>
-<ul>
-<li><b>Critical services stay up.</b> Type <code>RDP, SMB, IIS</code> and it finds the service names and dependencies for each and leaves them running. RDP gets disabled if you leave it off the list, unless you’re connected through it.</li>
-<li><b>It asks first.</b> Guided mode asks before destructive changes.</li>
-<li><b>It backs up.</b> Desktops get a restore point. PHP, MySQL, OpenSSH and nginx configs are copied first and restored if the service won’t start or nginx rejects the file.</li>
-<li><b>It won’t lock you out.</b> Bulk password resets skip your own account and anything a service logs on as.</li>
-<li><b>It keeps a record.</b> Both modes end with a text file of changes, failures and notes.</li>
-</ul>
-<p>Guided mode looks like this:</p>
-<pre class="wrap">Remove temp1 from Administrators? (y/n) y
-Disable task \Updater (C:\Users\Public\upd.exe, runs as SYSTEM)? (y/n) y</pre>
-</section>
-
-<section id="bug">
-<h2>The hardest bug</h2>
-<p>The scripts worked on clean machines and broke on practice images, where settings are broken on purpose. On one, the firewall’s registry key was set to deny everyone and its service was stopped and disabled. My script couldn’t turn the firewall back on or change any of its settings, so it errored out and the rest of the run was useless. The audit hit it first, and harden had the same problem when it got to the firewall.</p>
-<p>The fix was error handling, so one failure can’t take down the whole run. Now a broken check gets logged and skipped, and the script moves on to the next one.</p>
-</section>
-
-<section id="next">
-<h2>What’s next</h2>
-<p>I don’t want to keep building every feature myself. The better option is to build in tools that already exist and are well tested, like PingCastle and PersistenceSniper, instead of writing my own versions.</p>
-</section>
+</div>
+</details>
 </main>
 <footer id="contact"><div class="in">
+<div>
 <h2>Contact</h2>
+<p><a href="mailto:liammmurphy0@gmail.com">liammmurphy0@gmail.com</a></p>
+</div>
 <div class="icons">
-<a href="mailto:liammmurphy0@gmail.com" target="_blank" rel="noopener" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" d="M4.500 5h15A1.500 1.500 0 0 1 21 6.500v11a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 17.500v-11A1.500 1.500 0 0 1 4.500 5zM3.500 6.500l8.500 6.500 8.500-6.500"/></svg></a>
+<a href="mailto:liammmurphy0@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" d="M4.500 5h15A1.500 1.500 0 0 1 21 6.500v11a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 17.500v-11A1.500 1.500 0 0 1 4.500 5zM3.500 6.500l8.500 6.500 8.500-6.500"/></svg></a>
 <a href="https://www.linkedin.com/in/liam-murphy-06539142b" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 9h3.700v11.500H3.500zM5.350 3.400a2.150 2.150 0 1 1 0 4.300 2.150 2.150 0 0 1 0-4.300zM9.500 9h3.550v1.600c.6-1 1.900-1.900 3.700-1.900 3.500 0 4.250 2.200 4.250 5.200v6.600h-3.700v-5.900c0-1.500-.1-3-1.950-3s-2.150 1.400-2.150 2.900v6H9.500z"/></svg></a>
 <a href="https://github.com/legalemu" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
 </div>
