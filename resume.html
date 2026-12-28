@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#0f1626">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="emu.png">
-<link rel="stylesheet" href="style.css?v=27">
+<link rel="stylesheet" href="style.css?v=28">
 </head>
 <body>
 <header><div class="in">
@@ -29,58 +29,67 @@
 </div></header>
 <main>
 <h1>Resume</h1>
-<div class="links"><a class="btn main" href="resume.pdf" download>Download PDF</a></div>
+<div class="links"><a class="btn main" href="resume.pdf" download="Liam Murphy Resume.pdf">Download PDF</a></div>
+<a class="sheet" href="resume.pdf"><img src="resume.png?v=28" alt="Liam Murphy’s resume, one page. The same text is in the text version below." width="1615" height="2090"></a>
+<details>
+<summary>Text version, easier to read on a phone</summary>
 <div class="cv">
 <h2>Education</h2>
 <h3>Chapel Hill High School</h3>
-<p class="small">GPA: 3.889 unweighted / 4.417 weighted, Class of 2028, Chapel Hill, NC</p>
+<p class="small">GPA: 3.889 unweighted / 4.417 weighted, Chapel Hill, NC, Class of 2028</p>
 <ul><li><b>Relevant coursework:</b> Computer Engineering Technology I (2025); two Cisco Networking courses in progress</li></ul>
 <h2>Certifications</h2>
 <ul><li><b>CompTIA A+</b> (Sept 2025)</li>
 <li><b>IT Specialist: Python</b> (May 2026)</li>
-<li><b>CompTIA Security+</b> and <b>Network+</b> (in progress)</li></ul>
+<li><b>Security+</b> &amp; <b>Network+</b> (in progress)</li></ul>
 <h2>Experience</h2>
 <h3>Information Technology Intern</h3>
-<p class="small">Chapel Hill–Carrboro City Schools, Jun – Aug 2026, Chapel Hill, NC</p>
-<ul><li>Worked <b>120 hours</b> on site across all <b>19 district schools</b> in 14 field days, preparing devices for the new school year</li>
+<p class="small">Chapel Hill-Carrboro City Schools, Jun – Aug 2026, Chapel Hill, NC</p>
+<ul><li>Delivered <b>120 hours</b> of on-site IT support across all <b>19 district schools</b> in 14 field days</li>
 <li>Inventoried about <b>550 Chromebooks and 700 iPads</b> daily and documented them in shared asset-tracking sheets</li>
-<li>Cleaned, set up and refurbished computers, iPads and Chromebooks, and flagged failed hardware for district repair</li></ul>
+<li>Cleaned, set up and refurbished devices for the new school year, and flagged failed hardware for repair</li></ul>
 <h2>Technical Projects</h2>
 <h3>emusecure</h3>
-<p class="small">PowerShell, about 20,000 lines, Sept 2026 – Present</p>
-<ul><li>Wrote a toolkit that detects whether it is on a Windows desktop, member server or domain controller, then runs <b>700+ audit checks</b> based on <b>CIS Benchmarks, DISA STIGs and Microsoft Security Baselines</b>. PingCastle and PersistenceSniper are built in</li>
-<li>Hardens in an <b>auto mode</b> that applies safe baseline fixes, or a <b>guided mode</b> of about 40 steps that takes authorized admins, RDP users and critical services as input</li>
-<li>Applies GPO baselines for domain controllers and Active Directory, plus normal Group Policy</li></ul>
+<p class="small">PowerShell, Sept 2026 – Present</p>
+<ul><li>Wrote a <b>20,000-line PowerShell toolkit</b> that hardens Windows desktops, servers and domain controllers</li>
+<li>Audit runs <b>700+ checks</b> based on CIS Benchmarks, DISA STIGs and Microsoft Security Baselines</li>
+<li>Built in <b>PingCastle</b>, <b>PersistenceSniper</b> and GPO baselines for domain controllers and Active Directory</li>
+<li>Applies safe fixes automatically or walks through about <b>40 guided steps</b></li>
+<li>Iterated through <b>40+ versions</b>; my CyberPatriot team and I use it in competition</li></ul>
 <h3>Home Lab</h3>
-<p class="small">Proxmox VE, Sept 2026 – Present</p>
-<ul><li>Built a lab with Kali, Ubuntu and Metasploitable 2 on an isolated bridge to practice Nmap scanning and Metasploit</li></ul>
+<p class="small">Virtualized Network Security Environment, Sept 2026 – Present</p>
+<ul><li>Built a Proxmox VE lab (Kali, Ubuntu, Metasploitable 2) on an isolated bridge for Nmap and Metasploit practice</li></ul>
 <h2>Activities</h2>
 <h3>CyberPatriot</h3>
 <p class="small">Team Lead, CHHS Cybertigers Club, Sept 2025 – Present</p>
-<ul><li>2026–27: <b>1st of 45 in North Carolina</b> at State, <b>40th of 2,369</b> U.S. high school teams, and <b>37th of 547</b> in Open Platinum</li>
-<li>2025–26, first season: reached the <b>national semifinals</b>, Gold tier; 2nd of 16 North Carolina Open Gold teams at State</li>
-<li>Lead a <b>20+ member club</b> with 4 teams: recruit members, run biweekly practices, and write hardening checklists for every team</li></ul>
+<ul><li>2026–27: <b>1st of 45 in North Carolina</b> at State, <b>40th of 2,369</b> U.S. teams, <b>37th of 547</b> in Open Platinum</li>
+<li>2025–26: national semifinals, Gold tier; 2nd of 16 North Carolina Open Gold teams at State</li>
+<li>Lead a <b>20+ member club</b> across 4 competition teams, recruiting members and running biweekly practices</li>
+<li>Write hardening checklists for every team and find non-competition practice images for training</li></ul>
 <h3>Lockdown v20</h3>
-<p class="small">CCDC-style cyber defense competition, University at Buffalo, 1st Place, Nov 2026</p>
-<ul><li>Managed the Windows side for a 4-person blue team during live red team attacks: <b>Active Directory, DNS and LDAP</b> on a Server 2022 domain controller, and <b>WinRM</b> on 2 Windows 10 endpoints</li>
-<li>Removed red team persistence (MeshCentral agents, fake Spotlight scheduled tasks, outbound C2) and hardened AD with lockout policies, GPOs, SMBv1 removal, and DCSync and Kerberoasting mitigations</li></ul>
+<p class="small">CCDC-style Cyber Defense Competition, University at Buffalo, 1st Place</p>
+<ul><li>Managed <b>Active Directory, DNS, LDAP and WinRM</b> for a 4-person blue team under live red team attacks</li>
+<li>Defended a Server 2022 domain controller and 2 Windows 10 endpoints while completing business injects</li>
+<li>Removed red team persistence (MeshCentral agents, fake Spotlight scheduled tasks, C2 connections)</li>
+<li>Hardened AD: lockout policy, GPOs, SMBv1 removal, EternalBlue/DCSync/Kerberoasting mitigations</li></ul>
 <h3>SkillsUSA Cyber Security</h3>
-<p class="small">2026–27 season</p>
+<p class="small">Competitor, 2026–27 season</p>
 <ul><li>Competing in the team-of-2 Cyber Security contest at NC regionals, with state as the goal</li></ul>
-<h3>Varsity Lacrosse, Chapel Hill High School</h3>
-<p class="small">Sept 2024 – Present</p>
+<h3>Mandarin Chinese Study</h3>
+<p class="small">NC Virtual Public School (NCVPS), Ongoing</p>
+<ul><li>Completed two NCVPS Mandarin courses, enrolled in a third; traveled to China (approx. HSK 2–3)</li></ul>
+<h3>Varsity Lacrosse</h3>
+<p class="small">Chapel Hill High School, Sept 2024 – Present</p>
 <ul><li>Varsity starter; <b>2nd Team All-Conference</b>, NCHSAA Tobacco Road 7A (2026)</li></ul>
-<h3>Other</h3>
-<p class="small">Ongoing</p>
-<ul><li><b>Mandarin Chinese</b> (NC Virtual Public School): two courses completed, enrolled in a third; traveled to China (approx. HSK 2–3). <b>Piano:</b> Chapel Hill School of Musical Arts</li></ul>
 <h2>Skills</h2>
 <ul><li><b>Systems:</b> Windows desktop and Server, Active Directory, Group Policy, Linux (Kali, Ubuntu), Proxmox VE</li>
-<li><b>Security:</b> CIS / STIG hardening, Local Security Policy, Microsoft Defender, Sysinternals, PingCastle, Event Viewer, Nmap</li>
+<li><b>Security:</b> CIS/STIG hardening, Local Security Policy, Microsoft Defender, Sysinternals, PingCastle, Nmap</li>
 <li><b>IT support:</b> asset management, inventory tracking, documentation, device setup and refurbishing</li>
 <li><b>Networking:</b> TCP/IP, DNS, DHCP, network segmentation, pfSense</li>
 <li><b>Scripting:</b> PowerShell, Python</li>
 <li><b>Languages:</b> English (native), Mandarin (conversational)</li></ul>
 </div>
+</details>
 </main>
 <footer id="contact"><div class="in">
 <div>
