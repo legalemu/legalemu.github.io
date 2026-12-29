@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lockdown v20 writeup | legalemu</title>
-<meta name="description" content="Blue team notes from the University at Buffalo Lockdown v20 competition.">
+<meta name="description" content="How four of us won Lockdown v20 at the University at Buffalo, and what went wrong along the way.">
 <link rel="canonical" href="https://legalemu.me/lockdown.html">
 <meta property="og:title" content="Lockdown v20 writeup | legalemu">
-<meta property="og:description" content="Blue team notes from the University at Buffalo Lockdown v20 competition.">
+<meta property="og:description" content="How four of us won Lockdown v20 at the University at Buffalo, and what went wrong along the way.">
 <meta property="og:url" content="https://legalemu.me/lockdown.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://legalemu.me/emu.png">
@@ -16,7 +16,7 @@
 <meta name="theme-color" content="#141515" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="emu.png">
-<link rel="stylesheet" href="style.css?v=31">
+<link rel="stylesheet" href="style.css?v=32">
 </head>
 <body>
 <header class="w">
@@ -27,128 +27,103 @@
 <a class="back" href="index.html#projects">All projects</a>
 <div class="head">
 <h1>Lockdown v20</h1>
-<p>Four of us defended a company network against a live red team at the University at Buffalo’s Lockdown v20. We took 1st place. I ran the Windows side: the Active Directory server and two Windows hosts.</p>
+<p>Lockdown is a cyber defense competition at the University at Buffalo. You get a company network, a live red team attacks it, and you try to keep everything running.</p>
+<p>Four of us took 1st place. I ran the Windows side.</p>
 </div>
 <dl class="facts">
 <div><dt>Date</dt><dd>November 14, 2026</dd></div>
-<div><dt>Format</dt><dd>CCDC-style blue team, four people</dd></div>
+<div><dt>Format</dt><dd>CCDC-style, four-person blue team</dd></div>
 <div><dt>What I managed</dt><dd>Active Directory, DNS and LDAP on the domain controller, and WinRM on two Windows 10 machines</dd></div>
-<div><dt>Result</dt><dd>1st place</dd></div>
 </dl>
-<section class="sec" id="the-scenario">
-<h2>The scenario</h2>
+<section class="sec" id="how-it-worked">
+<h2>How it worked</h2>
 <div>
-<p>LockStar Games is about to launch Grand Tech Auto, and a hacking group called Five-Star Threat wants the launch to fail. We had to keep the company’s services running, get the attackers out, and finish business tasks at the same time.</p>
-<p>Tools had to be free, open source and public for at least three months. We couldn’t bring our own scripts ready to go or roll back to a snapshot, so whatever broke, we had to fix.</p>
+<p>We were defending LockStar Games, a made-up company about to launch Grand Tech Auto. A hacking group called Five-Star Threat wanted the launch to fail.</p>
+<p>Keeping services up was 45% of the score, and they were checked every 20 seconds. Another 45% was injects, which are business tasks you write up like a report for your boss. The last 10% was a CTF.</p>
+<p>We couldn’t bring our own scripts or roll back to a snapshot, so if something broke, we had to fix it. Any tool we used had to be free, open source and public for at least three months.</p>
+</div>
+</section>
+<section class="sec" id="i-broke-ldap-first">
+<h2>I broke LDAP first</h2>
+<div>
+<p>I started by removing user accounts to cut down the attack surface. There was no user list or README, and some of the ones I deleted were required. LDAP went down.</p>
+<p>LDAP was worth more per check than anything else, so that cost us a lot of points early. I got it back and kept it up after that.</p>
+</div>
+</section>
+<section class="sec" id="what-we-locked-down">
+<h2>What we locked down</h2>
+<div>
+<p>We set an account lockout policy and Group Policy across the domain, and removed SMBv1 because of EternalBlue (MS17-010).</p>
+<p>We also put in mitigations for two Active Directory attacks. DCSync lets an account with replication rights pull password hashes from the domain controller. Kerberoasting takes service tickets and cracks them offline.</p>
+</div>
+</section>
+<section class="sec" id="what-the-red-team-planted">
+<h2>What the red team planted</h2>
+<div>
+<p>Deleting something once didn’t do much, because it all came back with every inject. Some of what we found:</p>
+<table class="plain"><tbody>
+<tr><th scope="row">MeshCentral</th><td>A real remote management tool, installed as a Windows service. It looked legit, so nobody flagged it at first.</td></tr>
+<tr><th scope="row">BalloonAgent</th><td>A service that repaired itself. It came back even after we deleted its files and folders.</td></tr>
+<tr><th scope="row">Fake Spotlight tasks</th><td>Scheduled tasks named after the real Windows Spotlight feature.</td></tr>
+<tr><th scope="row">A hidden script</th><td>It ran out of <code>C:\Windows</code> through <code>wscript.exe</code>, a real Microsoft program, and displayed “i bet you can’t find me”. I deleted it several times.</td></tr>
+<tr><th scope="row">C2 traffic</th><td>Connections going out to a command-and-control server.</td></tr>
+</tbody></table>
+<p>Then there were the ones that took over the screen. <code>tesla.exe</code> drove a Tesla Roadster across it doing flips, with engine sounds. <code>pumpkin.exe</code> put up a Minecraft-style pumpkin, and <code>dragon.exe</code> floated a dragon around. <code>octopus.exe</code> covered everything in ink and forced a restart. <code>kaleidoscope.exe</code> kept zooming in, so it was almost impossible to kill.</p>
+</div>
+</section>
+<section class="sec" id="the-fake-nvidia-updater">
+<h2>The fake NVIDIA updater</h2>
+<div>
+<p><code>nvxgstd.exe</code> was the hardest one. Autoruns listed it as “NVIDIA Graphics updater”, and we could see it running in Process Explorer, but we couldn’t find the file. It only showed up once we unticked “Hide protected operating system files” in Explorer.</p>
+<p>We deleted the file and its Autoruns entry. The red team kept putting it back, sometimes as two processes at once. We never got it off for good, but by the end we knew how it persisted and where its file and registry entries were.</p>
+</div>
+</section>
+<section class="sec" id="winrm-never-stayed-up">
+<h2>WinRM never stayed up</h2>
+<div>
+<p>The red team mostly went after WinRM on the second Windows 10 machine. We tried:</p>
+<ul>
+<li>Changing its startup type from Automatic (Delayed) to Automatic and restarting it</li>
+<li>Switching its logon account from Network Service to Local System</li>
+<li>Opening ports 5985 and 5986 and loosening its firewall rule</li>
+<li>Spending some of our round funds on a security professional</li>
+</ul>
+<p>None of it held. We finished with the lowest WinRM uptime and still won.</p>
+</div>
+</section>
+<section class="sec" id="why-we-won">
+<h2>Why we won</h2>
+<div>
+<p>Teamwork and injects. Injects were worth as much as uptime, and we kept turning them in while WinRM was down.</p>
+</div>
+</section>
+<section class="sec" id="next-time">
+<h2>Next time</h2>
+<div>
+<p>I’d find out which accounts are required before I remove any. I’d also set up a real EDR tool, because we did so much of the hunting by hand, and get more out of the tools we’re allowed to use.</p>
 </div>
 </section>
 <section class="sec" id="the-network">
 <h2>The network</h2>
 <div>
 <table class="plain"><tbody>
-<tr><th scope="row">Windows AD</th><td>Server 2022 domain controller, scored on DNS and LDAP</td></tr>
-<tr><th scope="row">Windows 1 and 2</th><td>Windows 10 endpoints, scored on WinRM and ICMP</td></tr>
-<tr><th scope="row">Ubuntu 1 and 2</th><td>Linux clients, scored on SSH and ICMP</td></tr>
-<tr><th scope="row">Ubuntu Server</th><td>HTTP, FTP and MySQL, plus ICMP</td></tr>
-<tr><th scope="row">pfSense</th><td>Router and firewall between the lab and the scoring engine</td></tr>
+<tr><th scope="row">Domain controller</th><td>Windows Server 2022, scored on LDAP (4 points a check) and DNS (3)</td></tr>
+<tr><th scope="row">Two Windows 10 machines</th><td>WinRM (2) and ICMP (1)</td></tr>
+<tr><th scope="row">Two Ubuntu clients</th><td>SSH (2) and ICMP (1)</td></tr>
+<tr><th scope="row">Ubuntu Server</th><td>HTTP, FTP, MySQL and ICMP (1 each)</td></tr>
+<tr><th scope="row">pfSense</th><td>Router and firewall between us and the scoring engine</td></tr>
 </tbody></table>
 </div>
 </section>
-<section class="sec" id="how-it-was-scored">
-<h2>How it was scored</h2>
+<section class="sec" id="tools">
+<h2>Tools</h2>
 <div>
 <table class="plain"><tbody>
-<tr><th scope="row">Service uptime, 45%</th><td>Checked every 20 seconds. LDAP was worth the most per check (4), then DNS (3), then SSH and WinRM (2). Everything else was 1.</td></tr>
-<tr><th scope="row">Injects, 45%</th><td>Business tasks, written up like reports for a boss. The first was listing the OS version of every machine. The last was a final writeup.</td></tr>
-<tr><th scope="row">CTF, 10%</th><td>Capture-the-flag challenges.</td></tr>
-</tbody></table>
-</div>
-</section>
-<section class="sec" id="what-we-hardened">
-<h2>What we hardened</h2>
-<div>
-<ul>
-<li>Account lockout policy and Group Policy across the domain</li>
-<li>SMBv1 removed, with EternalBlue (MS17-010) mitigations</li>
-<li><b>DCSync</b> mitigations, so an account with replication rights can’t pull password hashes from the domain controller</li>
-<li><b>Kerberoasting</b> mitigations, so service tickets are harder to crack offline</li>
-</ul>
-</div>
-</section>
-<section class="sec" id="what-the-red-team-left-behind">
-<h2>What the red team left behind</h2>
-<div>
-<p>Removing something once didn’t do much. It all came back with every inject.</p>
-<h3>Trying to stay hidden</h3>
-<table class="plain"><tbody>
-<tr><th scope="row">MeshCentral agent</th><td>A real remote monitoring and management (RMM) tool running as a Windows service. It looked legit, so nobody flagged it at first.</td></tr>
-<tr><th scope="row">nvxgstd.exe</th><td>Posed as “NVIDIA Graphics updater.” More on this one below.</td></tr>
-<tr><th scope="row">Fake Spotlight tasks</th><td>Scheduled tasks named after the real Windows Spotlight feature (masquerading).</td></tr>
-<tr><th scope="row">BalloonAgent</th><td>A self-healing service that kept coming back even after we deleted its files and folders.</td></tr>
-<tr><th scope="row">Disguised script (LOLBin)</th><td>A hidden script run through <code>wscript.exe</code>, which is a real Microsoft program. It ran out of <code>C:\Windows</code> and displayed “i bet you can’t find me”. I deleted it several times.</td></tr>
-<tr><th scope="row">Outbound C2</th><td>Traffic leaving the network for a command-and-control server.</td></tr>
-</tbody></table>
-<h3>Trying to be annoying</h3>
-<table class="plain"><tbody>
-<tr><th scope="row">tesla.exe</th><td>Drove a Tesla Roadster across the screen doing flips, engine sounds included.</td></tr>
-<tr><th scope="row">pumpkin.exe</th><td>Put a Minecraft-style pumpkin on the screen. It ended up living in <code>C:\Windows\BrowserCore</code>.</td></tr>
-<tr><th scope="row">dragon.exe</th><td>A fantasy dragon floating around the screen.</td></tr>
-<tr><th scope="row">octopus.exe</th><td>Covered the screen in ink and forced a restart.</td></tr>
-<tr><th scope="row">kaleidoscope.exe</th><td>A kaleidoscope effect that kept zooming in, which made it almost impossible to kill.</td></tr>
-</tbody></table>
-</div>
-</section>
-<section class="sec" id="the-one-we-couldnt-get-rid-of">
-<h2>The one we couldn’t get rid of</h2>
-<div>
-<p>Autoruns listed <code>nvxgstd.exe</code> as “NVIDIA Graphics updater.” We saw it running in Process Explorer but couldn’t find the file. It only showed up after we unticked “Hide protected operating system files” in Explorer.</p>
-<p>We deleted the file and its Autoruns entry, and the attackers kept adding it back, sometimes as two processes at once. We never got it off for good, but by the end we knew how it persisted and where its file and registry entries were.</p>
-</div>
-</section>
-<section class="sec" id="my-mistake-with-ldap">
-<h2>My mistake with LDAP</h2>
-<div>
-<p>At the start I broke LDAP. I was removing user accounts to cut down the attack surface, but there was no user list or README, and I deleted some that were required. LDAP was worth the most per check, so it cost us a lot of points early. After that I kept it up.</p>
-</div>
-</section>
-<section class="sec" id="the-winrm-problem">
-<h2>The WinRM problem</h2>
-<div>
-<p>The attackers mainly went after WinRM on Windows 2, and we never got it to stay up. We tried:</p>
-<ul>
-<li>Changing its startup type from Automatic (Delayed) to Automatic and restarting it</li>
-<li>Changing its logon account from Network Service to Local System</li>
-<li>Opening ports 5985 and 5986 and loosening the existing WinRM firewall rule</li>
-<li>Spending some of our round funds on a security professional</li>
-</ul>
-<p>We finished with the lowest WinRM uptime and still won.</p>
-</div>
-</section>
-<section class="sec" id="what-won-it">
-<h2>What won it</h2>
-<div>
-<p>Teamwork and injects. Injects were 45% of the score, and we kept turning them in even while WinRM was down.</p>
-</div>
-</section>
-<section class="sec" id="what-id-do-differently">
-<h2>What I’d do differently</h2>
-<div>
-<ul>
-<li>Set up a proper EDR tool to find what the attackers left, instead of hunting so much of it by hand</li>
-<li>Get more out of the tools we’re allowed to use</li>
-<li>Find out which accounts are required before removing any</li>
-</ul>
-</div>
-</section>
-<section class="sec" id="tools-we-used">
-<h2>Tools we used</h2>
-<div>
-<table class="plain"><tbody>
-<tr><th scope="row">HardeningKitty</th><td>Hardening the systems</td></tr>
-<tr><th scope="row">System Informer</th><td>Looking at processes, instead of Task Manager</td></tr>
-<tr><th scope="row">Everything</th><td>Finding bad or recently changed files, instead of Windows search</td></tr>
-<tr><th scope="row">Autoruns, PersistenceSniper</th><td>Finding what starts on its own</td></tr>
+<tr><th scope="row">HardeningKitty</th><td>Hardening Windows</td></tr>
 <tr><th scope="row">PingCastle</th><td>Checking Active Directory</td></tr>
+<tr><th scope="row">Autoruns, PersistenceSniper</th><td>Finding what starts on its own</td></tr>
+<tr><th scope="row">System Informer, Process Explorer</th><td>Looking at what’s running</td></tr>
+<tr><th scope="row">Everything</th><td>Searching for bad or recently changed files</td></tr>
 </tbody></table>
 </div>
 </section>
