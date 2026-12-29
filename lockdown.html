@@ -12,11 +12,10 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://legalemu.me/emu.png">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#141515" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#141515">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="emu.png">
-<link rel="stylesheet" href="style.css?v=32">
+<link rel="stylesheet" href="style.css?v=33">
 </head>
 <body>
 <header class="w">
@@ -27,7 +26,7 @@
 <a class="back" href="index.html#projects">All projects</a>
 <div class="head">
 <h1>Lockdown v20</h1>
-<p>Lockdown is a cyber defense competition at the University at Buffalo. You get a company network, a live red team attacks it, and you try to keep everything running.</p>
+<p>Lockdown is a cyber defense competition run by the University at Buffalo. You get a company network, a live red team attacks it, and you try to keep everything running.</p>
 <p>Four of us took 1st place. I ran the Windows side.</p>
 </div>
 <dl class="facts">
@@ -40,6 +39,7 @@
 <div>
 <p>We were defending LockStar Games, a made-up company about to launch Grand Tech Auto. A hacking group called Five-Star Threat wanted the launch to fail.</p>
 <p>Keeping services up was 45% of the score, and they were checked every 20 seconds. Another 45% was injects, which are business tasks you write up like a report for your boss. The last 10% was a CTF.</p>
+<p>There was also a kind of bank. Keeping services up earned us funds, and we could spend them on things like getting help or attacking other teams.</p>
 <p>We couldn’t bring our own scripts or roll back to a snapshot, so if something broke, we had to fix it. Any tool we used had to be free, open source and public for at least three months.</p>
 </div>
 </section>
@@ -62,7 +62,7 @@
 <div>
 <p>Deleting something once didn’t do much, because it all came back with every inject. Some of what we found:</p>
 <table class="plain"><tbody>
-<tr><th scope="row">MeshCentral</th><td>A real remote management tool, installed as a Windows service. It looked legit, so nobody flagged it at first.</td></tr>
+<tr><th scope="row">MeshCentral Agent</th><td>A real remote monitoring and management (RMM) agent, running as a Windows service. Autoruns showed it as signed, so I didn’t flag it at first, and neither did anyone else.</td></tr>
 <tr><th scope="row">BalloonAgent</th><td>A service that repaired itself. It came back even after we deleted its files and folders.</td></tr>
 <tr><th scope="row">Fake Spotlight tasks</th><td>Scheduled tasks named after the real Windows Spotlight feature.</td></tr>
 <tr><th scope="row">A hidden script</th><td>It ran out of <code>C:\Windows</code> through <code>wscript.exe</code>, a real Microsoft program, and displayed “i bet you can’t find me”. I deleted it several times.</td></tr>
@@ -86,7 +86,7 @@
 <li>Changing its startup type from Automatic (Delayed) to Automatic and restarting it</li>
 <li>Switching its logon account from Network Service to Local System</li>
 <li>Opening ports 5985 and 5986 and loosening its firewall rule</li>
-<li>Spending some of our round funds on a security professional</li>
+<li>Spending some of our funds on help from a security professional</li>
 </ul>
 <p>None of it held. We finished with the lowest WinRM uptime and still won.</p>
 </div>

@@ -1,8 +1,7 @@
 /* legalemu.me */
 @font-face{font-family:"Instrument Sans";font-weight:400 700;font-display:swap;src:url(fonts/instrument.woff2) format("woff2")}
 @font-face{font-family:"Geist Mono";font-weight:100 900;font-display:swap;src:url(fonts/geist-mono.woff2) format("woff2")}
-:root{color-scheme:light dark;--bg:#fff;--ink:#141616;--soft:#565d5e;--line:#e4e7e7;--fill:#f4f6f6;--link:#0c5f5d;--col:208px}
-@media(prefers-color-scheme:dark){:root{--bg:#141515;--ink:#f1f3f3;--soft:#a6adad;--line:#2b2f2f;--fill:#1e2121;--link:#7accc2}}
+:root{color-scheme:dark;--bg:#141515;--ink:#f1f3f3;--soft:#a6adad;--line:#2b2f2f;--fill:#1e2121;--link:#7accc2;--col:208px}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg);-webkit-text-size-adjust:100%;scroll-padding-top:32px}
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;color:var(--ink);font:400 1.0625rem/1.6 "Instrument Sans","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
