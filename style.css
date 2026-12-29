@@ -1,11 +1,10 @@
 /* legalemu.me */
-@font-face{font-family:"Instrument Sans";font-weight:400 700;font-display:swap;src:url(fonts/instrument.woff2) format("woff2")}
 @font-face{font-family:"Geist Mono";font-weight:100 900;font-display:swap;src:url(fonts/geist-mono.woff2) format("woff2")}
-:root{color-scheme:dark;--bg:#141515;--ink:#f1f3f3;--soft:#a6adad;--line:#2b2f2f;--fill:#1e2121;--link:#7accc2;--col:208px}
+:root{color-scheme:dark;--bg:#141515;--ink:#f1f3f3;--soft:#a6adad;--line:#2b2f2f;--fill:#1e2121;--link:#7accc2;--col:232px}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg);-webkit-text-size-adjust:100%;scroll-padding-top:32px}
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;color:var(--ink);font:400 1.0625rem/1.6 "Instrument Sans","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-.w{width:100%;max-width:944px;margin:0 auto;padding-left:32px;padding-right:32px}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;color:var(--ink);font:400 1rem/1.65 "Geist Mono",Menlo,Consolas,monospace;font-variant-ligatures:none;-webkit-font-smoothing:antialiased}
+.w{width:100%;max-width:1000px;margin:0 auto;padding-left:32px;padding-right:32px}
 main{flex:1;padding-bottom:96px}
 h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
 a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
@@ -26,28 +25,24 @@ footer h2{font-size:1.0625rem;font-weight:600}
 footer div{display:flex;flex-wrap:wrap;gap:8px 28px}
 
 /* top of each page */
-.head{max-width:680px;padding:56px 0 64px}
+.head{max-width:760px;padding:48px 0 56px}
 .back{display:inline-block;margin-top:40px;color:var(--soft);text-decoration:none}
 .back:hover{color:var(--ink)}
 .back+.head{padding-top:16px}
-h1{font-size:clamp(1.875rem,1.5rem + 1.6vw,2.5rem);line-height:1.15;letter-spacing:-.026em;font-weight:600;text-wrap:balance}
+h1{font-size:clamp(1.875rem,1.5rem + 1vw,2.125rem);line-height:1.15;letter-spacing:-.03em;font-weight:600;text-wrap:balance}
 .head p{margin-top:12px;color:var(--soft);text-wrap:pretty}
 .head h1+p{margin-top:20px}
 .head .wip{margin-top:8px!important;font-weight:500;color:var(--ink)}
-.acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:28px!important}
-.btn{padding:9px 18px;border-radius:7px;background:var(--ink);color:var(--bg);font-weight:500;text-decoration:none}
-.btn:hover{background:var(--link)}
 
 /* rows: name on the left, text on the right */
-.over{padding-bottom:16px;font-size:1.0625rem;font-weight:600}
-.rows{list-style:none}
-.rows li,.facts div,.sec{display:grid;grid-template-columns:var(--col) minmax(0,1fr);gap:4px 32px;border-top:1px solid var(--line)}
-.rows li{position:relative;padding:24px 0}
-.rows h3{font-size:1.0625rem;font-weight:600;line-height:1.6;text-wrap:balance}
-.rows p,.facts dd{max-width:62ch;color:var(--soft);text-wrap:pretty}
-.rows a{color:var(--ink);text-decoration:none}
-.rows a::after{content:"";position:absolute;inset:0}
-.rows li:hover a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px}
+.over{margin-bottom:24px;font-size:1.375rem;font-weight:500;letter-spacing:-.02em}
+.rows{max-width:800px;padding-left:36px;list-style:none}
+.rows li{position:relative;text-wrap:pretty}
+.rows li+li{margin-top:20px}
+.rows li::before{content:"→";position:absolute;left:-32px;color:var(--soft)}
+.rows b{font-weight:500}
+.facts div,.sec{display:grid;grid-template-columns:var(--col) minmax(0,1fr);gap:4px 32px;border-top:1px solid var(--line)}
+.facts dd{max-width:62ch;color:var(--soft);text-wrap:pretty}
 .facts{margin-bottom:32px}
 .facts div{padding:14px 0}
 .facts dt{font-weight:500}
@@ -74,7 +69,7 @@ figure{margin-bottom:64px}
 figure img{display:block;width:100%;height:auto;border-radius:8px}
 figcaption{margin-top:10px;font-size:.9688rem;color:var(--soft)}
 
-table{width:100%;border-collapse:collapse;font-size:1rem;line-height:1.55}
+table{width:100%;border-collapse:collapse;font-size:.9375rem;line-height:1.55}
 th,td{padding:12px 24px 12px 0;border-top:1px solid var(--line);text-align:left;vertical-align:top}
 th{font-weight:500}
 td{color:var(--soft)}
@@ -84,12 +79,12 @@ table>:first-child>tr:first-child>*{border-top:0;padding-top:0}
 thead th{font-weight:400;color:var(--soft)}
 .plain th{width:200px}
 .tw{overflow-x:auto}
-.ranks{font-variant-numeric:tabular-nums}
+.ranks{font-size:.875rem;font-variant-numeric:tabular-nums}
 .ranks td{white-space:nowrap}
-.ranks th span{display:block;font-weight:400;font-size:.9375rem;color:var(--soft)}
-code,pre{font-family:"Geist Mono",Menlo,Consolas,monospace;font-size:.9em;font-variant-ligatures:none}
+.ranks th span{display:block;font-weight:400;font-size:.8125rem;color:var(--soft)}
+code,pre{font-family:"Geist Mono",Menlo,Consolas,monospace;font-size:1em}
 code{color:var(--ink);overflow-wrap:anywhere}
-pre{padding:16px 20px;border-radius:8px;background:var(--fill);line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+pre{padding:16px 20px;font-size:.875rem;border-radius:8px;background:var(--fill);line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
 pre em{font-style:normal;color:var(--link)}
 details+details{margin-top:0!important;border-top:1px solid var(--line)}
 summary{padding:14px 0;font-weight:500;cursor:pointer}
@@ -102,14 +97,15 @@ details>div{padding:4px 0 28px}
 .sheet img{display:block;width:100%;height:auto}
 
 @media(max-width:700px){
+body{font-size:.9375rem}
+.rows{padding-left:28px}.rows li::before{left:-28px}
 .w{padding-left:20px;padding-right:20px}
 header{height:auto;padding-top:20px;padding-bottom:12px;flex-wrap:wrap;gap:4px 24px}
 .me{width:100%}
 nav{gap:24px}
 .head{padding:36px 0 44px}
 .back{margin-top:24px}
-.rows li,.facts div,.sec,footer{grid-template-columns:minmax(0,1fr)}
-.rows li{padding:20px 0}
+.facts div,.sec,footer{grid-template-columns:minmax(0,1fr)}
 .sec{padding:32px 0;row-gap:8px}
 .tw th,.tw td{padding-right:14px;font-size:.9375rem}
 pre{padding:14px 16px;font-size:.8125rem}
@@ -126,3 +122,5 @@ main{padding-bottom:64px}
 .ranks th{grid-column:1/-1}
 .ranks td::before{content:attr(data-h);display:block;font-size:.875rem}
 }
+.rows a{text-decoration:none}
+.rows a:hover{text-decoration:underline}
