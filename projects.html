@@ -12,70 +12,100 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://legalemu.me/emu.png">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#13294b">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131515" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="emu.png">
-<link rel="stylesheet" href="style.css?v=29">
+<script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="stylesheet" href="style.css?v=30">
+<script src="site.js?v=30" defer></script>
 </head>
 <body>
-<header><div class="in">
-<p class="name"><a href="index.html"><img src="emu.png" alt="" width="36" height="36">legalemu</a></p>
-<nav aria-label="Site">
-<a href="index.html">Home</a>
-<a href="about.html">About</a>
-<a href="projects.html" aria-current="page">Projects</a>
-<a href="resume.html">Resume</a>
-</nav>
+<header><div class="w">
+<a class="me" href="index.html"><img src="emu.png" alt="" width="240" height="240">Liam Murphy</a>
+<nav aria-label="Site"><a href="about.html">About</a><a href="projects.html" aria-current="page">Projects</a><a href="resume.html">Resume</a></nav>
+<button id="theme" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg></button>
 </div></header>
 <main>
-<h1>Projects</h1>
-<div class="rows">
-<div class="row">
-<h2><a href="emusecure.html">emusecure</a></h2>
-<div>
-<p>PowerShell scripts that audit and harden Windows desktops, servers and domain controllers. It runs 700+ checks, and my CyberPatriot team and I use it in competition.</p>
-<p class="small">PowerShell, CIS and STIG baselines, AD DS, AD CS</p>
+<div class="w">
+<div class="head"><h1>Projects</h1></div>
+<div class="pic egg">
+<div class="win">
+<div class="bar" role="tablist" aria-label="Sample audit"><button type="button" role="tab" id="t1" aria-controls="p1" aria-selected="true">First audit</button><button type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">After harden.ps1</button><i aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M0 5h10"/></svg><svg viewBox="0 0 10 10"><path d="M.5.5h9v9h-9z"/></svg><svg viewBox="0 0 10 10"><path d="M0 0l10 10M10 0L0 10"/></svg></i></div>
+<div class="term" role="tabpanel" id="p1" aria-labelledby="t1">
+<p>LAB-PC, <b>8 findings</b></p>
+<div class="r"><span class="no">found</span><span>Accounts</span><span>Administrators members: Administrator, dana, temp1</span></div>
+<div class="r"><span class="no">found</span><span>Accounts</span><span>Built-in Guest is enabled</span></div>
+<div class="r"><span class="no">found</span><span>Defender</span><span>Real-time protection off</span></div>
+<div class="r"><span class="no">found</span><span>Password policy</span><span>Minimum length is 0</span></div>
+<div class="r"><span class="no">found</span><span>Scheduled tasks</span><span>\Updater runs C:\Users\Public\upd.exe</span></div>
+<div class="r"><span class="no">found</span><span>Services</span><span>RemoteRegistry is running</span></div>
+<div class="r"><span class="no">found</span><span>SMB</span><span>SMBv1 protocol is on</span></div>
+<div class="r"><span class="no">found</span><span>User files</span><span>Password database in C:\Users\dana\Documents</span></div>
+</div>
+<div class="term" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+<p>LAB-PC, <b>3 findings</b></p>
+<div class="r"><span class="no">found</span><span>Accounts</span><span>Administrators members: Administrator, dana, temp1</span></div>
+<div class="r done"><span class="ok">fixed</span><span>Accounts</span><span>Built-in Guest is enabled</span></div>
+<div class="r done"><span class="ok">fixed</span><span>Defender</span><span>Real-time protection off</span></div>
+<div class="r done"><span class="ok">fixed</span><span>Password policy</span><span>Minimum length is 0</span></div>
+<div class="r"><span class="no">found</span><span>Scheduled tasks</span><span>\Updater runs C:\Users\Public\upd.exe</span></div>
+<div class="r done"><span class="ok">fixed</span><span>Services</span><span>RemoteRegistry is running</span></div>
+<div class="r done"><span class="ok">fixed</span><span>SMB</span><span>SMBv1 protocol is on</span></div>
+<div class="r"><span class="no">found</span><span>User files</span><span>Password database in C:\Users\dana\Documents</span></div>
 </div>
 </div>
-<div class="row">
-<h2><a href="lockdown.html">Lockdown v20 writeup</a></h2>
-<div>
-<p>What the red team left on our machines, what I broke, and how we still got 1st place.</p>
-<p class="small">Active Directory, blue team</p>
 </div>
-</div>
-<div class="row">
+<div class="cap"><h2><a href="emusecure.html">emusecure</a></h2><p>A PowerShell toolkit I wrote. It runs 700+ checks on a Windows machine, fixes what’s safe to fix and leaves the rest for a person. The computer here is made up.</p></div>
+<div class="grid">
+<article class="tile big">
+<div class="pic"><dl class="list">
+<div class="hot"><dt>nvxgstd.exe</dt><dd>Posed as an NVIDIA updater. We never got it off for good.</dd></div>
+<div><dt>tesla.exe</dt><dd>Drove a Tesla Roadster across the screen doing flips.</dd></div>
+<div><dt>pumpkin.exe</dt><dd>Put a Minecraft-style pumpkin on the screen.</dd></div>
+<div><dt>octopus.exe</dt><dd>Covered the screen in ink and forced a restart.</dd></div>
+<div><dt>kaleidoscope.exe</dt><dd>Kept zooming in, so it was almost impossible to kill.</dd></div>
+</dl></div>
+<h2><a href="lockdown.html">Lockdown v20</a></h2>
+<p>1st place at the University at Buffalo. Four of us defended a company network against a live red team, and I ran the Windows side. These are some of the things they left us.</p>
+</article>
+<article class="tile">
+<div class="pic"><svg class="d" viewBox="0 0 440 340" role="img" aria-label="Kali can reach Ubuntu and Metasploitable 2 on the internal bridge vmbr1. Nothing on it can reach the home network on vmbr0.">
+<text class="q" x="8" y="16">vmbr0, home network</text>
+<rect class="b" x="8" y="30" width="204" height="56" rx="8"/><text x="22" y="53">AT&amp;T gateway</text><text class="m" x="22" y="72">192.168.1.254</text><rect class="b" x="228" y="30" width="204" height="56" rx="8"/><text x="242" y="53">Proxmox host</text><text class="m" x="242" y="72">192.168.1.50</text>
+<path class="l" d="M110 86v12M110 122v12"/><path class="a" d="M104 104l12 12M116 104l-12 12"/>
+<text class="q" x="128" y="114.5">no route</text>
+<rect class="iso" x="1" y="134" width="438" height="204" rx="14"/>
+<text class="t" x="18" y="160">vmbr1, isolated</text>
+<rect class="b" x="18" y="212" width="128" height="56" rx="8"/><text x="32" y="235">Kali</text><text class="m" x="32" y="254">10.10.10.5</text><rect class="b" x="262" y="176" width="160" height="56" rx="8"/><text x="276" y="199">Ubuntu</text><text class="m" x="276" y="218">10.10.10.10</text><rect class="b" x="262" y="256" width="160" height="56" rx="8"/><text x="276" y="279">Metasploitable 2</text><text class="m" x="276" y="298">10.10.10.20</text>
+<path class="a" d="M146 240C204 240 200 204 252 204"/><path class="a" d="M146 240C204 240 200 284 252 284"/>
+<path class="ah" d="M250 199l9 5-9 5zM250 279l9 5-9 5z"/>
+</svg></div>
 <h2><a href="networking-lab.html">Networking Lab</a></h2>
-<div>
-<p>A Proxmox lab where Kali attacks Ubuntu and Metasploitable 2 on an isolated network.</p>
-<p class="small">Proxmox VE, Nmap, Metasploit</p>
-</div>
-</div>
-<div class="row">
+<p>A Proxmox lab where Kali attacks Ubuntu and Metasploitable 2 with no way out to my home network.</p>
+</article>
+<article class="tile">
+<div class="pic"><svg class="d" viewBox="-4 0 444 356" role="img" aria-label="Front view of the 16U rack, from the access point at the top to the PDU at the bottom."><rect class="rail" x="26" y="4" width="10" height="348" rx="2"/><rect class="rail" x="246" y="4" width="10" height="348" rx="2"/><rect class="gear" x="40" y="10" width="202" height="18" rx="2"/><circle class="led" cx="230" cy="19" r="2"/><text x="272" y="23.5">Access point</text><text class="m" x="17" text-anchor="end" y="23">16</text><rect class="gear" x="40" y="31" width="202" height="39" rx="2"/><rect class="port" x="48" y="38" width="6" height="5" rx="1"/><rect class="port" x="56" y="38" width="6" height="5" rx="1"/><rect class="port" x="64" y="38" width="6" height="5" rx="1"/><rect class="port" x="72" y="38" width="6" height="5" rx="1"/><rect class="port" x="80" y="38" width="6" height="5" rx="1"/><rect class="port" x="88" y="38" width="6" height="5" rx="1"/><rect class="port" x="96" y="38" width="6" height="5" rx="1"/><rect class="port" x="104" y="38" width="6" height="5" rx="1"/><rect class="port" x="112" y="38" width="6" height="5" rx="1"/><rect class="port" x="120" y="38" width="6" height="5" rx="1"/><rect class="port" x="128" y="38" width="6" height="5" rx="1"/><rect class="port" x="136" y="38" width="6" height="5" rx="1"/><rect class="port" x="144" y="38" width="6" height="5" rx="1"/><rect class="port" x="152" y="38" width="6" height="5" rx="1"/><rect class="port" x="160" y="38" width="6" height="5" rx="1"/><rect class="port" x="168" y="38" width="6" height="5" rx="1"/><rect class="port" x="176" y="38" width="6" height="5" rx="1"/><rect class="port" x="184" y="38" width="6" height="5" rx="1"/><rect class="port" x="192" y="38" width="6" height="5" rx="1"/><rect class="port" x="200" y="38" width="6" height="5" rx="1"/><rect class="port" x="208" y="38" width="6" height="5" rx="1"/><rect class="port" x="216" y="38" width="6" height="5" rx="1"/><rect class="port" x="224" y="38" width="6" height="5" rx="1"/><rect class="port" x="232" y="38" width="6" height="5" rx="1"/><rect class="port" x="48" y="59" width="6" height="5" rx="1"/><rect class="port" x="56" y="59" width="6" height="5" rx="1"/><rect class="port" x="64" y="59" width="6" height="5" rx="1"/><rect class="port" x="72" y="59" width="6" height="5" rx="1"/><rect class="port" x="80" y="59" width="6" height="5" rx="1"/><rect class="port" x="88" y="59" width="6" height="5" rx="1"/><rect class="port" x="96" y="59" width="6" height="5" rx="1"/><rect class="port" x="104" y="59" width="6" height="5" rx="1"/><rect class="port" x="112" y="59" width="6" height="5" rx="1"/><rect class="port" x="120" y="59" width="6" height="5" rx="1"/><rect class="port" x="128" y="59" width="6" height="5" rx="1"/><rect class="port" x="136" y="59" width="6" height="5" rx="1"/><rect class="port" x="144" y="59" width="6" height="5" rx="1"/><rect class="port" x="152" y="59" width="6" height="5" rx="1"/><rect class="port" x="160" y="59" width="6" height="5" rx="1"/><rect class="port" x="168" y="59" width="6" height="5" rx="1"/><rect class="port" x="176" y="59" width="6" height="5" rx="1"/><rect class="port" x="184" y="59" width="6" height="5" rx="1"/><rect class="port" x="192" y="59" width="6" height="5" rx="1"/><rect class="port" x="200" y="59" width="6" height="5" rx="1"/><rect class="port" x="208" y="59" width="6" height="5" rx="1"/><rect class="port" x="216" y="59" width="6" height="5" rx="1"/><rect class="port" x="224" y="59" width="6" height="5" rx="1"/><rect class="port" x="232" y="59" width="6" height="5" rx="1"/><path stroke="#1a2a2b" stroke-width="2" d="M40 50.5h202"/><text x="272" y="55.0">Patch panels</text><text class="m" x="17" text-anchor="end" y="44">15</text><text class="m" x="17" text-anchor="end" y="65">14</text><rect class="vent" x="40" y="73" width="202" height="18" rx="2"/><path class="vent" d="M58 77h16v10h-16z"/><path class="vent" d="M86 77h16v10h-16z"/><path class="vent" d="M114 77h16v10h-16z"/><path class="vent" d="M142 77h16v10h-16z"/><path class="vent" d="M170 77h16v10h-16z"/><path class="vent" d="M198 77h16v10h-16z"/><text x="272" y="86.5">Cable management</text><text class="m" x="17" text-anchor="end" y="86">13</text><rect class="gear" x="40" y="94" width="202" height="18" rx="2"/><rect class="port" x="48" y="97.5" width="6" height="5" rx="1"/><rect class="port" x="57" y="97.5" width="6" height="5" rx="1"/><rect class="port" x="66" y="97.5" width="6" height="5" rx="1"/><rect class="port" x="75" y="97.5" width="6" height="5" rx="1"/><rect class="port" x="84" y="97.5" width="6" height="5" rx="1"/><rect class="port" x="93" y="97.5" width="6" height="5" rx="1"/><rect class="port" x="102" y="97.5" width="6" height="5" rx="1"/><rect class="port" x="111" y="97.5" width="6" height="5" rx="1"/><rect class="port" x="120" y="97.5" width="6" height="5" rx="1"/><rect class="port" x="129" y="97.5" width="6" height="5" rx="1"/><rect class="port" x="138" y="97.5" width="6" height="5" rx="1"/><rect class="port" x="147" y="97.5" width="6" height="5" rx="1"/><rect class="port" x="156" y="97.5" width="6" height="5" rx="1"/><rect class="port" x="165" y="97.5" width="6" height="5" rx="1"/><rect class="port" x="174" y="97.5" width="6" height="5" rx="1"/><rect class="port" x="183" y="97.5" width="6" height="5" rx="1"/><rect class="port" x="192" y="97.5" width="6" height="5" rx="1"/><rect class="port" x="201" y="97.5" width="6" height="5" rx="1"/><rect class="port" x="210" y="97.5" width="6" height="5" rx="1"/><rect class="port" x="48" y="104" width="6" height="5" rx="1"/><rect class="port" x="57" y="104" width="6" height="5" rx="1"/><rect class="port" x="66" y="104" width="6" height="5" rx="1"/><rect class="port" x="75" y="104" width="6" height="5" rx="1"/><rect class="port" x="84" y="104" width="6" height="5" rx="1"/><rect class="port" x="93" y="104" width="6" height="5" rx="1"/><rect class="port" x="102" y="104" width="6" height="5" rx="1"/><rect class="port" x="111" y="104" width="6" height="5" rx="1"/><rect class="port" x="120" y="104" width="6" height="5" rx="1"/><rect class="port" x="129" y="104" width="6" height="5" rx="1"/><rect class="port" x="138" y="104" width="6" height="5" rx="1"/><rect class="port" x="147" y="104" width="6" height="5" rx="1"/><rect class="port" x="156" y="104" width="6" height="5" rx="1"/><rect class="port" x="165" y="104" width="6" height="5" rx="1"/><rect class="port" x="174" y="104" width="6" height="5" rx="1"/><rect class="port" x="183" y="104" width="6" height="5" rx="1"/><rect class="port" x="192" y="104" width="6" height="5" rx="1"/><rect class="port" x="201" y="104" width="6" height="5" rx="1"/><rect class="port" x="210" y="104" width="6" height="5" rx="1"/><circle class="led" cx="230" cy="103" r="2"/><text x="272" y="107.5">Juniper EX3400</text><text class="m" x="17" text-anchor="end" y="107">12</text><rect class="vent" x="40" y="115" width="202" height="18" rx="2"/><path class="vent" d="M58 119h16v10h-16z"/><path class="vent" d="M86 119h16v10h-16z"/><path class="vent" d="M114 119h16v10h-16z"/><path class="vent" d="M142 119h16v10h-16z"/><path class="vent" d="M170 119h16v10h-16z"/><path class="vent" d="M198 119h16v10h-16z"/><text x="272" y="128.5">Cable management</text><text class="m" x="17" text-anchor="end" y="128">11</text><rect class="gear" x="40" y="136" width="202" height="18" rx="2"/><rect class="port" x="48" y="142.5" width="6" height="5" rx="1"/><rect class="port" x="57" y="142.5" width="6" height="5" rx="1"/><rect class="port" x="66" y="142.5" width="6" height="5" rx="1"/><rect class="port" x="75" y="142.5" width="6" height="5" rx="1"/><rect class="port" x="84" y="142.5" width="6" height="5" rx="1"/><rect class="port" x="93" y="142.5" width="6" height="5" rx="1"/><rect class="port" x="102" y="142.5" width="6" height="5" rx="1"/><rect class="port" x="111" y="142.5" width="6" height="5" rx="1"/><rect class="port" x="120" y="142.5" width="6" height="5" rx="1"/><rect class="port" x="129" y="142.5" width="6" height="5" rx="1"/><rect class="port" x="138" y="142.5" width="6" height="5" rx="1"/><rect class="port" x="147" y="142.5" width="6" height="5" rx="1"/><rect class="port" x="156" y="142.5" width="6" height="5" rx="1"/><rect class="port" x="165" y="142.5" width="6" height="5" rx="1"/><rect class="port" x="174" y="142.5" width="6" height="5" rx="1"/><rect class="port" x="183" y="142.5" width="6" height="5" rx="1"/><circle class="led" cx="230" cy="145" r="2"/><text x="272" y="149.5">Juniper SRX240</text><text class="m" x="17" text-anchor="end" y="149">10</text><rect class="gear" x="40" y="157" width="202" height="39" rx="2"/><rect class="port" x="48" y="163.5" width="8" height="5" rx="1"/><rect class="port" x="59" y="163.5" width="8" height="5" rx="1"/><rect class="port" x="70" y="163.5" width="8" height="5" rx="1"/><rect class="port" x="81" y="163.5" width="8" height="5" rx="1"/><rect class="port" x="48" y="184.5" width="6" height="5" rx="1"/><rect class="port" x="56" y="184.5" width="6" height="5" rx="1"/><rect class="port" x="64" y="184.5" width="6" height="5" rx="1"/><rect class="port" x="72" y="184.5" width="6" height="5" rx="1"/><rect class="port" x="80" y="184.5" width="6" height="5" rx="1"/><rect class="port" x="88" y="184.5" width="6" height="5" rx="1"/><rect class="port" x="96" y="184.5" width="6" height="5" rx="1"/><rect class="port" x="104" y="184.5" width="6" height="5" rx="1"/><rect class="port" x="112" y="184.5" width="6" height="5" rx="1"/><rect class="port" x="120" y="184.5" width="6" height="5" rx="1"/><rect class="port" x="128" y="184.5" width="6" height="5" rx="1"/><rect class="port" x="136" y="184.5" width="6" height="5" rx="1"/><rect class="port" x="144" y="184.5" width="6" height="5" rx="1"/><rect class="port" x="152" y="184.5" width="6" height="5" rx="1"/><rect class="port" x="160" y="184.5" width="6" height="5" rx="1"/><rect class="port" x="168" y="184.5" width="6" height="5" rx="1"/><rect class="port" x="176" y="184.5" width="6" height="5" rx="1"/><rect class="port" x="184" y="184.5" width="6" height="5" rx="1"/><rect class="port" x="192" y="184.5" width="6" height="5" rx="1"/><rect class="port" x="200" y="184.5" width="6" height="5" rx="1"/><path stroke="#1a2a2b" stroke-width="2" d="M40 176.5h202"/><text x="272" y="181.0">Cisco router and switch</text><text class="m" x="17" text-anchor="end" y="170">9</text><text class="m" x="17" text-anchor="end" y="191">8</text><rect class="gear" x="40" y="199" width="202" height="39" rx="2"/><rect x="50" y="206" width="24" height="25" rx="2" fill="#3c5556"/><rect x="82" y="206" width="24" height="25" rx="2" fill="#3c5556"/><rect x="114" y="206" width="24" height="25" rx="2" fill="#3c5556"/><rect x="146" y="206" width="24" height="25" rx="2" fill="#3c5556"/><rect x="184" y="206" width="48" height="25" rx="2" fill="#3c5556"/><text x="272" y="223.0">Raspberry Pis and mini PC</text><text class="m" x="17" text-anchor="end" y="212">7</text><text class="m" x="17" text-anchor="end" y="233">6</text><rect class="vent" x="40" y="241" width="202" height="18" rx="2"/><rect class="vent" x="40" y="262" width="202" height="18" rx="2"/><rect class="vent" x="40" y="283" width="202" height="18" rx="2"/><rect class="vent" x="40" y="304" width="202" height="18" rx="2"/><rect class="vent" x="40" y="325" width="202" height="18" rx="2"/><path class="vent" d="M56 246v8"/><path class="vent" d="M73 246v8"/><path class="vent" d="M90 246v8"/><path class="vent" d="M107 246v8"/><path class="vent" d="M124 246v8"/><path class="vent" d="M141 246v8"/><path class="vent" d="M158 246v8"/><path class="vent" d="M175 246v8"/><path class="vent" d="M192 246v8"/><path class="vent" d="M209 246v8"/><path class="vent" d="M226 246v8"/><path class="vent" d="M56 267v8"/><path class="vent" d="M73 267v8"/><path class="vent" d="M90 267v8"/><path class="vent" d="M107 267v8"/><path class="vent" d="M124 267v8"/><path class="vent" d="M141 267v8"/><path class="vent" d="M158 267v8"/><path class="vent" d="M175 267v8"/><path class="vent" d="M192 267v8"/><path class="vent" d="M209 267v8"/><path class="vent" d="M226 267v8"/><path class="vent" d="M56 288v8"/><path class="vent" d="M73 288v8"/><path class="vent" d="M90 288v8"/><path class="vent" d="M107 288v8"/><path class="vent" d="M124 288v8"/><path class="vent" d="M141 288v8"/><path class="vent" d="M158 288v8"/><path class="vent" d="M175 288v8"/><path class="vent" d="M192 288v8"/><path class="vent" d="M209 288v8"/><path class="vent" d="M226 288v8"/><path class="vent" d="M56 309v8"/><path class="vent" d="M73 309v8"/><path class="vent" d="M90 309v8"/><path class="vent" d="M107 309v8"/><path class="vent" d="M124 309v8"/><path class="vent" d="M141 309v8"/><path class="vent" d="M158 309v8"/><path class="vent" d="M175 309v8"/><path class="vent" d="M192 309v8"/><path class="vent" d="M209 309v8"/><path class="vent" d="M226 309v8"/><path class="vent" d="M56 330v8"/><path class="vent" d="M73 330v8"/><path class="vent" d="M90 330v8"/><path class="vent" d="M107 330v8"/><path class="vent" d="M124 330v8"/><path class="vent" d="M141 330v8"/><path class="vent" d="M158 330v8"/><path class="vent" d="M175 330v8"/><path class="vent" d="M192 330v8"/><path class="vent" d="M209 330v8"/><path class="vent" d="M226 330v8"/><text x="272" y="296.5">Mesh panels and PDU</text><text class="m" x="17" text-anchor="end" y="254">5</text><text class="m" x="17" text-anchor="end" y="275">4</text><text class="m" x="17" text-anchor="end" y="296">3</text><text class="m" x="17" text-anchor="end" y="317">2</text><text class="m" x="17" text-anchor="end" y="338">1</text></svg></div>
 <h2><a href="portable-lab.html">Portable Networking Lab</a></h2>
-<div>
 <p>A 16U rack on wheels with Juniper gear and four VLANs. I’m building it with my team, and it’s still in progress.</p>
-<p class="small">Junos, VLANs, Proxmox</p>
+</article>
+<article class="tile big">
+<div class="pic"><table class="score"><thead><tr><th scope="col">2026–27</th><th scope="col">Score</th><th scope="col">In NC</th></tr></thead><tbody>
+<tr><th scope="row">Round 1</th><td>228.81</td><td>2nd of 47</td></tr>
+<tr><th scope="row">Rounds 1 and 2</th><td>552.81</td><td>1st of 48</td></tr>
+<tr><th scope="row">State</th><td>375</td><td>1st of 45</td></tr>
+</tbody></table></div>
+<h2><a href="cyberpatriot.html">CyberPatriot</a></h2>
+<p>I run my school’s club, 20+ members on four teams. My team is 40th nationally and 37th in Open Platinum.</p>
+</article>
 </div>
-</div>
-<div class="row">
-<h2>Allsafe Secure Server</h2>
-<div>
-<p>A CyberPatriot-style practice image for Windows Server. I haven’t finished it yet, so there’s no page for it.</p>
-<p class="small">Windows Server</p>
-</div>
-</div>
+<p class="more">I’m also making Allsafe Secure Server, a CyberPatriot-style practice image for Windows Server. It isn’t finished yet.</p>
 </div>
 </main>
-<footer id="contact"><div class="in">
-<div>
+<footer id="contact"><div class="w">
 <h2>Contact</h2>
-<p class="mail"><a href="mailto:liammmurphy0@gmail.com">liammmurphy0@gmail.com</a></p>
-</div>
-<div class="icons">
-<a href="https://www.linkedin.com/in/liam-murphy-06539142b" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 9h3.700v11.500H3.500zM5.350 3.400a2.150 2.150 0 1 1 0 4.300 2.150 2.150 0 0 1 0-4.300zM9.500 9h3.550v1.600c.6-1 1.900-1.900 3.700-1.900 3.500 0 4.250 2.200 4.250 5.200v6.600h-3.700v-5.900c0-1.500-.1-3-1.950-3s-2.150 1.400-2.150 2.900v6H9.500z"/></svg>LinkedIn</a>
-<a href="https://github.com/legalemu" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
-</div>
+<a class="mail" href="mailto:liammmurphy0@gmail.com">liammmurphy0@gmail.com</a>
+<div class="icons"><a href="https://www.linkedin.com/in/liam-murphy-06539142b" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 9h3.700v11.500H3.500zM5.350 3.400a2.150 2.150 0 1 1 0 4.300 2.150 2.150 0 0 1 0-4.300zM9.500 9h3.550v1.600c.6-1 1.900-1.900 3.700-1.900 3.500 0 4.250 2.200 4.250 5.200v6.600h-3.700v-5.900c0-1.500-.1-3-1.950-3s-2.150 1.400-2.150 2.900v6H9.500z"/></svg>LinkedIn</a><a href="https://github.com/legalemu" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></div>
 </div></footer>
 </body>
 </html>

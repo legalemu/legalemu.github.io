@@ -1,53 +1,23 @@
-/* legalemu.me: small extras. Every page works without this file. */
+/* legalemu.me: theme button and the before/after tabs. Every page works without this file. */
 {
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const root = document.documentElement, btn = document.getElementById('theme');
+btn?.addEventListener('click', () => {
+  const now = root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  root.dataset.theme = now === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+});
 
-/* photo flip */
-const coin = document.querySelector('.coin');
-if (coin) coin.addEventListener('click', () => coin.classList.toggle('on'));
-
-/* network background on the home page */
-const canvas = document.getElementById('net');
-if (canvas && matchMedia('(min-width: 901px)').matches) {
-  const ctx = canvas.getContext('2d');
-  const H = 820, mouse = { x: -999, y: -999 };
-  let W = 0, dots = [];
-  const line = (a, b, alpha) => {
-    ctx.strokeStyle = `rgba(140,193,232,${alpha})`;
-    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-  };
-  const setup = () => {
-    const d = Math.min(devicePixelRatio || 1, 2);
-    W = document.documentElement.clientWidth;
-    canvas.width = W * d; canvas.height = H * d;
-    ctx.setTransform(d, 0, 0, d, 0, 0);
-    dots = Array.from({ length: Math.round(Math.min(110, W / 12)) }, () => ({
-      x: Math.random() * W, y: Math.random() * H,
-      dx: (Math.random() - .5) * .35, dy: (Math.random() - .5) * .35
-    }));
-  };
-  const draw = () => {
-    ctx.clearRect(0, 0, W, H);
-    dots.forEach((p, i) => {
-      if (!calm) { p.x += p.dx; p.y += p.dy; }
-      if (p.x < 0 || p.x > W) p.dx *= -1;
-      if (p.y < 0 || p.y > H) p.dy *= -1;
-      for (let j = i + 1; j < dots.length; j++) {
-        const d = Math.hypot(p.x - dots[j].x, p.y - dots[j].y);
-        if (d < 150) line(p, dots[j], (1 - d / 150) * .38);
-      }
-      const m = Math.hypot(p.x - mouse.x, p.y - mouse.y);
-      if (m < 190) line(p, mouse, (1 - m / 190) * .6);
-      ctx.fillStyle = 'rgba(140,193,232,.7)';
-      ctx.beginPath(); ctx.arc(p.x, p.y, 1.7, 0, 7); ctx.fill();
-    });
-    if (!calm) requestAnimationFrame(draw);
-  };
-  setup(); draw();
-  addEventListener('resize', () => {
-    if (document.documentElement.clientWidth === W) return;
-    setup(); if (calm) draw();
+const tabs = [...document.querySelectorAll('[role=tab]')];
+const pick = t => tabs.forEach(x => {
+  const on = x === t;
+  x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+  document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+});
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => pick(t));
+  t.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const n = tabs[(i + 1) % tabs.length]; pick(n); n.focus();
   });
-  addEventListener('pointermove', e => { mouse.x = e.pageX; mouse.y = e.pageY - canvas.parentElement.offsetTop; });
-}
+});
 }
