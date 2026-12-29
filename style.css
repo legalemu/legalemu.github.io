@@ -14,7 +14,6 @@ a:hover{text-decoration-color:currentColor}
 /* header and footer */
 header{display:flex;align-items:center;gap:28px;height:96px}
 .me{display:flex;align-items:center;gap:12px;margin-right:auto}
-.me img{width:32px;height:32px}
 .me,nav a{color:var(--ink);font-weight:600;text-decoration:none}
 nav{display:flex;gap:28px}
 nav a{padding:8px 0;font-weight:500;color:var(--soft)}
