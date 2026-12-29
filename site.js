@@ -8,12 +8,12 @@ if (coin) coin.addEventListener('click', () => coin.classList.toggle('on'));
 
 /* network background on the home page */
 const canvas = document.getElementById('net');
-if (canvas) {
+if (canvas && matchMedia('(min-width: 901px)').matches) {
   const ctx = canvas.getContext('2d');
   const H = 820, mouse = { x: -999, y: -999 };
   let W = 0, dots = [];
   const line = (a, b, alpha) => {
-    ctx.strokeStyle = `rgba(150,196,255,${alpha})`;
+    ctx.strokeStyle = `rgba(140,193,232,${alpha})`;
     ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
   };
   const setup = () => {
@@ -38,7 +38,7 @@ if (canvas) {
       }
       const m = Math.hypot(p.x - mouse.x, p.y - mouse.y);
       if (m < 190) line(p, mouse, (1 - m / 190) * .6);
-      ctx.fillStyle = 'rgba(170,212,255,.7)';
+      ctx.fillStyle = 'rgba(140,193,232,.7)';
       ctx.beginPath(); ctx.arc(p.x, p.y, 1.7, 0, 7); ctx.fill();
     });
     if (!calm) requestAnimationFrame(draw);
@@ -48,6 +48,6 @@ if (canvas) {
     if (document.documentElement.clientWidth === W) return;
     setup(); if (calm) draw();
   });
-  addEventListener('pointermove', e => { mouse.x = e.pageX; mouse.y = e.pageY; });
+  addEventListener('pointermove', e => { mouse.x = e.pageX; mouse.y = e.pageY - canvas.parentElement.offsetTop; });
 }
 }
