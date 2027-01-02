@@ -22,6 +22,7 @@ footer{display:grid;grid-template-columns:var(--col) minmax(0,1fr);gap:8px 32px;
 footer::before{content:"";position:absolute;top:0;left:32px;right:32px;border-top:1px solid var(--line)}
 footer h2{font-size:1.0625rem;font-weight:600}
 footer div{display:flex;flex-wrap:wrap;gap:8px 28px}
+.logos a{display:flex;padding:4px}
 
 /* top of each page */
 .head{max-width:760px;padding:48px 0 56px}
